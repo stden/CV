@@ -19,6 +19,7 @@
     "stage:public": "node scripts/stage-public.js",
     "verify:projects": "node scripts/verify-projects.js",
     "check:confidentiality": "node scripts/check-confidentiality.js",
+    "check:history": "node scripts/scan-history.mjs --history",
     "test:e2e": "playwright test",
     "audit:lighthouse": "node scripts/run-lighthouse.js",
     "preview": "node scripts/serve-subpath.js"
