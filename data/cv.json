@@ -1,0 +1,2678 @@
+{
+  "site": {
+    "baseUrl": "https://stden.github.io/CV",
+    "repoUrl": "https://github.com/stden/CV",
+    "title": "Denis Stepulenok — Senior Software Engineer, Java & Distributed Systems",
+    "description": "Senior Software Engineer in Tallinn, Estonia. Java backend services, distributed systems and enterprise integration. Experience at Kuehne+Nagel, Taxify (now Bolt) and Oracle."
+  },
+  "profile": {
+    "name": "Denis Stepulenok",
+    "title": "Senior Software Engineer — Java & Distributed Systems",
+    "location": "Tallinn, Estonia",
+    "photo": "assets/images/photo.jpg",
+    "photoWidth": 640,
+    "photoHeight": 640,
+    "photoAlt": "Portrait of Denis Stepulenok, Senior Software Engineer",
+    "summary": "I build Java backend services and asynchronous integrations. At Kuehne+Nagel I work on enterprise Java services and delivery automation. I previously built high-load services at Taxify (now Bolt) and investigated JDK defects at Oracle.",
+    "coreBadges": [
+      "Java",
+      "Spring Boot",
+      "Distributed systems",
+      "Apache Kafka & RabbitMQ",
+      "PostgreSQL"
+    ],
+    "availability": {
+      "showOpenToWork": false,
+      "statusText": "Open to Senior Backend & Distributed Systems opportunities",
+      "relocation": "",
+      "workAuthorisation": ""
+    },
+    "contact": {
+      "email": "super.denis@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/denis-stepulenok-2149b514/",
+      "github": "https://github.com/stden",
+      "telegram": "https://t.me/stdenx",
+      "telegramHandle": "@stdenx"
+    }
+  },
+  "expertise": [
+    {
+      "id": "java-jvm",
+      "title": "Java & JVM Engineering",
+      "description": "Builds Spring Boot services and brings experience in JVM concurrency, class loading and JDK testing from Oracle."
+    },
+    {
+      "id": "distributed-systems",
+      "title": "Distributed Systems",
+      "description": "Works on asynchronous backend services and automated tests for distributed environments. Independent projects explore retries and safe reprocessing."
+    },
+    {
+      "id": "event-driven",
+      "title": "Event-Driven Architecture",
+      "description": "Develops production event-driven services with Apache Kafka and Spring Kafka."
+    },
+    {
+      "id": "enterprise-integration",
+      "title": "Enterprise Integration",
+      "description": "Develops backend integrations with Java, XML and relational databases."
+    },
+    {
+      "id": "cloud-infra",
+      "title": "Cloud & Infrastructure",
+      "description": "Automates builds and deployments with Jenkins, GitLab CI/CD and container tooling."
+    },
+    {
+      "id": "quality-reliability",
+      "title": "Software Quality & Reliability",
+      "description": "Investigates test failures, improves automated coverage and stabilises Java test suites."
+    },
+    {
+      "id": "ai-automation",
+      "title": "AI Engineering & Automation",
+      "description": "Independent projects use Rust, Python and MCP for transcription, semantic search and AI tooling."
+    }
+  ],
+  "experience": [
+    {
+      "id": "kuehne-nagel",
+      "company": "Kuehne+Nagel",
+      "companyNote": "",
+      "role": "Senior Java Developer",
+      "period": "May 2018 – Present",
+      "location": "Tallinn, Estonia",
+      "url": "https://www.kuehne-nagel.com/",
+      "compact": false,
+      "summary": "Develop and maintain enterprise Java backend services and integrations, and support automated software delivery.",
+      "responsibilities": [
+        "Engineered enterprise Java (6–25) and Spring Boot backend services integrating PostgreSQL and Oracle Database via SQL, JPA, and Hibernate, sustaining [TODO_METRIC: daily transactions or request volume] with [TODO_METRIC: availability or error-rate outcome].",
+        "Built event-driven messaging pipelines with Apache Kafka and RabbitMQ, processing [TODO_METRIC: events/sec or daily message volume].",
+        "Improved the reliability of message processing across distributed workflows, achieving [TODO_METRIC: % incident/duplicate reduction or recovery-time improvement].",
+        "Automated build, JUnit test, and containerised deployment workflows with Jenkins, GitLab CI/CD, Docker, and Kubernetes, delivering [TODO_METRIC: build-time or release-frequency improvement]."
+      ],
+      "projectTechnologies": [
+        "Java",
+        "Spring Boot",
+        "RabbitMQ",
+        "Apache Kafka",
+        "SQL",
+        "PostgreSQL",
+        "Oracle Database",
+        "Jenkins",
+        "GitLab CI/CD",
+        "Docker",
+        "Kubernetes"
+      ],
+      "additionalTechnologies": [
+        "Maven",
+        "Git",
+        "Python",
+        "React",
+        "AngularJS"
+      ],
+      "verifiedAchievements": []
+    },
+    {
+      "id": "taxify-bolt",
+      "company": "Taxify (now Bolt)",
+      "companyNote": "",
+      "role": "Senior Backend Developer",
+      "period": "May 2017 – May 2018",
+      "location": "Tallinn, Estonia",
+      "url": "https://bolt.eu/",
+      "compact": false,
+      "summary": "Developed high-load Node.js backend services and web tools.",
+      "responsibilities": [
+        "Developed high-load Node.js (TypeScript/JavaScript) microservices and REST APIs backed by Redis and MySQL, serving [TODO_METRIC: throughput outcome] at [TODO_METRIC: latency outcome].",
+        "Operated cloud-hosted backend infrastructure across Docker, AWS, Microsoft Azure, and Google App Engine, improving deployment consistency and [TODO_METRIC: uptime or scaling/deployment outcome].",
+        "Built web tooling backed by MySQL, reducing manual effort by [TODO_METRIC: % effort saved or turnaround reduction]."
+      ],
+      "projectTechnologies": [
+        "Node.js",
+        "TypeScript",
+        "REST APIs",
+        "MySQL",
+        "Redis",
+        "Docker",
+        "AWS"
+      ],
+      "additionalTechnologies": [
+        "JavaScript",
+        "PHP",
+        "Microsoft Azure",
+        "Google App Engine",
+        "Neo4j"
+      ],
+      "verifiedAchievements": []
+    },
+    {
+      "id": "oracle",
+      "company": "Oracle (Oracle Russia & CIS)",
+      "companyNote": "",
+      "role": "SQE / Java Developer",
+      "period": "January 2014 – May 2017",
+      "location": "Saint Petersburg",
+      "url": "https://www.oracle.com/",
+      "compact": false,
+      "summary": "Investigated JDK defects and developed automated tests for Java platform releases.",
+      "responsibilities": [
+        "Investigated JDK defects across concurrency, the Java Memory Model, and class loading and verified platform fixes across test runs, resolving [TODO_METRIC: defects verified or regression escape-rate impact].",
+        "Engineered and stabilised automated Java, JUnit, and Jemmy test suites for Java platform releases, improving suite reliability by [TODO_METRIC: % flaky-test reduction or pass-rate gain].",
+        "Automated test environment provisioning and execution using Python and scripting tools, cutting maintenance overhead by [TODO_METRIC: % provisioning or triage time saved]."
+      ],
+      "projectTechnologies": [
+        "Java",
+        "JVM",
+        "JDK",
+        "JUnit",
+        "Jemmy",
+        "Python"
+      ],
+      "additionalTechnologies": [
+        "Mockito"
+      ],
+      "verifiedAchievements": []
+    },
+    {
+      "id": "sds",
+      "company": "Software Development & Solutions",
+      "companyNote": "",
+      "role": "Senior Java Developer",
+      "period": "August 2013 – January 2014",
+      "location": "Saint Petersburg",
+      "url": "",
+      "compact": true,
+      "summary": "Developed Java software for business information management.",
+      "responsibilities": [
+        "Contributed to requirements, technical design, testing and release support."
+      ],
+      "projectTechnologies": [
+        "Java",
+        "Spring Framework",
+        "JUnit",
+        "Hibernate",
+        "Oracle Database"
+      ],
+      "additionalTechnologies": []
+    },
+    {
+      "id": "bonus-club",
+      "company": "Bonus Club",
+      "companyNote": "",
+      "role": "C/C++ / Java / Android Developer",
+      "period": "September 2012 – August 2013",
+      "location": "Saint Petersburg",
+      "url": "",
+      "compact": true,
+      "summary": "Developed and maintained software for point-of-sale and loyalty applications.",
+      "responsibilities": [
+        "Contributed to application libraries, service integration and Android development."
+      ],
+      "projectTechnologies": [
+        "C/C++",
+        "Java",
+        "Android",
+        "REST APIs"
+      ],
+      "additionalTechnologies": []
+    },
+    {
+      "id": "early-engineering-2005",
+      "company": "OAO INRUSKOM",
+      "companyNote": "",
+      "role": "Software Developer",
+      "period": "November 2005 – February 2007",
+      "location": "Saint Petersburg",
+      "url": "",
+      "compact": true,
+      "summary": "Developed database and desktop software.",
+      "responsibilities": [
+        "Built user interfaces and supported relational data access."
+      ],
+      "projectTechnologies": [
+        "C# .NET",
+        "Microsoft SQL Server"
+      ],
+      "additionalTechnologies": []
+    },
+    {
+      "id": "i-free",
+      "company": "i-Free",
+      "companyNote": "",
+      "role": "Software Developer",
+      "period": "March 2005 – October 2005",
+      "location": "Saint Petersburg",
+      "url": "https://www.i-free.com",
+      "compact": true,
+      "summary": "Developed software for content management.",
+      "responsibilities": [
+        "Built user interfaces and automated data import."
+      ],
+      "projectTechnologies": [
+        "Java",
+        "C# .NET",
+        "Microsoft SQL Server"
+      ],
+      "additionalTechnologies": []
+    },
+    {
+      "id": "spb-etu-research",
+      "company": "Research & Engineering Center of SPb ETU",
+      "companyNote": "",
+      "role": "Software Engineer Intern",
+      "period": "September 2001 – March 2005",
+      "location": "Saint Petersburg",
+      "url": "",
+      "compact": true,
+      "summary": "Worked on data processing and visualisation as a software engineering intern.",
+      "responsibilities": [
+        "Contributed to data analysis and visualisation software."
+      ],
+      "projectTechnologies": [
+        "Java",
+        "Delphi",
+        "C++ Builder",
+        "MATLAB",
+        "SQL"
+      ],
+      "additionalTechnologies": []
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "messenger-archive-search",
+      "title": "Messenger Archive & Semantic Search",
+      "origin": "personal",
+      "scope": "Independent personal project",
+      "scopeType": "personal",
+      "diagramSlug": "messenger-archive-search",
+      "problem": "Search text and transcribed audio by meaning in a private message archive.",
+      "context": "A personal project that separates message import, transcription and indexing so each step can be retried.",
+      "architecture": "Rust loads message records through MTProto into PostgreSQL, where workers claim Whisper transcription jobs using row-level locks (FOR UPDATE SKIP LOCKED). A Rust indexer upserts embeddings to Qdrant under deterministic UUIDv5 IDs before advancing checkpoints, and a read-only MCP server exposes semantic search to AI clients.",
+      "stack": [
+        "Rust",
+        "Python",
+        "MTProto",
+        "PostgreSQL",
+        "Whisper",
+        "Qdrant",
+        "MCP"
+      ],
+      "challenges": [
+        "Parallel workers can encounter jobs that another worker already claims.",
+        "The vector store and the indexing checkpoint are separate systems."
+      ],
+      "decisions": [
+        "Coordinate concurrent workers with PostgreSQL row-level locks (FOR UPDATE SKIP LOCKED) so workers skip claimed jobs without blocking.",
+        "Derive deterministic UUIDv5 vector point IDs and advance the checkpoint only after Qdrant upsert succeeds for replay safety on failure.",
+        "Explicitly separate side-effect retry policies so vector re-writes stay idempotent without duplicating external actions."
+      ],
+      "reliability": [
+        "Deterministic vector updates ensure retries write to the same Qdrant point ID, while unrelated side effects keep separate retry and deduplication policies.",
+        "Crashes between import, transcription, and indexing replay safely from the last committed PostgreSQL checkpoint."
+      ],
+      "results": [
+        "Combines message and transcript search in an MCP interface."
+      ],
+      "provenance": {
+        "kind": "independent-personal",
+        "summary": "Independent personal project. The diagram describes software components and contains no example messages or account records."
+      }
+    },
+    {
+      "id": "entity-concurrency-locking",
+      "title": "EntityLocker — Row-Level Entity Concurrency Utility",
+      "origin": "open-source",
+      "scope": "Open-source Java project · github.com/stden/EntityLocker",
+      "scopeType": "personal",
+      "diagramSlug": "entity-concurrency-locking",
+      "problem": "Explore how Java threads can coordinate by an entity key within one process.",
+      "context": "EntityLocker is an independent Java utility with JUnit cases for several locking behaviours.",
+      "architecture": "A concurrent map associates entity IDs with reentrant lock objects. A thread-local value records the current acquisition order and rejects a lower nested ID. Registry removal is attempted when a critical section exits.",
+      "stack": [
+        "Java",
+        "ConcurrentHashMap",
+        "ReentrantLock",
+        "JUnit"
+      ],
+      "challenges": [
+        "Nested key acquisition can create dependency cycles.",
+        "Retiring a key safely requires coordination with both current holders and contenders."
+      ],
+      "decisions": [
+        "Use one ordered key type and reject decreasing acquisitions on the same thread.",
+        "Keep the lock registry inside each EntityLocker instance."
+      ],
+      "reliability": [
+        "Tests cover same-key access, reentrancy, timeouts and rejection of decreasing lock order.",
+        "Registry retirement needs additional stress testing. Separate instances or processes do not share these locks."
+      ],
+      "results": [
+        "Illustrates JVM-local keyed locking and why safe reclamation needs separate verification."
+      ],
+      "provenance": {
+        "kind": "authorised-open-source",
+        "sourceUrl": "https://github.com/stden/EntityLocker",
+        "summary": "Public source and JUnit tests for a Java locking experiment maintained by Denis Stepulenok."
+      }
+    },
+    {
+      "id": "rust-desktop-tooling",
+      "title": "RustShot Desktop Capture",
+      "origin": "open-source",
+      "scope": "Independent public repository",
+      "scopeType": "personal",
+      "problem": "Capture screenshots across different desktop environments with a common command-line interface.",
+      "context": "RustShot is an independent Rust utility for Windows, Linux and macOS.",
+      "architecture": "Platform-specific adapters acquire an image and send it to the requested output destination. Linux Wayland can use the desktop portal. Windows also supports screen recording.",
+      "stack": [
+        "Rust",
+        "Desktop capture APIs",
+        "Image processing"
+      ],
+      "challenges": [
+        "Operating systems expose different capture capabilities.",
+        "Desktop portal workflows depend on the caller’s desktop session and permissions."
+      ],
+      "decisions": [
+        "Document platform support separately for screenshots, region selection and recording.",
+        "Keep capture and output handling separate."
+      ],
+      "reliability": [
+        "Repository tests cover capture helpers and output behaviour. Live desktop checks depend on the platform."
+      ],
+      "results": [
+        "Provides screenshot capture on three desktop platforms and documents their feature differences."
+      ],
+      "provenance": {
+        "kind": "authorised-open-source",
+        "sourceUrl": "https://github.com/stden/RustShot",
+        "summary": "Public RustShot capture guide and source maintained by Denis Stepulenok."
+      }
+    }
+  ],
+  "githubProjects": [
+    {
+      "name": "pythorust_tg",
+      "sourcePath": "mcp_telegram_server.py",
+      "url": "https://github.com/stden/pythorust_tg",
+      "docsUrl": "https://github.com/stden/pythorust_tg/blob/main/docs/testing.md",
+      "language": "Rust",
+      "secondaryLanguages": [
+        "Python"
+      ],
+      "description": "Telegram automation toolkit with export, indexing and analysis utilities.",
+      "topics": [
+        "Command-line tooling",
+        "Rust and Python integration",
+        "Retrieval pipelines"
+      ],
+      "testsUrl": "https://github.com/stden/pythorust_tg/tree/main/tests",
+      "ciWorkflow": "ci-cd.yml"
+    },
+    {
+      "name": "FunnyFileManager",
+      "sourcePath": "src/action/lsp_editor.rs",
+      "previewImage": "assets/images/projects/funny-file-manager-preview.webp",
+      "previewAlt": "FunnyFileManager’s terminal editor shows a language-server hover panel over a sample Rust function",
+      "previewCaption": "Built-in editor with language-server hover.",
+      "previewSourceUrl": "https://github.com/stden/FunnyFileManager/blob/bc3d7a5bcf2f6cfbac23d8f612afc719b68c839a/docs/images/editor-lsp.png",
+      "url": "https://github.com/stden/FunnyFileManager",
+      "docsUrl": "https://github.com/stden/FunnyFileManager/blob/main/README.md",
+      "language": "Rust",
+      "secondaryLanguages": [],
+      "description": "Terminal file manager with two-panel navigation, keyboard controls, and file operations.",
+      "topics": [
+        "Terminal UI",
+        "Filesystem operations",
+        "Keyboard navigation"
+      ],
+      "testsUrl": "https://github.com/stden/FunnyFileManager/tree/main/tests",
+      "ciWorkflow": "tests.yml"
+    },
+    {
+      "name": "RustShot",
+      "sourcePath": "src/capture.rs",
+      "previewImage": "assets/images/projects/rustshot-preview.webp",
+      "previewAlt": "Illustration of a screen region framed by crop guides",
+      "previewCaption": "Illustration of region capture.",
+      "previewSourceUrl": "https://github.com/stden/RustShot/blob/577763ae4e251caf291a232ec03e3b9760952f17/docs/capture-guide.md",
+      "url": "https://github.com/stden/RustShot",
+      "docsUrl": "https://github.com/stden/RustShot/blob/main/docs/capture-guide.md",
+      "language": "Rust",
+      "secondaryLanguages": [],
+      "description": "Desktop screenshot utility for Windows, Linux and macOS with screen recording on Windows.",
+      "topics": [
+        "Platform adapters",
+        "Image output",
+        "Desktop portals"
+      ],
+      "testsUrl": "https://github.com/stden/RustShot/tree/main/tests",
+      "ciWorkflow": "ci.yml"
+    },
+    {
+      "name": "SonarQubeChecker",
+      "sourcePath": "src/report.rs",
+      "url": "https://github.com/stden/SonarQubeChecker",
+      "docsUrl": "https://github.com/stden/SonarQubeChecker/blob/main/README.md",
+      "language": "Python",
+      "secondaryLanguages": [
+        "Rust"
+      ],
+      "description": "CLI that reads SonarQube or SonarCloud analysis data and produces Markdown reports.",
+      "topics": [
+        "API clients",
+        "Report generation",
+        "Internationalisation"
+      ],
+      "testsUrl": "https://github.com/stden/SonarQubeChecker/tree/main/tests",
+      "ciWorkflow": "ci.yml"
+    },
+    {
+      "name": "EntityLocker",
+      "sourcePath": "src/main/java/util/EntityLocker.java",
+      "url": "https://github.com/stden/EntityLocker",
+      "docsUrl": "https://github.com/stden/EntityLocker/blob/main/README.md",
+      "language": "Java",
+      "secondaryLanguages": [],
+      "description": "Java utility for exploring JVM-local, keyed locking and nested acquisition order.",
+      "topics": [
+        "Reentrant locks",
+        "Key ordering",
+        "JUnit"
+      ],
+      "testsUrl": "https://github.com/stden/EntityLocker/blob/main/src/test/java/EntityLockerTest.java"
+    },
+    {
+      "name": "JPA2",
+      "sourcePath": "src/main/java/JPA2/models/Employee.java",
+      "url": "https://github.com/stden/JPA2",
+      "docsUrl": "https://github.com/stden/JPA2/blob/main/README.md",
+      "language": "Java",
+      "secondaryLanguages": [],
+      "description": "Educational JPA and Hibernate examples with persistence tests.",
+      "topics": [
+        "Object-relational mapping",
+        "Entity relationships",
+        "Persistence testing"
+      ],
+      "testsUrl": "https://github.com/stden/JPA2/tree/main/src/test/java/JPA2/tests",
+      "ciWorkflow": "maven.yml"
+    }
+  ],
+  "architectureDiagrams": [
+    {
+      "slug": "messenger-archive-search",
+      "origin": "personal",
+      "originLabel": "Independent personal project",
+      "tabTitle": "Semantic Search & MCP",
+      "title": "Semantic Search & MCP Integration",
+      "label": "Personal archive with message import, row-level job claiming, transcription, vector indexing and MCP search.",
+      "summary": "A personal archive with separate import, transcription and vector indexing stages. Retries can replay an upsert to the same point ID.",
+      "nodes": [
+        {
+          "id": "mtproto",
+          "title": "Messenger API (MTProto)",
+          "detail": "Source message & voice history",
+          "responsibility": "Provides incremental message history and voice attachments subject to upstream rate limits.",
+          "concepts": [
+            "Failure handling"
+          ],
+          "tradeoffs": "Rate-limited upstream API requires persistent cursor checkpoints to avoid costly full re-syncs."
+        },
+        {
+          "id": "rust-sync",
+          "title": "Sync Service (Rust)",
+          "detail": "Flood-wait backoff & retries",
+          "responsibility": "Fetches history with exponential/flood-wait backoff and stores raw messages in PostgreSQL.",
+          "concepts": [
+            "Failure handling",
+            "Idempotency"
+          ],
+          "tradeoffs": "Rust async runtime handles long-running sync sessions with predictable memory footprint."
+        },
+        {
+          "id": "postgres-queue",
+          "title": "PostgreSQL Store & Queue",
+          "detail": "Claim available rows using row-level locks",
+          "responsibility": "Workers claim transcription jobs in PostgreSQL with row-level locks. SKIP LOCKED lets a worker select other eligible rows while locks are held.",
+          "concepts": [
+            "Distributed coordination",
+            "Eventual consistency"
+          ],
+          "tradeoffs": "Available rows can be claimed out of arrival order when earlier jobs are locked."
+        },
+        {
+          "id": "whisper-worker",
+          "title": "Transcription Worker (Python)",
+          "detail": "Transcribe a claimed audio job",
+          "responsibility": "A Python worker runs Whisper on claimed audio and stores the transcript for indexing.",
+          "concepts": [
+            "Failure handling",
+            "Idempotency"
+          ],
+          "tradeoffs": "Jobs need retry or recovery rules for work that stops before completion."
+        },
+        {
+          "id": "rust-indexer",
+          "title": "Batch Indexer (Rust)",
+          "detail": "Write vectors before advancing progress",
+          "responsibility": "The indexer assigns a deterministic vector ID and advances its checkpoint after the upsert succeeds.",
+          "concepts": [
+            "Idempotency",
+            "Eventual consistency"
+          ],
+          "tradeoffs": "Writes can be replayed after a crash. The vector store and checkpoint do not share an atomic transaction."
+        },
+        {
+          "id": "qdrant",
+          "title": "Vector Store (Qdrant)",
+          "detail": "Deterministic UUIDv5 point IDs",
+          "responsibility": "Stores semantic embeddings keyed by deterministic UUIDv5 identifiers derived from message identity.",
+          "concepts": [
+            "Idempotency",
+            "Observability"
+          ],
+          "tradeoffs": "Deterministic IDs avoid duplicate entries when the same vector is written again after a restart."
+        },
+        {
+          "id": "mcp-server",
+          "title": "MCP Server (stdio / HTTP)",
+          "detail": "Read-only agent interface",
+          "responsibility": "Exposes semantic search and thread retrieval tools to LLM assistants over Model Context Protocol.",
+          "concepts": [
+            "Security",
+            "Observability"
+          ],
+          "tradeoffs": "Read-only query tools isolate LLM agents from direct database or session credentials."
+        }
+      ],
+      "provenance": {
+        "kind": "independent-personal",
+        "summary": "Independent personal project. The diagram describes software components and contains no example messages or account records."
+      }
+    },
+    {
+      "slug": "entity-concurrency-locking",
+      "origin": "open-source",
+      "originLabel": "Independent public repository",
+      "tabTitle": "Entity Concurrency Locking",
+      "title": "JVM-Local Entity Locking",
+      "label": "JVM-local keyed locking with a lock registry, lock acquisition, action execution and attempted registry retirement.",
+      "summary": "EntityLocker explores keyed locking among Java threads in one process. The code orders nested acquisition and attempts to retire idle registry entries.",
+      "nodes": [
+        {
+          "id": "caller-threads",
+          "title": "Concurrent Caller Threads",
+          "detail": "Threads in one JVM pass an entity key",
+          "responsibility": "Threads using the same EntityLocker instance supply the key and code they wish to run.",
+          "concepts": [
+            "Distributed coordination"
+          ],
+          "tradeoffs": "The lock registry is local to one instance. Other instances and processes are outside its scope."
+        },
+        {
+          "id": "lock-registry",
+          "title": "Concurrent Lock Registry",
+          "detail": "Look up a lock object by ID",
+          "responsibility": "ConcurrentHashMap.computeIfAbsent associates a present key with a lock object.",
+          "concepts": [
+            "Cache consistency",
+            "Idempotency"
+          ],
+          "tradeoffs": "Safe retirement also requires coordination with the lock holders and contenders."
+        },
+        {
+          "id": "entity-lock",
+          "title": "Per-ID Reentrant Lock",
+          "detail": "Reentrant lock with an optional timeout",
+          "responsibility": "The utility checks nested ID order within the calling thread, then uses a reentrant lock for blocking or timed acquisition.",
+          "concepts": [
+            "Failure handling",
+            "Distributed coordination"
+          ],
+          "tradeoffs": "The ordering check applies to nested calls through the utility. Other locks can still participate in dependency cycles."
+        },
+        {
+          "id": "critical-section",
+          "title": "Protected Critical Section",
+          "detail": "Run the action and release the lock",
+          "responsibility": "When acquisition succeeds, the utility runs the caller’s action and releases the lock in a finally block.",
+          "concepts": [
+            "Cache consistency"
+          ],
+          "tradeoffs": "Rollback, where needed, relies on the resources or application code used by the action."
+        },
+        {
+          "id": "reclaim",
+          "title": "Registry Retirement",
+          "detail": "Attempt to remove unused registry entries",
+          "responsibility": "The implementation tries to retire an entry before releasing its current lock.",
+          "concepts": [
+            "Observability",
+            "Failure handling"
+          ],
+          "tradeoffs": "Acquisition and retirement can overlap. Testing safe replacement requires schedules where both operations compete."
+        }
+      ],
+      "provenance": {
+        "kind": "authorised-open-source",
+        "sourceUrl": "https://github.com/stden/EntityLocker",
+        "summary": "Public source and JUnit tests for a Java locking experiment maintained by Denis Stepulenok."
+      }
+    },
+    {
+      "slug": "ref-event-driven-outbox",
+      "origin": "educational-example",
+      "originLabel": "Independent educational example",
+      "tabTitle": "Outbox & Idempotent Events",
+      "title": "Transactional Outbox & Idempotent Event Consumer",
+      "label": "Educational outbox flow from a local database transaction through publication, delivery and duplicate handling.",
+      "summary": "An educational reference for committing an event with application data and relaying it to a broker. Repeated publication is possible, so consumers need a duplicate-handling strategy.",
+      "nodes": [
+        {
+          "id": "app-service",
+          "title": "Domain Service (Java / Spring)",
+          "detail": "Write business data and an outbox entry",
+          "responsibility": "Use one local database transaction to update business data and persist the intended event.",
+          "concepts": [
+            "Security",
+            "Failure handling"
+          ],
+          "tradeoffs": "Atomicity covers this database transaction. The later broker publication is a separate operation."
+        },
+        {
+          "id": "db-outbox",
+          "title": "Relational DB + Outbox Table",
+          "detail": "Persist an event in the local transaction",
+          "responsibility": "Make each committed event available to a relay, with a stable identifier.",
+          "concepts": [
+            "Eventual consistency",
+            "Message delivery guarantees"
+          ],
+          "tradeoffs": "The outbox retains a pending event when the relay is unavailable. Broker delivery follows separate configuration."
+        },
+        {
+          "id": "outbox-relay",
+          "title": "Outbox Relay Publisher",
+          "detail": "Publish pending events to the broker",
+          "responsibility": "Read pending rows, publish to the broker and record progress after acknowledgement.",
+          "concepts": [
+            "Message delivery guarantees",
+            "Observability"
+          ],
+          "tradeoffs": "A crash after publication but before recording progress can make the relay publish again."
+        },
+        {
+          "id": "broker",
+          "title": "Message Broker (Kafka / AMQP)",
+          "detail": "Deliver messages to consumers",
+          "responsibility": "Buffer and deliver events according to the broker configuration.",
+          "concepts": [
+            "Distributed coordination",
+            "Message delivery guarantees"
+          ],
+          "tradeoffs": "At-least-once delivery can repeat messages. Delivery settings and failure behaviour vary by broker."
+        },
+        {
+          "id": "idempotent-consumer",
+          "title": "Idempotent Consumer",
+          "detail": "Handle repeats with an event ID",
+          "responsibility": "Deduplicate effects within a defined boundary, for example by writing a processed event ID and a local state change in one transaction.",
+          "concepts": [
+            "Idempotency",
+            "Eventual consistency"
+          ],
+          "tradeoffs": "Other effects need their own mechanism. A database deduplication record does not protect an unrelated external call."
+        },
+        {
+          "id": "dlq",
+          "title": "Retry & Dead-Letter Queue",
+          "detail": "Surface repeated failures for review",
+          "responsibility": "Retain failed messages for inspection after the configured retry policy is exhausted.",
+          "concepts": [
+            "Failure handling",
+            "Observability"
+          ],
+          "tradeoffs": "Replaying a failed message still requires a duplicate-handling strategy."
+        }
+      ],
+      "provenance": {
+        "kind": "independent-educational",
+        "summary": "Independent reference design for teaching a general engineering pattern."
+      }
+    },
+    {
+      "slug": "ref-async-job-pipeline",
+      "origin": "educational-example",
+      "originLabel": "Independent educational example",
+      "tabTitle": "Async Job Queue & Backpressure",
+      "title": "Resilient Asynchronous Job Queue & Backpressure",
+      "label": "Educational asynchronous job flow from submission and claim through bounded execution, output publication and monitoring.",
+      "summary": "An educational reference for accepting jobs, constraining worker concurrency and publishing completed outputs.",
+      "nodes": [
+        {
+          "id": "api-gateway",
+          "title": "Stateless API Frontend",
+          "detail": "Validates & enqueues job",
+          "responsibility": "Authenticates requests, enqueues work asynchronously, and returns a job correlation ID immediately.",
+          "concepts": [
+            "Security",
+            "Observability"
+          ],
+          "tradeoffs": "Keeps request threads fast and predictable instead of blocking on long-running background work."
+        },
+        {
+          "id": "job-queue",
+          "title": "Persistent Work Queue",
+          "detail": "Record and claim jobs",
+          "responsibility": "Persist queued work and record a worker’s claim before execution.",
+          "concepts": [
+            "Distributed coordination",
+            "Message delivery guarantees"
+          ],
+          "tradeoffs": "Retries and expired claims may allow a job to run again. Make effects safe to repeat."
+        },
+        {
+          "id": "bounded-workers",
+          "title": "Bounded Worker Pool",
+          "detail": "Limit concurrent work",
+          "responsibility": "Use a bounded worker pool to apply backpressure and keep job execution within configured limits.",
+          "concepts": [
+            "Failure handling",
+            "Distributed coordination"
+          ],
+          "tradeoffs": "Higher concurrency increases resource use. Backpressure moves waiting time into the queue."
+        },
+        {
+          "id": "atomic-publish",
+          "title": "Publish Completed Outputs",
+          "detail": "Make completed output visible",
+          "responsibility": "Write a temporary output and publish it with a replacement operation where the storage system supports it.",
+          "concepts": [
+            "Cache consistency",
+            "Idempotency"
+          ],
+          "tradeoffs": "Atomic replacement is storage-dependent. A queue acknowledgement is a separate operation."
+        },
+        {
+          "id": "metrics-alerts",
+          "title": "Health, Metrics & Cleanup",
+          "detail": "Measure queue age and failures",
+          "responsibility": "Monitor queue depth, job age and failure counts to identify delays or repeated errors.",
+          "concepts": [
+            "Observability",
+            "Cache consistency"
+          ],
+          "tradeoffs": "Signals need thresholds and investigation. Durability depends on storage and retry behaviour."
+        }
+      ],
+      "provenance": {
+        "kind": "independent-educational",
+        "summary": "Independent reference design for teaching a general engineering pattern."
+      }
+    },
+    {
+      "slug": "ref-llm-gateway-guardrails",
+      "origin": "educational-example",
+      "originLabel": "Reference architecture · design case study",
+      "tabTitle": "LLM Gateway & PII Guardrails",
+      "title": "LLM Gateway, PII Guardrails & Audit Pipeline",
+      "label": "Reference architecture for inbound PII redaction, rate limiting and semantic cache routing, JSON schema validation, and outbox-backed Kafka compliance audit logging with CI evaluation gates.",
+      "summary": "A reference architecture / design case study for production LLMs in regulated fintech systems: deterministic PII masking before external calls, schema-validated outputs, and auditable token-cost and compliance telemetry.",
+      "nodes": [
+        {
+          "id": "pii-redaction",
+          "title": "Inbound Request & PII Redaction",
+          "detail": "Deterministic IBAN, email & card masking",
+          "responsibility": "Intercepts inbound service requests and deterministically redacts IBANs, emails, and payment card numbers before any payload leaves the internal network boundary.",
+          "concepts": [
+            "Security",
+            "Failure handling"
+          ],
+          "tradeoffs": "Deterministic validators add predictable low latency without relying on a second probabilistic model for compliance-critical masking."
+        },
+        {
+          "id": "gateway-routing",
+          "title": "Rate Limit, Cache & Fallback Router",
+          "detail": "Quotas, semantic cache & provider failover",
+          "responsibility": "Enforces per-tenant token and request budgets, serves high-similarity repeats from a semantic cache, and fails over across models on upstream timeouts or throttling.",
+          "concepts": [
+            "Cache consistency",
+            "Failure handling"
+          ],
+          "tradeoffs": "Semantic caching cuts cost and tail latency on repetitive prompts, but requires strict tenant isolation and threshold tuning to avoid stale responses."
+        },
+        {
+          "id": "schema-validation",
+          "title": "LLM Inference & Schema Guardrail",
+          "detail": "Structured JSON schema validation & retries",
+          "responsibility": "Calls external or self-hosted LLMs with bounded timeouts and validates every output against a versioned JSON Schema before returning results downstream.",
+          "concepts": [
+            "Failure handling",
+            "Security"
+          ],
+          "tradeoffs": "Strict schema enforcement with bounded repair retries prevents malformed downstream payloads at the cost of occasional extra token spend."
+        },
+        {
+          "id": "outbox-audit",
+          "title": "Outbox -> Kafka -> PostgreSQL Audit",
+          "detail": "Async token-cost, latency & compliance log",
+          "responsibility": "Persists redacted request metadata, model version, token cost, and latency via a transactional outbox relayed through Kafka into PostgreSQL for compliance and FinOps auditing.",
+          "concepts": [
+            "Idempotency",
+            "Observability",
+            "Message delivery guarantees"
+          ],
+          "tradeoffs": "Decoupling audit writes from synchronous inference keeps user latency low while preserving replay-safe, idempotent compliance records."
+        },
+        {
+          "id": "ci-eval-gate",
+          "title": "CI Evaluation & Regression Gate",
+          "detail": "Golden datasets, PII leak & schema checks",
+          "responsibility": "Runs automated redaction, JSON schema conformance, and quality regression suites in CI/CD before promoting prompt, model, or guardrail changes to production.",
+          "concepts": [
+            "Observability",
+            "Security"
+          ],
+          "tradeoffs": "Blocking merges on curated evaluation sets slows ad-hoc prompt edits but catches regressions, cost spikes, and PII leaks before release."
+        }
+      ],
+      "provenance": {
+        "kind": "independent-educational",
+        "summary": "Independent reference architecture / design case study illustrating production LLM gateway, PII guardrail, and audit pipeline patterns; not derived from any employer's proprietary system."
+      }
+    }
+  ],
+  "engineeringConcepts": [
+    {
+      "name": "Idempotency",
+      "description": "Repeating an operation has the same effect within a defined boundary. A stable key can prevent duplicate records without covering unrelated effects."
+    },
+    {
+      "name": "Eventual Consistency",
+      "description": "Separate stores may disagree while updates are in progress. Retries and reconciliation can help them converge when the changes are applied."
+    },
+    {
+      "name": "Message Delivery Guarantees",
+      "description": "At-least-once delivery can repeat a message. Exactly-once processing requires a clearly defined transaction and effect boundary."
+    },
+    {
+      "name": "Failure Handling",
+      "description": "Recover from transient faults through bounded retries, and expose persistent failures for inspection or replay."
+    },
+    {
+      "name": "Distributed Coordination",
+      "description": "Threads in one JVM can share a lock. Multiple processes need a coordination mechanism with its own failure model."
+    },
+    {
+      "name": "Cache Consistency",
+      "description": "Cached data can become stale. Expiry, invalidation and refresh policies determine when it becomes consistent with its source."
+    },
+    {
+      "name": "Observability",
+      "description": "Logs, metrics and traces help explain behaviour and investigate failures."
+    },
+    {
+      "name": "Security",
+      "description": "Use authentication, authorisation, appropriate data handling and a documented threat model to protect access."
+    }
+  ],
+  "skills": [
+    {
+      "id": "core",
+      "title": "Core Expertise",
+      "description": "Primary enterprise backend engineering stack across production roles.",
+      "items": [
+        {
+          "name": "Java (6–25)",
+          "id": "java",
+          "synonyms": ["Java SE", "JDK"],
+          "tier": "core",
+          "techSlug": "java",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            },
+            {
+              "kind": "employment",
+              "ref": "oracle"
+            }
+          ]
+        },
+        {
+          "name": "JVM & Concurrency",
+          "id": "jvm-concurrency",
+          "synonyms": ["Java concurrency", "thread safety"],
+          "tier": "core",
+          "techSlug": "java",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "oracle"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/EntityLocker"
+            }
+          ]
+        },
+        {
+          "name": "Spring Framework",
+          "id": "spring-framework",
+          "tier": "core",
+          "techSlug": "spring",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "Spring Boot",
+          "id": "spring-boot",
+          "synonyms": ["Spring Boot backend"],
+          "tier": "core",
+          "techSlug": "spring-boot",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "Distributed Systems",
+          "id": "distributed-systems",
+          "synonyms": ["distributed backend systems"],
+          "tier": "core",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            },
+            {
+              "kind": "employment",
+              "ref": "oracle"
+            },
+            {
+              "kind": "independent",
+              "ref": "messenger-archive-search"
+            }
+          ]
+        },
+        {
+          "name": "Microservices",
+          "id": "microservices",
+          "tier": "additional",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "taxify-bolt"
+            }
+          ]
+        },
+        {
+          "name": "SQL",
+          "id": "sql",
+          "tier": "core",
+          "techSlug": "sql",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "PostgreSQL",
+          "id": "postgresql",
+          "synonyms": ["Postgres"],
+          "tier": "core",
+          "techSlug": "postgresql",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            },
+            {
+              "kind": "independent",
+              "ref": "messenger-archive-search"
+            }
+          ]
+        },
+        {
+          "name": "JPA / Hibernate",
+          "id": "jpa-hibernate",
+          "tier": "additional",
+          "techSlug": "jpa",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/JPA2"
+            }
+          ]
+        },
+        {
+          "name": "Enterprise Integration",
+          "id": "enterprise-integration",
+          "synonyms": ["systems integration", "asynchronous integration"],
+          "tier": "core",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "Software Design & Algorithms",
+          "id": "software-design-algorithms",
+          "tier": "additional",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "sds"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/EntityLocker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "messaging-data",
+      "title": "Messaging & Data",
+      "description": "Event streaming, AMQP brokering, relational databases, caching, and vector storage.",
+      "items": [
+        {
+          "name": "RabbitMQ",
+          "id": "rabbitmq",
+          "synonyms": ["AMQP messaging"],
+          "tier": "core",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "Apache Kafka",
+          "id": "apache-kafka",
+          "synonyms": ["Kafka", "Apache Kafka"],
+          "tier": "core",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "Oracle Database",
+          "id": "oracle-database",
+          "tier": "additional",
+          "techSlug": "oracle",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "Redis",
+          "id": "redis",
+          "tier": "additional",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "taxify-bolt"
+            }
+          ]
+        },
+        {
+          "name": "Valkey",
+          "id": "valkey",
+          "tier": "familiarity",
+          "evidence": [
+            {
+              "kind": "listed",
+              "ref": "https://stden.github.io/CV/"
+            }
+          ]
+        },
+        {
+          "name": "Qdrant",
+          "id": "qdrant",
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "independent",
+              "ref": "messenger-archive-search"
+            }
+          ]
+        },
+        {
+          "name": "Vector databases",
+          "id": "vector-databases",
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "independent",
+              "ref": "messenger-archive-search"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infra-devops",
+      "title": "Infrastructure & DevOps",
+      "description": "Build pipelines, container orchestration, runtime administration, and monitoring.",
+      "items": [
+        {
+          "name": "Docker / Compose",
+          "id": "docker",
+          "synonyms": ["Docker Compose"],
+          "tier": "additional",
+          "techSlug": "docker",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            },
+            {
+              "kind": "employment",
+              "ref": "taxify-bolt"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/docker-gems"
+            }
+          ]
+        },
+        {
+          "name": "Kubernetes",
+          "id": "kubernetes",
+          "tier": "additional",
+          "techSlug": "kubernetes",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "Helm",
+          "id": "helm",
+          "tier": "familiarity",
+          "evidence": [
+            {
+              "kind": "listed",
+              "ref": "https://stden.github.io/CV/"
+            }
+          ]
+        },
+        {
+          "name": "Jenkins",
+          "id": "jenkins",
+          "tier": "core",
+          "techSlug": "jenkins",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "GitLab CI/CD",
+          "id": "gitlab-ci-cd",
+          "tier": "core",
+          "techSlug": "gitlab",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "GitHub Actions",
+          "id": "github-actions",
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/RustShot"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/SonarQubeChecker"
+            }
+          ]
+        },
+        {
+          "name": "Maven",
+          "id": "maven",
+          "tier": "additional",
+          "techSlug": "maven",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/JPA2"
+            }
+          ]
+        },
+        {
+          "name": "Git",
+          "id": "git",
+          "tier": "additional",
+          "techSlug": "git",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "AWS",
+          "id": "aws",
+          "tier": "additional",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "taxify-bolt"
+            }
+          ]
+        },
+        {
+          "name": "Terraform",
+          "id": "terraform",
+          "tier": "familiarity",
+          "evidence": [
+            {
+              "kind": "listed",
+              "ref": "https://stden.github.io/CV/"
+            }
+          ]
+        },
+        {
+          "name": "Linux / systemd / bash",
+          "id": "linux-systemd-bash",
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/docker-gems"
+            }
+          ]
+        },
+        {
+          "name": "Nginx / Caddy / Cloudflare",
+          "id": "nginx-caddy-cloudflare",
+          "tier": "familiarity",
+          "evidence": [
+            {
+              "kind": "listed",
+              "ref": "https://stden.github.io/CV/"
+            }
+          ]
+        },
+        {
+          "name": "Prometheus / Grafana",
+          "id": "prometheus-grafana",
+          "tier": "familiarity",
+          "evidence": [
+            {
+              "kind": "listed",
+              "ref": "https://stden.github.io/CV/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "additional-languages",
+      "title": "Additional Languages & Frameworks",
+      "description": "Production polyglot backend/frontend delivery alongside personal systems programming.",
+      "items": [
+        {
+          "name": "Python (2 & 3)",
+          "id": "python",
+          "tier": "additional",
+          "techSlug": "python",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "oracle"
+            },
+            {
+              "kind": "independent",
+              "ref": "messenger-archive-search"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/SonarQubeChecker"
+            }
+          ]
+        },
+        {
+          "name": "Rust",
+          "id": "rust",
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "independent",
+              "ref": "messenger-archive-search"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/RustShot"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/FunnyFileManager"
+            }
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "id": "typescript",
+          "tier": "additional",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "taxify-bolt"
+            }
+          ]
+        },
+        {
+          "name": "Node.js",
+          "id": "node-js",
+          "tier": "additional",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "taxify-bolt"
+            }
+          ]
+        },
+        {
+          "name": "Go (Gin, gRPC)",
+          "id": "go-gin-grpc",
+          "tier": "familiarity",
+          "evidence": [
+            {
+              "kind": "listed",
+              "ref": "https://stden.github.io/CV/"
+            }
+          ]
+        },
+        {
+          "name": "React",
+          "id": "react",
+          "tier": "additional",
+          "techSlug": "react",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "AngularJS",
+          "id": "angularjs",
+          "tier": "additional",
+          "techSlug": "angular",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "Svelte / SvelteKit",
+          "id": "svelte-sveltekit",
+          "tier": "familiarity",
+          "evidence": [
+            {
+              "kind": "listed",
+              "ref": "https://stden.github.io/CV/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-engineering",
+      "title": "AI Engineering",
+      "description": "Personal projects and AI-assisted software delivery workflows.",
+      "items": [
+        {
+          "name": "Model Context Protocol (MCP)",
+          "id": "mcp",
+          "synonyms": ["Model Context Protocol"],
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "independent",
+              "ref": "messenger-archive-search"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/pythorust_tg"
+            }
+          ]
+        },
+        {
+          "name": "RAG / Embeddings / Semantic Search",
+          "id": "rag-embeddings-semantic-search",
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "independent",
+              "ref": "messenger-archive-search"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/pythorust_tg"
+            }
+          ]
+        },
+        {
+          "name": "Local LLMs / Ollama",
+          "id": "local-llms-ollama",
+          "tier": "familiarity",
+          "evidence": [
+            {
+              "kind": "listed",
+              "ref": "https://stden.github.io/CV/"
+            }
+          ]
+        },
+        {
+          "name": "Large Language Models (Claude, GPT, Gemini)",
+          "id": "large-language-models-claude-gpt-gemini",
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "independent",
+              "ref": "messenger-archive-search"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/pythorust_tg"
+            }
+          ]
+        },
+        {
+          "name": "AI-Assisted Development (Claude Code, Codex, Copilot, Gemini)",
+          "id": "ai-assisted-development-claude-code-codex-copilot-gemini",
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/anygen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality-engineering",
+      "title": "Quality Engineering",
+      "description": "Automated verification, mocking frameworks, BDD/E2E testing, and CI gates.",
+      "items": [
+        {
+          "name": "JUnit",
+          "id": "junit",
+          "tier": "core",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "oracle"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/EntityLocker"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/JPA2"
+            }
+          ]
+        },
+        {
+          "name": "Mockito / JMockit / EasyMock",
+          "id": "mockito-jmockit-easymock",
+          "tier": "additional",
+          "techSlug": "mockito",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "oracle"
+            },
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            }
+          ]
+        },
+        {
+          "name": "Test-Driven Development (TDD)",
+          "id": "tdd",
+          "synonyms": ["test-driven development"],
+          "tier": "familiarity",
+          "evidence": [
+            {
+              "kind": "listed",
+              "ref": "https://stden.github.io/CV/"
+            }
+          ]
+        },
+        {
+          "name": "Integration & E2E Testing",
+          "id": "integration-testing",
+          "synonyms": ["integration testing", "end-to-end testing"],
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/SonarQubeChecker"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/RustShot"
+            }
+          ]
+        },
+        {
+          "name": "Cucumber / Gherkin (BDD)",
+          "id": "cucumber-gherkin-bdd",
+          "tier": "personal",
+          "evidence": [
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/anygen"
+            }
+          ]
+        },
+        {
+          "name": "Playwright / Vitest / Selenide",
+          "id": "playwright-vitest-selenide",
+          "tier": "familiarity",
+          "evidence": [
+            {
+              "kind": "listed",
+              "ref": "https://stden.github.io/CV/"
+            }
+          ]
+        },
+        {
+          "name": "Continuous Integration",
+          "id": "continuous-integration",
+          "synonyms": ["CI"],
+          "tier": "core",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/RustShot"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Specialist in Computer Science",
+      "institution": "Saint-Petersburg Electrotechnical University \"LETI\"",
+      "period": "1999 – 2005"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Russian",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Intermediate"
+    }
+  ],
+  "interests": [
+    "Programming Olympiad",
+    "Travelling"
+  ],
+  "technologies": [
+    {
+      "slug": "java",
+      "title": "Java",
+      "summary": "Main language for enterprise backend services, concurrency utilities, and test automation, from Java 6 to Java 25.",
+      "logo": true,
+      "flow": [
+        "Source (.java)",
+        "javac",
+        "Bytecode (.class)",
+        "JVM",
+        "Machine code (JIT)"
+      ],
+      "official": "https://openjdk.org/",
+      "capabilities": [
+        "Language features from generics and lambdas (Java 8) to records, sealed classes, and pattern matching (Java 17+)",
+        "Virtual threads (Java 21) for high-concurrency server code",
+        "Core libraries: collections, concurrency utilities, JDBC, Swing, and JavaFX",
+        "Diagnosing issues in the Java Memory Model, class loading, and concurrency"
+      ],
+      "usedIn": [
+        "Enterprise Java services at Kuehne+Nagel",
+        "Automated JDK testing and defect investigation at Oracle",
+        "Independent EntityLocker and JPA2 examples"
+      ]
+    },
+    {
+      "slug": "spring",
+      "title": "Spring framework",
+      "summary": "Application framework for Java: dependency injection, web MVC, transactions, and data access.",
+      "logo": true,
+      "flow": [
+        "HTTP request",
+        "Controller",
+        "Service",
+        "Repository",
+        "Database"
+      ],
+      "official": "https://spring.io/projects/spring-framework",
+      "capabilities": [
+        "Inversion of Control container and dependency injection",
+        "Spring MVC for web applications and REST endpoints",
+        "Declarative transaction management",
+        "Data access through JDBC and JPA/Hibernate integration",
+        "Test support with context caching and mock environments"
+      ],
+      "usedIn": [
+        "Enterprise backend development at Kuehne+Nagel and Software Development & Solutions"
+      ]
+    },
+    {
+      "slug": "spring-boot",
+      "title": "Spring Boot",
+      "summary": "Opinionated layer on top of Spring for standalone, production-ready backend services.",
+      "logo": true,
+      "flow": [
+        "Starter dependencies",
+        "Auto-configuration",
+        "Embedded server",
+        "Executable JAR",
+        "Docker / Kubernetes"
+      ],
+      "official": "https://spring.io/projects/spring-boot",
+      "capabilities": [
+        "Auto-configuration and starter dependencies",
+        "Embedded servers packaged as executable JARs",
+        "Externalised configuration with profiles",
+        "Actuator endpoints for health checks and metrics",
+        "Containerised deployment with Docker and Kubernetes"
+      ],
+      "usedIn": [
+        "Enterprise backend services at Kuehne+Nagel"
+      ]
+    },
+    {
+      "slug": "jpa",
+      "title": "JPA",
+      "summary": "Java standard for object-relational mapping: entities, relations, and queries.",
+      "icon": "fa-database",
+      "flow": [
+        "Entity class",
+        "EntityManager",
+        "Persistence context",
+        "SQL",
+        "Database"
+      ],
+      "official": "https://jakarta.ee/specifications/persistence/",
+      "capabilities": [
+        "Mapping entities to tables with annotations, including one-to-many and many-to-many relations",
+        "JPQL and Criteria queries",
+        "Transactions and EntityManager lifecycle management",
+        "Lazy vs. eager loading trade-offs"
+      ],
+      "usedIn": [
+        "Relational persistence in enterprise Java services",
+        "Independent public JPA2 examples"
+      ]
+    },
+    {
+      "slug": "sql",
+      "title": "SQL",
+      "summary": "Relational query language used across PostgreSQL, Oracle Database, MySQL, and MS SQL.",
+      "icon": "fa-database",
+      "flow": [
+        "FROM and JOIN",
+        "WHERE",
+        "GROUP BY",
+        "HAVING",
+        "SELECT",
+        "ORDER BY"
+      ],
+      "capabilities": [
+        "Joins, subqueries, aggregation, and window functions",
+        "Schema design with keys, constraints, and indexes",
+        "Transactions, SKIP LOCKED queues, and isolation levels",
+        "Reading execution plans to optimise slow queries"
+      ],
+      "usedIn": [
+        "Relational data access and testing across professional engineering roles"
+      ]
+    },
+    {
+      "slug": "oracle",
+      "title": "Oracle Database",
+      "summary": "Enterprise relational database used across Java backend systems.",
+      "icon": "fa-database",
+      "flow": [
+        "Client application",
+        "Listener",
+        "Server process",
+        "SGA (buffer cache)",
+        "Data files"
+      ],
+      "official": "https://www.oracle.com/database/",
+      "capabilities": [
+        "PL/SQL procedures and packages",
+        "Query tuning with execution plans and indexes",
+        "Constraints, sequences, and transactions",
+        "Access from Java through JDBC and JPA"
+      ],
+      "usedIn": [
+        "Relational persistence in enterprise applications"
+      ]
+    },
+    {
+      "slug": "postgresql",
+      "title": "PostgreSQL",
+      "summary": "Open-source relational database used for backend persistence and worker coordination.",
+      "logo": true,
+      "flow": [
+        "Client query",
+        "Parser",
+        "Planner",
+        "Executor",
+        "Table storage (MVCC)"
+      ],
+      "official": "https://www.postgresql.org",
+      "capabilities": [
+        "Relational schemas with constraints, indexes, and MVCC transactions",
+        "JSON and array column types",
+        "SKIP LOCKED queues and pgvector embeddings for semantic search",
+        "Access from Java (JDBC/JPA), Rust, and Python"
+      ],
+      "usedIn": [
+        "Enterprise backend services and an independent indexing project"
+      ]
+    },
+    {
+      "slug": "angular",
+      "title": "Angular JS",
+      "summary": "Front-end framework for single-page web applications.",
+      "logo": true,
+      "flow": [
+        "Template",
+        "Component",
+        "Service",
+        "HTTP client",
+        "REST API"
+      ],
+      "official": "https://angular.dev",
+      "capabilities": [
+        "Component-based UI with templates and data binding",
+        "Dependency injection",
+        "Routing and forms",
+        "HTTP client for REST calls",
+        "Unit tests with Jasmine and Karma"
+      ],
+      "usedIn": [
+        "Additional professional frontend experience at Kuehne+Nagel"
+      ]
+    },
+    {
+      "slug": "react",
+      "title": "React JS",
+      "summary": "Component library for building interactive web user interfaces.",
+      "logo": true,
+      "flow": [
+        "State change",
+        "Component render",
+        "Virtual DOM diff",
+        "DOM update"
+      ],
+      "official": "https://react.dev",
+      "capabilities": [
+        "Function components with hooks for state and side effects",
+        "JSX templates",
+        "Declarative rendering with virtual DOM updates",
+        "Component tests with Jest and React Testing Library"
+      ],
+      "usedIn": [
+        "Additional professional frontend experience at Kuehne+Nagel"
+      ]
+    },
+    {
+      "slug": "maven",
+      "title": "Maven",
+      "summary": "Build and dependency management tool for Java projects.",
+      "logo": true,
+      "flow": [
+        "validate",
+        "compile",
+        "test",
+        "package",
+        "install",
+        "deploy"
+      ],
+      "official": "https://maven.apache.org",
+      "capabilities": [
+        "Standard lifecycle: compile, test, package, install, and deploy",
+        "Dependency management through pom.xml and scopes",
+        "Multi-module projects and parent POMs",
+        "Surefire unit test and Failsafe integration test plugins"
+      ],
+      "usedIn": [
+        "Java builds and test automation",
+        "Independent JPA2 examples"
+      ]
+    },
+    {
+      "slug": "hibernate",
+      "title": "Hibernate",
+      "summary": "ORM framework and JPA implementation for Java.",
+      "logo": true,
+      "flow": [
+        "Entity",
+        "Session",
+        "JDBC",
+        "SQL",
+        "Database"
+      ],
+      "official": "https://hibernate.org",
+      "capabilities": [
+        "Entity mapping, relations, and inheritance",
+        "First-level and second-level caching",
+        "Lazy loading and session management",
+        "HQL and Criteria queries"
+      ],
+      "usedIn": [
+        "Enterprise Java persistence",
+        "Independent JPA2 examples"
+      ]
+    },
+    {
+      "slug": "jenkins",
+      "title": "Jenkins",
+      "summary": "Open-source automation server for CI/CD pipelines.",
+      "logo": true,
+      "flow": [
+        "Commit",
+        "Build",
+        "Test",
+        "Quality gate",
+        "Deploy"
+      ],
+      "official": "https://www.jenkins.io",
+      "capabilities": [
+        "Declarative pipelines as code",
+        "Build agents and parallel stages",
+        "Integrations for Git, Maven, Docker, and Kubernetes",
+        "Triggered builds, artifact archiving, and test reporting"
+      ],
+      "usedIn": [
+        "Build and deployment automation at Kuehne+Nagel"
+      ]
+    },
+    {
+      "slug": "docker",
+      "title": "Docker",
+      "summary": "Containers for packaging and running services consistently across environments.",
+      "logo": true,
+      "flow": [
+        "Dockerfile",
+        "Image",
+        "Registry",
+        "Container"
+      ],
+      "official": "https://www.docker.com",
+      "capabilities": [
+        "Images built from Dockerfiles",
+        "Container runtime with process isolation",
+        "Multi-container setups with Docker Compose",
+        "Container registries for distribution"
+      ],
+      "usedIn": [
+        "Containerised backend delivery at Kuehne+Nagel and Taxify (now Bolt)"
+      ]
+    },
+    {
+      "slug": "kubernetes",
+      "title": "Kubernetes",
+      "summary": "Container orchestrator for running and scaling services.",
+      "logo": true,
+      "flow": [
+        "Ingress",
+        "Service",
+        "Pods",
+        "Nodes"
+      ],
+      "official": "https://kubernetes.io",
+      "capabilities": [
+        "Deployments with rolling updates and rollbacks",
+        "Services, ConfigMaps, and Secrets",
+        "Liveness and readiness probes",
+        "Horizontal workload scaling"
+      ],
+      "usedIn": [
+        "Containerised application delivery at Kuehne+Nagel"
+      ]
+    },
+    {
+      "slug": "git",
+      "title": "Git",
+      "summary": "Distributed version control system.",
+      "logo": true,
+      "flow": [
+        "Working directory",
+        "Staging area",
+        "Local repository",
+        "Remote repository"
+      ],
+      "official": "https://git-scm.com",
+      "capabilities": [
+        "Branching, merging, and rebasing",
+        "Pull request and code review workflows",
+        "History inspection with log, blame, and bisect",
+        "Recovery workflows with reflog"
+      ],
+      "usedIn": [
+        "Version control and collaborative development"
+      ]
+    },
+    {
+      "slug": "gitlab",
+      "title": "GitLab",
+      "summary": "Git hosting with integrated CI/CD pipelines.",
+      "logo": true,
+      "flow": [
+        "Merge request",
+        "Pipeline",
+        "Runner",
+        "Artifacts",
+        "Deploy"
+      ],
+      "official": "https://about.gitlab.com",
+      "capabilities": [
+        "Declarative pipelines in .gitlab-ci.yml",
+        "Merge requests with code review and approvals",
+        "Shared and self-hosted CI runners",
+        "Integrated container registry"
+      ],
+      "usedIn": [
+        "CI/CD automation at Kuehne+Nagel"
+      ]
+    },
+    {
+      "slug": "python",
+      "title": "Python",
+      "summary": "Scripting and backend automation language for operations, test infrastructure, quality checks, and AI pipelines.",
+      "logo": true,
+      "flow": [
+        "Source (.py)",
+        "Bytecode (.pyc)",
+        "Interpreter",
+        "Output"
+      ],
+      "official": "https://www.python.org",
+      "capabilities": [
+        "Automation scripts for operational and deployment workflows",
+        "Distributed test environment automation",
+        "Data processing and ML/Whisper worker pipelines",
+        "Python 2.7 and Python 3 maintenance"
+      ],
+      "usedIn": [
+        "Distributed test infrastructure at Oracle",
+        "Transcription and reporting in independent projects"
+      ]
+    },
+    {
+      "slug": "mockito",
+      "title": "Mockito",
+      "summary": "Mocking framework for Java unit tests.",
+      "icon": "fa-flask",
+      "flow": [
+        "Create mock",
+        "Stub: when(...).thenReturn",
+        "Run code under test",
+        "verify() calls"
+      ],
+      "official": "https://site.mockito.org",
+      "capabilities": [
+        "Stubbing return values and exceptions",
+        "Verifying interactions and invocation order",
+        "Argument matchers and captors",
+        "Spies for partial mocking"
+      ],
+      "usedIn": [
+        "Java testing at Oracle"
+      ]
+    },
+    {
+      "slug": "jmockit",
+      "title": "JMockit",
+      "summary": "Java testing toolkit supporting static methods, constructors, and final classes.",
+      "icon": "fa-flask",
+      "flow": [
+        "Mock target",
+        "Expectations block",
+        "Run code under test",
+        "Verifications block"
+      ],
+      "official": "https://jmockit.github.io",
+      "capabilities": [
+        "Mocking static methods, constructors, and final classes",
+        "Expectation-based and verification-based tests",
+        "Integration with JUnit and TestNG",
+        "Partial mocking of real objects"
+      ],
+      "usedIn": [
+        "Additional Java testing experience"
+      ]
+    },
+    {
+      "slug": "easymock",
+      "title": "EasyMock",
+      "summary": "Mock object library for Java following a record, replay, and verify workflow.",
+      "icon": "fa-flask",
+      "flow": [
+        "createMock()",
+        "Record expectations",
+        "replay()",
+        "Run code under test",
+        "verify()"
+      ],
+      "official": "https://easymock.org",
+      "capabilities": [
+        "Record expected calls, replay them, and verify",
+        "Strict and nice mocks",
+        "Argument matchers",
+        "JUnit integration"
+      ],
+      "usedIn": [
+        "Additional Java testing experience"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "slug": "general",
+      "shortLabel": "General CV",
+      "roleTitle": "Senior Software Engineer",
+      "targetAudience": "Senior backend and distributed systems engineering roles",
+      "pdfFilename": "Denis-Stepulenok-Senior-Software-Engineer.pdf",
+      "summary": "Senior software engineer specialising in Java backend services, distributed systems and enterprise integration. Experience includes Spring Boot, asynchronous messaging, relational databases, CI/CD and JDK testing. Independent projects use Rust and Python for data processing, semantic search and AI integrations.",
+      "focusHighlights": [
+        "Enterprise Java services and event-driven integration. Production messaging with Apache Kafka and Spring Kafka.",
+        "JVM concurrency and automated testing, including JDK defect investigation at Oracle."
+      ],
+      "skillCategoryOrder": [
+        "core",
+        "messaging-data",
+        "infra-devops",
+        "quality-engineering",
+        "additional-languages"
+      ],
+      "skillNames": [
+        "Java (6–25)",
+        "JVM & Concurrency",
+        "Spring Boot",
+        "Distributed Systems",
+        "SQL",
+        "PostgreSQL",
+        "Enterprise Integration",
+        "RabbitMQ",
+        "Apache Kafka",
+        "Oracle Database",
+        "Jenkins",
+        "GitLab CI/CD",
+        "JUnit",
+        "Python (2 & 3)",
+        "Rust"
+      ],
+      "caseStudyIds": [
+        "entity-concurrency-locking",
+        "messenger-archive-search"
+      ],
+      "githubProjectNames": [],
+      "includeCompactRoles": true,
+      "expectedPages": 2
+    },
+    {
+      "slug": "senior-java",
+      "shortLabel": "Senior Java Backend",
+      "roleTitle": "Senior Java Backend Engineer",
+      "targetAudience": "International Java / Spring Boot backend engineering teams",
+      "pdfFilename": "Denis-Stepulenok-Senior-Java-Engineer.pdf",
+      "summary": "Senior Java backend engineer with experience developing Spring Boot services, asynchronous integrations and relational data access. Earlier work includes JDK testing and defect investigation at Oracle.",
+      "focusHighlights": [
+        "Enterprise Java and Spring Boot services. Production messaging with Apache Kafka.",
+        "JVM concurrency, class loading and automated testing from JDK quality engineering.",
+        "Automated builds and deployments with Jenkins, GitLab CI/CD and container tooling."
+      ],
+      "skillCategoryOrder": [
+        "core",
+        "messaging-data",
+        "quality-engineering",
+        "infra-devops",
+        "additional-languages"
+      ],
+      "caseStudyIds": [
+        "entity-concurrency-locking",
+        "messenger-archive-search"
+      ],
+      "githubProjectNames": [
+        "EntityLocker",
+        "JPA2",
+        "SonarQubeChecker"
+      ],
+      "includeCompactRoles": false,
+      "expectedPages": 2,
+      "skillNames": [
+        "Java (6–25)",
+        "JVM & Concurrency",
+        "Spring Framework",
+        "Spring Boot",
+        "Distributed Systems",
+        "SQL",
+        "PostgreSQL",
+        "JPA / Hibernate",
+        "Enterprise Integration",
+        "RabbitMQ",
+        "Apache Kafka",
+        "Oracle Database",
+        "Docker / Compose",
+        "Kubernetes",
+        "Jenkins",
+        "GitLab CI/CD",
+        "JUnit",
+        "Mockito / JMockit / EasyMock"
+      ]
+    },
+    {
+      "slug": "distributed-systems",
+      "shortLabel": "Distributed Systems",
+      "roleTitle": "Senior Software Engineer — Distributed Systems",
+      "targetAudience": "Distributed backend, event-driven architecture & reliability engineering teams",
+      "pdfFilename": "Denis-Stepulenok-Distributed-Systems-Engineer.pdf",
+      "summary": "Senior backend engineer with experience in asynchronous services, enterprise integration, and distributed test infrastructure. Independent work explores retries, idempotent updates and JVM-local concurrency.",
+      "focusHighlights": [
+        "Production event-driven integration with Apache Kafka and Spring Kafka.",
+        "JDK testing and distributed test infrastructure at Oracle.",
+        "Independent archive indexing with deterministic IDs and replay after failure."
+      ],
+      "skillCategoryOrder": [
+        "core",
+        "messaging-data",
+        "infra-devops",
+        "quality-engineering",
+        "additional-languages"
+      ],
+      "caseStudyIds": [
+        "messenger-archive-search",
+        "entity-concurrency-locking",
+        "rust-desktop-tooling"
+      ],
+      "githubProjectNames": [
+        "EntityLocker",
+        "pythorust_tg",
+        "JPA2"
+      ],
+      "includeCompactRoles": false,
+      "expectedPages": 2
+    },
+    {
+      "slug": "fintech-integrations",
+      "shortLabel": "Fintech & Integrations",
+      "roleTitle": "Senior Software Engineer — Fintech & Integrations",
+      "targetAudience": "International fintech & high-reliability integration engineering teams",
+      "pdfFilename": "Denis-Stepulenok-Fintech-Engineer.pdf",
+      "summary": "Senior software engineer with experience in Java and Spring Boot services, asynchronous integration, and SQL-based data access. Brings automated testing and deployment experience to integration-focused engineering roles.",
+      "focusHighlights": [
+        "Enterprise Java integration and production messaging with Apache Kafka.",
+        "Jenkins and GitLab CI/CD for Java service delivery.",
+        "JDK quality engineering and automated test maintenance."
+      ],
+      "skillCategoryOrder": [
+        "core",
+        "messaging-data",
+        "quality-engineering",
+        "infra-devops",
+        "additional-languages"
+      ],
+      "caseStudyIds": [
+        "entity-concurrency-locking",
+        "messenger-archive-search"
+      ],
+      "githubProjectNames": [
+        "EntityLocker",
+        "JPA2",
+        "SonarQubeChecker"
+      ],
+      "includeCompactRoles": false,
+      "expectedPages": 2,
+      "skillNames": [
+        "Java (6–25)",
+        "JVM & Concurrency",
+        "Spring Boot",
+        "Distributed Systems",
+        "SQL",
+        "PostgreSQL",
+        "JPA / Hibernate",
+        "Enterprise Integration",
+        "RabbitMQ",
+        "Apache Kafka",
+        "Oracle Database",
+        "Docker / Compose",
+        "Kubernetes",
+        "Jenkins",
+        "GitLab CI/CD",
+        "JUnit"
+      ]
+    },
+    {
+      "slug": "wise",
+      "shortLabel": "Wise-Targeted (Java Backend)",
+      "roleTitle": "Senior Java Backend Engineer",
+      "targetAudience": "Tailored for Wise Senior Java / Distributed Backend engineering teams",
+      "pdfFilename": "Denis-Stepulenok-Wise-Senior-Java-Engineer.pdf",
+      "summary": "Senior Java backend engineer experienced in Spring Boot, production Apache Kafka messaging and relational data access. Investigated JDK defects at Oracle and built high-load services at Taxify (now Bolt).",
+      "focusHighlights": [
+        "Enterprise Java and Spring Boot development, relational data access and CI/CD automation.",
+        "JVM concurrency and JDK quality engineering at Oracle.",
+        "High-load backend service development at Taxify (now Bolt)."
+      ],
+      "skillCategoryOrder": [
+        "core",
+        "messaging-data",
+        "quality-engineering",
+        "infra-devops",
+        "ai-engineering"
+      ],
+      "caseStudyIds": [
+        "entity-concurrency-locking",
+        "messenger-archive-search"
+      ],
+      "githubProjectNames": [
+        "EntityLocker",
+        "JPA2",
+        "SonarQubeChecker"
+      ],
+      "includeCompactRoles": false,
+      "expectedPages": 2,
+      "skillNames": [
+        "Java (6–25)",
+        "JVM & Concurrency",
+        "Spring Boot",
+        "Distributed Systems",
+        "SQL",
+        "PostgreSQL",
+        "RabbitMQ",
+        "Apache Kafka",
+        "Jenkins",
+        "GitLab CI/CD",
+        "JUnit",
+        "Model Context Protocol (MCP)"
+      ]
+    },
+    {
+      "slug": "genai-platform",
+      "shortLabel": "Generative AI & LLM Platform",
+      "roleTitle": "Senior Software Engineer — Distributed Systems & Generative AI Platform",
+      "targetAudience": "Wise (Tallinn — Generative AI Platform, Machine Learning Platform & FinCrime AI) and fintech LLM infrastructure teams",
+      "pdfFilename": "Denis-Stepulenok-GenAI-Platform-Engineer.pdf",
+      "summary": "Senior software engineer bridging 8+ years of high-reliability Java/JVM and distributed event-driven systems (Kuehne+Nagel, Taxify/Bolt, Oracle JDK) with production-grade LLM infrastructure: RAG and semantic search pipelines, Model Context Protocol (MCP) servers, deterministic guardrails, idempotent asynchronous processing, and AI-assisted delivery automation.",
+      "focusHighlights": [
+        "High-reliability Java/JVM, Spring Boot, Kafka, RabbitMQ, and PostgreSQL engineering with transactional outbox, idempotent consumers, and CI/CD automation.",
+        "RAG & semantic search pipeline (Rust, Python, PostgreSQL, Qdrant, MCP) with deterministic UUIDv5 upserts, SKIP LOCKED worker coordination, and replay-safe checkpoints.",
+        "Fintech LLM gateway reference architecture covering deterministic PII redaction, JSON schema validation, fallback routing, and outbox-backed compliance auditing."
+      ],
+      "skillGroups": [
+        {
+          "title": "Backend & Distributed Core",
+          "items": [
+            "Java (6–25)",
+            "Spring Boot",
+            "JVM Concurrency & JMM",
+            "Apache Kafka",
+            "RabbitMQ",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "title": "AI / LLM Infrastructure",
+          "items": [
+            "Semantic Search & Vector Indexing (Qdrant)",
+            "Model Context Protocol (MCP)",
+            "RAG Pipelines",
+            "Deterministic Workflows",
+            "Python",
+            "Rust"
+          ]
+        },
+        {
+          "title": "Cloud, Delivery & Reliability",
+          "items": [
+            "Docker",
+            "Kubernetes",
+            "CI/CD (GitLab CI, Jenkins, GitHub Actions)",
+            "Transactional Outbox",
+            "Idempotency",
+            "Observability"
+          ]
+        }
+      ],
+      "skillCategoryOrder": [
+        "core",
+        "ai-engineering",
+        "messaging-data",
+        "infra-devops",
+        "additional-languages"
+      ],
+      "caseStudyIds": [
+        "messenger-archive-search",
+        "entity-concurrency-locking"
+      ],
+      "githubProjectNames": [
+        "EntityLocker",
+        "pythorust_tg",
+        "SonarQubeChecker"
+      ],
+      "includeCompactRoles": false,
+      "expectedPages": 2
+    },
+    {
+      "slug": "ai-mcp",
+      "shortLabel": "AI Integration / MCP",
+      "roleTitle": "AI Integration / MCP Engineer",
+      "targetAudience": "AI platform, semantic search & Model Context Protocol engineering teams",
+      "pdfFilename": "Denis-Stepulenok-AI-Engineer.pdf",
+      "summary": "Senior backend engineer with independent Rust and Python projects in transcription, semantic search and Model Context Protocol integrations. Professional Java experience includes enterprise services, asynchronous integrations and automated delivery.",
+      "focusHighlights": [
+        "Independent messenger archive using Whisper transcription, Qdrant search and an MCP interface.",
+        "Public Rust and Python utilities for Telegram automation and quality reporting."
+      ],
+      "skillCategoryOrder": [
+        "ai-engineering",
+        "additional-languages",
+        "messaging-data",
+        "core",
+        "infra-devops"
+      ],
+      "caseStudyIds": [
+        "messenger-archive-search",
+        "rust-desktop-tooling"
+      ],
+      "githubProjectNames": [
+        "pythorust_tg",
+        "SonarQubeChecker",
+        "FunnyFileManager",
+        "RustShot"
+      ],
+      "includeCompactRoles": false,
+      "expectedPages": 2
+    },
+    {
+      "slug": "full",
+      "shortLabel": "Full Professional CV",
+      "roleTitle": "Senior Software Engineer — Java & Distributed Systems",
+      "targetAudience": "Comprehensive career history, independent project case studies & open-source record",
+      "pdfFilename": "Denis-Stepulenok-Full-CV.pdf",
+      "summary": "Complete software engineering history, including Java backend development, asynchronous services, JDK quality engineering and independent projects in Rust, Python and AI integrations.",
+      "focusHighlights": [
+        "Professional experience at Kuehne+Nagel, Taxify (now Bolt), Oracle and earlier employers.",
+        "Independent public projects and educational architecture examples."
+      ],
+      "skillCategoryOrder": [
+        "core",
+        "messaging-data",
+        "infra-devops",
+        "additional-languages",
+        "ai-engineering",
+        "quality-engineering"
+      ],
+      "caseStudyIds": [
+        "messenger-archive-search",
+        "entity-concurrency-locking",
+        "rust-desktop-tooling"
+      ],
+      "githubProjectNames": [
+        "pythorust_tg",
+        "FunnyFileManager",
+        "RustShot",
+        "SonarQubeChecker",
+        "EntityLocker",
+        "JPA2"
+      ],
+      "includeCompactRoles": true,
+      "expectedPages": 3
+    }
+  ],
+  "publicProfile": {
+    "contentRevisionDate": "2026-11-27",
+    "employmentIds": [
+      "kuehne-nagel",
+      "taxify-bolt",
+      "oracle",
+      "sds",
+      "bonus-club",
+      "early-engineering-2005",
+      "i-free",
+      "spb-etu-research"
+    ],
+    "projectNames": [
+      "pythorust_tg",
+      "FunnyFileManager",
+      "RustShot",
+      "SonarQubeChecker",
+      "EntityLocker",
+      "JPA2"
+    ],
+    "skillIds": [
+      "java",
+      "jvm-concurrency",
+      "spring-framework",
+      "spring-boot",
+      "distributed-systems",
+      "microservices",
+      "sql",
+      "postgresql",
+      "jpa-hibernate",
+      "enterprise-integration",
+      "software-design-algorithms",
+      "rabbitmq",
+      "apache-kafka",
+      "oracle-database",
+      "redis",
+      "valkey",
+      "qdrant",
+      "vector-databases",
+      "docker",
+      "kubernetes",
+      "helm",
+      "jenkins",
+      "gitlab-ci-cd",
+      "github-actions",
+      "maven",
+      "git",
+      "aws",
+      "terraform",
+      "linux-systemd-bash",
+      "nginx-caddy-cloudflare",
+      "prometheus-grafana",
+      "python",
+      "rust",
+      "typescript",
+      "node-js",
+      "go-gin-grpc",
+      "react",
+      "angularjs",
+      "svelte-sveltekit",
+      "mcp",
+      "rag-embeddings-semantic-search",
+      "local-llms-ollama",
+      "large-language-models-claude-gpt-gemini",
+      "ai-assisted-development-claude-code-codex-copilot-gemini",
+      "junit",
+      "mockito-jmockit-easymock",
+      "tdd",
+      "integration-testing",
+      "cucumber-gherkin-bdd",
+      "playwright-vitest-selenide",
+      "continuous-integration"
+    ],
+    "roleAlignment": [
+      {
+        "id": "senior-java-backend-engineer",
+        "title": "Senior Java Backend Engineer",
+        "alignment": "primary-target",
+        "competencyIds": [
+          "java",
+          "spring-boot",
+          "sql",
+          "postgresql",
+          "apache-kafka",
+          "junit"
+        ],
+        "limitations": [
+          "Employment scope is candidate-reported. Public code is independent work."
+        ],
+        "requiresConfirmation": [
+          "Service ownership, recent JVM deployment versions and role-specific on-call expectations."
+        ]
+      },
+      {
+        "id": "senior-software-engineer",
+        "title": "Senior Software Engineer",
+        "alignment": "primary-target",
+        "competencyIds": [
+          "java",
+          "distributed-systems",
+          "software-design-algorithms",
+          "integration-testing",
+          "continuous-integration"
+        ],
+        "limitations": [
+          "The public CV records individual engineering responsibilities."
+        ],
+        "requiresConfirmation": [
+          "Team leadership, mentoring scope and decision ownership for a specific vacancy."
+        ]
+      },
+      {
+        "id": "distributed-systems-engineer",
+        "title": "Distributed Systems Engineer",
+        "alignment": "primary-target",
+        "competencyIds": [
+          "distributed-systems",
+          "apache-kafka",
+          "rabbitmq",
+          "postgresql",
+          "jvm-concurrency"
+        ],
+        "limitations": [
+          "Independent diagrams demonstrate design decisions under stated assumptions. Employer topology is out of scope."
+        ],
+        "requiresConfirmation": [
+          "Production scale, failure recovery ownership and the target role’s consistency requirements."
+        ]
+      },
+      {
+        "id": "enterprise-integration-engineer",
+        "title": "Enterprise Integration Engineer",
+        "alignment": "related-role",
+        "competencyIds": [
+          "enterprise-integration",
+          "spring-boot",
+          "apache-kafka",
+          "rabbitmq",
+          "jpa-hibernate"
+        ],
+        "limitations": [
+          "The public employment record gives only high-level integration responsibilities."
+        ],
+        "requiresConfirmation": [
+          "Domain contracts, integration governance and system ownership relevant to the vacancy."
+        ]
+      },
+      {
+        "id": "software-reliability-engineer",
+        "title": "Software Reliability Engineer",
+        "alignment": "related-role",
+        "competencyIds": [
+          "integration-testing",
+          "continuous-integration",
+          "jenkins",
+          "docker",
+          "kubernetes"
+        ],
+        "limitations": [
+          "The public evidence is stronger for testing, release automation and backend engineering than for a dedicated SRE role."
+        ],
+        "requiresConfirmation": [
+          "Incident leadership, on-call depth, SLO ownership and infrastructure scope."
+        ]
+      },
+      {
+        "id": "ai-integration-engineer",
+        "title": "AI Integration Engineer",
+        "alignment": "independent-project-fit",
+        "competencyIds": [
+          "mcp",
+          "rag-embeddings-semantic-search",
+          "rust",
+          "python",
+          "qdrant"
+        ],
+        "limitations": [
+          "This alignment rests primarily on independent integration, retrieval and tooling work."
+        ],
+        "requiresConfirmation": [
+          "Production AI ownership, formal evaluations and model-training requirements."
+        ]
+      }
+    ],
+    "caseRepositoryNames": {
+      "messenger-archive-search": "pythorust_tg",
+      "entity-concurrency-locking": "EntityLocker",
+      "rust-desktop-tooling": "RustShot"
+    }
+  }
+}
