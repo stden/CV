@@ -63,7 +63,7 @@ These files support candidate, resume, skill, evidence, project and role lookup.
 
 ## 🗃️ Edit and review factual content
 
-Update [`data/cv.json`](data/cv.json) and regenerated public files together. Skills distinguish primary professional experience, additional professional experience, independent engineering and familiarity. Employer sections use publishable descriptions of responsibilities. A metric or achievement requires verified evidence and explicit publication approval.
+Update [`data/cv.json`](data/cv.json) and regenerated public files together. The repository also models these aggregates, referential invariants, and provenance rules declaratively in [`domain/portfolio.cvdsl`](domain/portfolio.cvdsl) — see [`docs/DOMAIN_MODEL.md`](docs/DOMAIN_MODEL.md) for the bounded-context and ER breakdown, and run `npm run dsl:check` (`npm run dsl:export` to regenerate) to verify parity. Skills distinguish primary professional experience, additional professional experience, independent engineering and familiarity. Employer sections use publishable descriptions of responsibilities. A metric or achievement requires verified evidence and explicit publication approval.
 
 Every architecture example and case study carries declared independent personal, public open-source, or independent educational provenance. Keep the profile's availability, relocation and work-authorisation fields disabled unless approved. The general Senior Software Engineer CV is the main download. The comprehensive CV and existing variant URLs remain available.
 
