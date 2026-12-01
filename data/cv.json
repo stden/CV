@@ -84,10 +84,10 @@
       "compact": false,
       "summary": "Develop and maintain enterprise Java backend services and integrations, and support automated software delivery.",
       "responsibilities": [
-        "Engineered enterprise Java (6–25) and Spring Boot backend services integrating PostgreSQL and Oracle Database via SQL, JPA, and Hibernate, sustaining [TODO_METRIC: daily transactions or request volume] with [TODO_METRIC: availability or error-rate outcome].",
-        "Built event-driven messaging pipelines with Apache Kafka and RabbitMQ, processing [TODO_METRIC: events/sec or daily message volume].",
-        "Improved the reliability of message processing across distributed workflows, achieving [TODO_METRIC: % incident/duplicate reduction or recovery-time improvement].",
-        "Automated build, JUnit test, and containerised deployment workflows with Jenkins, GitLab CI/CD, Docker, and Kubernetes, delivering [TODO_METRIC: build-time or release-frequency improvement]."
+        "Engineered enterprise Java (6–25) and Spring Boot backend services integrating PostgreSQL and Oracle Database via SQL, JPA, and Hibernate to support dependable, maintainable production workflows.",
+        "Built event-driven messaging pipelines with Apache Kafka and RabbitMQ to decouple asynchronous service integrations across enterprise systems.",
+        "Improved message processing reliability across distributed workflows to reduce failure impact and simplify operational recovery.",
+        "Automated build, JUnit test, and containerised deployment workflows with Jenkins, GitLab CI/CD, Docker, and Kubernetes for repeatable, low-friction releases."
       ],
       "projectTechnologies": [
         "Java",
@@ -122,9 +122,9 @@
       "compact": false,
       "summary": "Developed high-load Node.js backend services and web tools.",
       "responsibilities": [
-        "Developed high-load Node.js (TypeScript/JavaScript) microservices and REST APIs backed by Redis and MySQL, serving [TODO_METRIC: throughput outcome] at [TODO_METRIC: latency outcome].",
-        "Operated cloud-hosted backend infrastructure across Docker, AWS, Microsoft Azure, and Google App Engine, improving deployment consistency and [TODO_METRIC: uptime or scaling/deployment outcome].",
-        "Built web tooling backed by MySQL, reducing manual effort by [TODO_METRIC: % effort saved or turnaround reduction]."
+        "Developed high-load Node.js (TypeScript/JavaScript) microservices and REST APIs backed by Redis and MySQL for low-latency, high-throughput service operations.",
+        "Operated cloud-hosted backend infrastructure across Docker, AWS, Microsoft Azure, and Google App Engine to keep deployments consistent and scalable.",
+        "Built web tooling backed by MySQL to streamline routine workflows and reduce manual operational overhead."
       ],
       "projectTechnologies": [
         "Node.js",
@@ -155,9 +155,9 @@
       "compact": false,
       "summary": "Investigated JDK defects and developed automated tests for Java platform releases.",
       "responsibilities": [
-        "Investigated JDK defects across concurrency, the Java Memory Model, and class loading and verified platform fixes across test runs, resolving [TODO_METRIC: defects verified or regression escape-rate impact].",
-        "Engineered and stabilised automated Java, JUnit, and Jemmy test suites for Java platform releases, improving suite reliability by [TODO_METRIC: % flaky-test reduction or pass-rate gain].",
-        "Automated test environment provisioning and execution using Python and scripting tools, cutting maintenance overhead by [TODO_METRIC: % provisioning or triage time saved]."
+        "Investigated JDK defects across concurrency, the Java Memory Model, and class loading and verified platform fixes across test runs to prevent release regressions.",
+        "Engineered and stabilised automated Java, JUnit, and Jemmy test suites for Java platform releases to improve run consistency and defect detection.",
+        "Automated test environment provisioning and execution using Python and scripting tools to reduce environment setup and maintenance overhead."
       ],
       "projectTechnologies": [
         "Java",
