@@ -3,7 +3,7 @@ const { relevance } = require('./vacancy-match');
 function md(value) {
     return String(value ?? '').replace(/\s+/g, ' ').trim()
         .replace(/[&<>]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[character])
-        .replace(/[\\`*_{}\[\]()!#|~]/g, '\\$&');
+        .replace(/[\\`*_{}[\]()!#|~]/g, '\\$&');
 }
 
 function bullets(items) {

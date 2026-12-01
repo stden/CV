@@ -4,6 +4,7 @@ node_modules
 .build/
 _site/
 .lighthouse/
+.benchmarks/
 test-results/
 playwright-report/
 .confidential-denylist

@@ -19,6 +19,17 @@ CV_PUBLIC_ROOT=_site npm run preview
 
 The preview mounts the verified artifact at [http://127.0.0.1:4174/CV/](http://127.0.0.1:4174/CV/). Set `CV_PREVIEW_PORT` for browser tests if port 4174 is occupied. The optional project verification command writes a local snapshot into ignored `.build/`. Pages use that snapshot during generation and show “Not verified” for unavailable CI evidence. HTML and SVG are reproducible for a fixed data and verification snapshot. PDF layout and text are tested across builds. Chromium adds generation timestamps to PDFs.
 
+Run static checks and performance/asset-budget benchmarks after staging:
+
+```sh
+npm run lint
+npm run bench
+npm run bench:check
+```
+
+- `npm run lint` runs ESLint (`lint:js`), Stylelint (`lint:css`), `html-validate` (`lint:html`), and JSON/locale checks (`lint:data`).
+- `npm run bench` times data loading, static generators, confidentiality scanning, link validation, and vacancy matching while reporting raw/gzip asset sizes. Pass `--include-pdfs` for PDF timing or `--save` / `--compare` to track baselines in `.benchmarks/`. `npm run bench:check` enforces artifact size and timing budgets.
+
 ## 📄 Portfolio pages
 
 The homepage highlights experience, core skills, selected work and contact details. A dedicated contact page is also available at `/contact/`. Full employment history is in `/experience/`, the technology catalogue in `/skills/`, independent project details in `/projects/`, and engineering diagrams in `/architecture/`. All seven CV versions remain available at `/cv/`.

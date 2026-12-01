@@ -437,7 +437,7 @@ ${itemsHtml}
       <h2 id="skills-heading" class="section-title">${ui(data, 'skills.section')}</h2>
     </div>
     <div class="skills-toolbar">
-      <div class="tier-legend" aria-label="${ui(data, 'skills.legend')}">
+      <div class="tier-legend" role="group" aria-label="${ui(data, 'skills.legend')}">
         <span class="tier-pill tier-core">${tierLabels.core}</span>
         <span class="tier-pill tier-additional">${tierLabels.additional}</span>
         <span class="tier-pill tier-personal">${tierLabels.personal}</span>

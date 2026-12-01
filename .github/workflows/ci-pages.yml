@@ -68,6 +68,25 @@ jobs:
           CONFIDENTIAL_DENYLIST: ${{ github.ref == 'refs/heads/main' && secrets.CONFIDENTIAL_DENYLIST || '' }}
         run: npm run stage:public
 
+      - name: Run linters
+        run: |
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          if ! npm run lint > "$log" 2>&1; then
+            echo "::error::PUBLIC_LINT_FAILED"
+            exit 1
+          fi
+
+      - name: Check build performance and artifact size budgets
+        if: env.APPROVED_RELEASE != 'true'
+        run: |
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          if ! npm run bench:check -- --iterations 2 > "$log" 2>&1; then
+            echo "::error::PUBLIC_BENCHMARK_BUDGET_FAILED"
+            exit 1
+          fi
+
       - name: Check HTML, PDF and content policy regressions
         run: |
           log="$(mktemp)"
