@@ -7,22 +7,22 @@ const LOCALES = {
     en: {
         title: 'Senior Software Engineer — Java & Distributed Systems',
         location: 'Tallinn, Estonia',
-        proficiency: ['Russian: Native', 'English: Intermediate'],
+        proficiency: ['Russian: Native', 'English: Upper-Intermediate (B2)'],
     },
     et: {
         title: 'Vanemtarkvarainsener — Java ja hajussüsteemid',
         location: 'Tallinn, Eesti',
-        proficiency: ['Vene keel: Emakeel', 'Inglise keel: Kesktase'],
+        proficiency: ['Vene keel: Emakeel', 'Inglise keel: Kesktase+ (B2)'],
     },
     de: {
         title: 'Senior Software Engineer – Java und verteilte Systeme',
         location: 'Tallinn, Estland',
-        proficiency: ['Russisch: Muttersprache', 'Englisch: Mittelstufe'],
+        proficiency: ['Russisch: Muttersprache', 'Englisch: Gute Kenntnisse (B2)'],
     },
     ru: {
         title: 'Старший инженер-программист — Java и распределённые системы',
         location: 'Таллин, Эстония',
-        proficiency: ['Русский: Родной', 'Английский: Средний уровень'],
+        proficiency: ['Русский: Родной', 'Английский: Выше среднего (B2)'],
     },
 };
 const ROUTES = [

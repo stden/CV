@@ -25,7 +25,9 @@ function resumeSections({ candidate, skillsEvidence }) {
         ['Independent projects', candidate.projects.flatMap(({ name, summary, url }) => [name, summary, url, ''])],
         ['Languages', candidate.languages.map(({ name, level }) => `${name}: ${level}`)],
         ['Contact and CV', [
-            candidate.profiles.contact, candidate.profiles.linkedin, candidate.profiles.github, candidate.cv.web, candidate.cv.pdf,
+            candidate.profiles.contact, candidate.profiles.linkedin, candidate.profiles.github,
+            candidate.cv.web, candidate.cv.pdf,
+            candidate.cv.genaiWeb, candidate.cv.genaiPdf, candidate.cv.architecture,
         ]],
     ];
 }
@@ -63,6 +65,9 @@ The English portfolio is the canonical profile. Employment is candidate-reported
 - [Resume Markdown](${base}resume.md): Human-readable CV with sources.
 - [Resume text](${base}resume.txt): Plain-text CV.
 - [English CV PDF](${candidate.cv.pdf}): Tagged A4 resume.
+- [Generative AI & LLM Platform CV](${candidate.cv.genaiWeb}): Targeted web CV for Distributed Systems & GenAI Platform roles.
+- [Generative AI & LLM Platform PDF](${candidate.cv.genaiPdf}): Targeted two-page A4 resume.
+- [Architecture portfolio](${candidate.cv.architecture}): Interactive diagrams including LLM Gateway, PII Guardrails & Audit Pipeline.
 - [Candidate profile](${base}candidate.json): Structured identity, experience and public projects.
 
 ## Evidence

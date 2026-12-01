@@ -131,6 +131,7 @@ function checkPdfs(data, code = 'en', variants = data.variants) {
             }
         }
         assert.ok(!/\b9[0-9]%\b/.test(text), `${variant.pdfFilename} must not contain arbitrary skill percentage bars`);
+        assert.ok(!text.includes('[, updated'), `${variant.pdfFilename} must not contain empty CI metadata brackets`);
         const headingKeys = ['pdf.summary', 'pdf.skills', 'experience.section', 'common.education', 'common.languages'];
         for (const heading of headingKeys.map((key) => data.t(`ui.${key}`))) {
             assert.ok(text.toLowerCase().includes(heading.toLowerCase()), 'PUBLIC_PDF_HEADING_MISSING');

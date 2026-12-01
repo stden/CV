@@ -112,7 +112,7 @@
       </article>
       <article class="skill-card">
         <h3>Taristu ja DevOps</h3>
-        <ul class="skill-items"><li><a class="tier-pill tier-core" href="../tech/jenkins.html">Jenkins</a></li><li><a class="tier-pill tier-core" href="../tech/gitlab.html">GitLab CI/CD</a></li></ul>
+        <ul class="skill-items"><li><a class="tier-pill tier-additional" href="../tech/docker.html">Docker / Compose</a></li><li><a class="tier-pill tier-additional" href="../tech/kubernetes.html">Kubernetes</a></li><li><a class="tier-pill tier-core" href="../tech/jenkins.html">Jenkins</a></li><li><a class="tier-pill tier-core" href="../tech/gitlab.html">GitLab CI/CD</a></li></ul>
       </article>
       <article class="skill-card">
         <h3>Tarkvara kvaliteet</h3>
@@ -136,7 +136,7 @@
         </div>
         <p class="role-company">Tallinn, Eesti</p>
         <p class="role-summary">Arendan ja hooldan ettevõtete Java taustateenuseid ja liidestusi ning toetan tarkvara automatiseeritud tarnet.</p>
-        <ul class="bullet-list"><li>Arendasin ettevõtte Java (6–25) ja Spring Booti taustateenuseid, mis liidestuvad PostgreSQL-i ja Oracle Database’iga SQL-i, JPA ja Hibernate’i kaudu, tagades töökindlad ja hästi hooldatavad tootmistöövood.</li><li>Ehitasin sündmuspõhiseid sõnumitorusid Apache Kafka ja RabbitMQ abil, et lahutada asünkroonsed teenuseliidestused ettevõtte süsteemide vahel.</li><li>Parandasin sõnumitöötluse töökindlust hajutatud töövoogudes, et vähendada tõrgete mõju ja lihtsustada taastamist.</li><li>Automatiseerisin koostamise, JUniti testid ja konteinerites juurutamise Jenkinsi, GitLab CI/CD, Dockeri ja Kubernetese abil, tagades korduvkasutatavad ja sujuvad väljalasked.</li></ul>
+        <ul class="bullet-list"><li>Arendasin ja haldasin üle 8 aasta ettevõtte Java (6–25) ja Spring Booti taustateenuseid, liidestades need PostgreSQL-i ja Oracle Database’iga SQL-i, JPA ja Hibernate’i kaudu hooldatavate tootmistöövoogude jaoks.</li><li>Ehitasin sündmuspõhiseid sõnumitorusid Apache Kafka ja RabbitMQ abil, et lahutada asünkroonsed teenuseliidestused ettevõtte süsteemide vahel.</li><li>Parandasin sõnumitöötluse töökindlust hajutatud töövoogudes, et vähendada tõrgete mõju ja lihtsustada taastamist.</li><li>Automatiseerisin koostamise, JUniti testid ja konteinerites juurutamise Jenkinsi, GitLab CI/CD, Dockeri ja Kubernetese abil, tagades korduvkasutatavad ja sujuvad väljalasked.</li></ul>
         <ul class="badge-list"><li><a class="badge" href="../tech/java.html">Java</a></li><li><a class="badge" href="../tech/spring-boot.html">Spring Boot</a></li><li><span class="badge">RabbitMQ</span></li><li><span class="badge">Apache Kafka</span></li><li><a class="badge" href="../tech/sql.html">SQL</a></li><li><a class="badge" href="../tech/postgresql.html">PostgreSQL</a></li><li><a class="badge" href="../tech/oracle.html">Oracle Database</a></li><li><a class="badge" href="../tech/jenkins.html">Jenkins</a></li><li><a class="badge" href="../tech/gitlab.html">GitLab CI/CD</a></li><li><a class="badge" href="../tech/docker.html">Docker</a></li><li><a class="badge" href="../tech/kubernetes.html">Kubernetes</a></li></ul>
       </article>
       <article class="role-card">
@@ -156,7 +156,7 @@
         </div>
         <p class="role-company">Peterburi</p>
         <p class="role-summary">Uurisin JDK vigu ja arendasin Java platvormi väljalasete jaoks automaatteste.</p>
-        <ul class="bullet-list"><li>Uurisin JDK tõrkeid samaaegse töö, Java mälumudeli ja klasside laadimise alal ning kontrollisin parandusi testkäivitustes, et ennetada väljalaskeregressioone.</li><li>Arendasin ja stabiliseerisin Java, JUniti ja Jemmy automatiseeritud testikomplekte Java platvormi väljalasetele, parandades käivituste järjepidevust ja vigade tuvastamist.</li><li>Automatiseerisin testkeskkondade ettevalmistamise ja testide käivitamise Pythoni ja skriptimistööriistade abil, vähendades seadistus- ja hoolduskoormust.</li></ul>
+        <ul class="bullet-list"><li>Uurisin üle 3 aasta JDK tõrkeid samaaegse töö, Java mälumudeli ja klasside laadimise alal ning kontrollisin parandusi testkäivitustes, et ennetada Java väljalaskeregressioone.</li><li>Arendasin ja stabiliseerisin Java, JUniti ja Jemmy automatiseeritud testikomplekte Java platvormi väljalasetele, parandades käivituste järjepidevust ja vigade tuvastamist.</li><li>Automatiseerisin testkeskkondade ettevalmistamise ja testide käivitamise Pythoni ja skriptimistööriistade abil, vähendades seadistus- ja hoolduskoormust.</li></ul>
         <ul class="badge-list"><li><a class="badge" href="../tech/java.html">Java</a></li><li><span class="badge">JVM</span></li><li><a class="badge" href="../tech/java.html">JDK</a></li><li><span class="badge">JUnit</span></li><li><span class="badge">Jemmy</span></li><li><a class="badge" href="../tech/python.html">Python</a></li></ul>
       </article>
       <article class="role-card">
@@ -217,18 +217,18 @@
     <h2>Valitud projektid</h2>
     <div class="case-grid">
       <article class="card">
-        <span class="case-scope case-scope-personal">Avatud lähtekoodiga Java projekt · github.com/stden/EntityLocker</span>
-        <h3 class="card-title">EntityLocker — olemipõhine Java lukustusvahend</h3>
-        <p class="card-body"><strong>Probleem:</strong> Uurida, kuidas Java lõimed saavad ühes protsessis olemi võtme alusel oma tööd koordineerida.</p>
-        <p class="card-body" style="margin-top:0.5rem"><strong>Arhitektuur:</strong> Lõimekindel kujutus seob olemitunnused taassisenemist lubavate lukkudega. Lõimekohane väärtus jälgib lukustamise järjekorda ja lükkab pesastatud väiksema tunnuse tagasi. Kriitilisest sektsioonist väljudes püütakse registrikirje eemaldada.</p>
-        <p class="card-body" style="margin-top:0.5rem"><strong>Tehnoloogiad:</strong> Java, ConcurrentHashMap, ReentrantLock, JUnit</p>
-      </article>
-      <article class="card">
         <span class="case-scope case-scope-personal">Iseseisev isiklik projekt</span>
         <h3 class="card-title">Sõnumiarhiiv ja semantiline otsing</h3>
         <p class="card-body"><strong>Probleem:</strong> Leida privaatsest sõnumiarhiivist teksti ja transkribeeritud heli tähenduse järgi.</p>
         <p class="card-body" style="margin-top:0.5rem"><strong>Arhitektuur:</strong> Rust loeb sõnumid MTProto kaudu PostgreSQL-i, kus tööprotsessid võtavad Whisperi transkribeerimistöid realukkudega (FOR UPDATE SKIP LOCKED). Rusti indekseerija kirjutab vektorid Qdranti deterministlike UUIDv5 ID-dega enne kontrollpunkti nihutamist ning kirjutuskaitsega MCP-server pakub tehisintellekti klientidele semantilist otsingut.</p>
         <p class="card-body" style="margin-top:0.5rem"><strong>Tehnoloogiad:</strong> Rust, Python, MTProto, PostgreSQL, Whisper, Qdrant, MCP</p>
+      </article>
+      <article class="card">
+        <span class="case-scope case-scope-personal">Avatud lähtekoodiga Java projekt · github.com/stden/EntityLocker</span>
+        <h3 class="card-title">EntityLocker — olemipõhine Java lukustusvahend</h3>
+        <p class="card-body"><strong>Probleem:</strong> Uurida, kuidas Java lõimed saavad ühes protsessis olemi võtme alusel oma tööd koordineerida.</p>
+        <p class="card-body" style="margin-top:0.5rem"><strong>Arhitektuur:</strong> Lõimekindel kujutus seob olemitunnused taassisenemist lubavate lukkudega. Lõimekohane väärtus jälgib lukustamise järjekorda ja lükkab pesastatud väiksema tunnuse tagasi. Kriitilisest sektsioonist väljudes püütakse registrikirje eemaldada.</p>
+        <p class="card-body" style="margin-top:0.5rem"><strong>Tehnoloogiad:</strong> Java, ConcurrentHashMap, ReentrantLock, JUnit</p>
       </article>
     </div>
     <h3 style="margin-top:1.75rem">Valitud avalikud repositooriumid</h3>

@@ -51,7 +51,7 @@ function renderPdfHtml(data, variant, fonts, { privateCv = false } = {}) {
         : skillRows.map(({ title, items }) =>
             `<p class="skill-row"><strong>${escapeHtml(title)}:</strong> ${escapeHtml(items.map(({ name }) => localizedSkillName(data, name)).join(', '))}</p>`).join('\n');
 
-    const rolesHtml = roles.map((role) => {
+    const renderRole = (role) => {
         const compact = role.compact && experienceFirst;
         const respList = compact
             ? `<p class="summary-line">${escapeHtml(role.summary)}</p>`
@@ -68,11 +68,12 @@ function renderPdfHtml(data, variant, fonts, { privateCv = false } = {}) {
     <span class="period">${escapeHtml(role.period)}</span>
   </div>
   <p class="meta">${escapeHtml(role.location)}${role.companyNote ? ` (${escapeHtml(role.companyNote)})` : ''}</p>
-  ${!role.compact ? `<p class="summary-line">${escapeHtml(role.summary)}</p>` : ''}
   ${respList}
   ${techLine}
 </article>`;
-    }).join('\n');
+    };
+    const primaryRolesHtml = roles.filter((r) => !r.compact).map(renderRole).join('\n');
+    const earlierRolesHtml = roles.filter((r) => r.compact).map(renderRole).join('\n');
 
     const casesHtml = variant.caseStudyIds
         .map((id) => caseById.get(id))
@@ -89,7 +90,13 @@ function renderPdfHtml(data, variant, fonts, { privateCv = false } = {}) {
     const reposHtml = variant.githubProjectNames
         .map((name) => repoByName.get(name))
         .filter(Boolean)
-        .map((r) => `<li><a href="${escapeHtml(r.url)}">${escapeHtml(r.name)}</a> (${escapeHtml(r.language)}): ${escapeHtml(r.description)} [${escapeHtml(r.ciStatus)}, ${label('pdf.updated', 'updated')} ${escapeHtml(r.latestActivity)}]</li>`)
+        .map((r) => {
+            const verification = data.githubProjectVerification?.[r.name];
+            const status = verification?.ciStatus
+                ? ` [${escapeHtml(verification.ciStatus)}${verification.latestActivity ? `, ${label('pdf.updated', 'updated')} ${escapeHtml(verification.latestActivity)}` : ''}]`
+                : '';
+            return `<li><a href="${escapeHtml(r.url)}">${escapeHtml(r.name)}</a> (${escapeHtml(r.language)}): ${escapeHtml(r.description)}${status}</li>`;
+        })
         .join('\n');
 
     const eduLine = data.education
@@ -103,7 +110,7 @@ function renderPdfHtml(data, variant, fonts, { privateCv = false } = {}) {
 </section>`;
     const experienceSection = `<section>
   <h2>${label('experience.section', 'Professional Experience')}</h2>
-  ${rolesHtml}
+  ${primaryRolesHtml}
 </section>`;
 
     return `<!DOCTYPE html>
@@ -184,6 +191,11 @@ ${casesHtml ? `<section>
 ${reposHtml ? `<section>
   <h2>${label('pdf.openSource', 'Open-Source Highlights')}</h2>
   <ul class="bullets">${reposHtml}</ul>
+</section>` : ''}
+
+${earlierRolesHtml ? `<section id="earlier-experience">
+  <h2>${label('experience.earlier', 'Earlier Engineering Roles (2001 – 2014)')}</h2>
+  ${earlierRolesHtml}
 </section>` : ''}
 
 <section>

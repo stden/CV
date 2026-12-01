@@ -112,7 +112,7 @@
       </article>
       <article class="skill-card">
         <h3>Инфраструктура и DevOps</h3>
-        <ul class="skill-items"><li><a class="tier-pill tier-core" href="../tech/jenkins.html">Jenkins</a></li><li><a class="tier-pill tier-core" href="../tech/gitlab.html">GitLab CI/CD</a></li></ul>
+        <ul class="skill-items"><li><a class="tier-pill tier-additional" href="../tech/docker.html">Docker / Compose</a></li><li><a class="tier-pill tier-additional" href="../tech/kubernetes.html">Kubernetes</a></li><li><a class="tier-pill tier-core" href="../tech/jenkins.html">Jenkins</a></li><li><a class="tier-pill tier-core" href="../tech/gitlab.html">GitLab CI/CD</a></li></ul>
       </article>
       <article class="skill-card">
         <h3>Инженерия качества</h3>
@@ -136,7 +136,7 @@
         </div>
         <p class="role-company">Таллин, Эстония</p>
         <p class="role-summary">Разрабатываю и поддерживаю корпоративные Java-сервисы и интеграции, участвую в автоматизации поставки ПО.</p>
-        <ul class="bullet-list"><li>Разрабатывал корпоративные бэкенд-сервисы на Java (6–25) и Spring Boot с интеграцией PostgreSQL и Oracle Database через SQL, JPA и Hibernate для надёжной и поддерживаемой работы в продакшене.</li><li>Строил событийно-ориентированные конвейеры сообщений на Apache Kafka и RabbitMQ для развязки асинхронных интеграций между корпоративными сервисами.</li><li>Повышал надёжность обработки сообщений в распределённых потоках, снижая влияние сбоев и упрощая восстановление работы.</li><li>Автоматизировал сборку, JUnit-тестирование и контейнерное развёртывание через Jenkins, GitLab CI/CD, Docker и Kubernetes для воспроизводимых и предсказуемых релизов.</li></ul>
+        <ul class="bullet-list"><li>Более 8 лет разрабатывал и сопровождал корпоративные бэкенд-сервисы на Java (6–25) и Spring Boot с интеграцией PostgreSQL и Oracle Database через SQL, JPA и Hibernate для поддерживаемой работы в продакшене.</li><li>Строил событийно-ориентированные конвейеры сообщений на Apache Kafka и RabbitMQ для развязки асинхронных интеграций между корпоративными сервисами.</li><li>Повышал надёжность обработки сообщений в распределённых потоках, снижая влияние сбоев и упрощая восстановление работы.</li><li>Автоматизировал сборку, JUnit-тестирование и контейнерное развёртывание через Jenkins, GitLab CI/CD, Docker и Kubernetes для воспроизводимых и предсказуемых релизов.</li></ul>
         <ul class="badge-list"><li><a class="badge" href="../tech/java.html">Java</a></li><li><a class="badge" href="../tech/spring-boot.html">Spring Boot</a></li><li><span class="badge">RabbitMQ</span></li><li><span class="badge">Apache Kafka</span></li><li><a class="badge" href="../tech/sql.html">SQL</a></li><li><a class="badge" href="../tech/postgresql.html">PostgreSQL</a></li><li><a class="badge" href="../tech/oracle.html">Oracle Database</a></li><li><a class="badge" href="../tech/jenkins.html">Jenkins</a></li><li><a class="badge" href="../tech/gitlab.html">GitLab CI/CD</a></li><li><a class="badge" href="../tech/docker.html">Docker</a></li><li><a class="badge" href="../tech/kubernetes.html">Kubernetes</a></li></ul>
       </article>
       <article class="role-card">
@@ -156,7 +156,7 @@
         </div>
         <p class="role-company">Санкт-Петербург</p>
         <p class="role-summary">Исследовал дефекты JDK и разрабатывал автоматизированные тесты для выпусков платформы Java.</p>
-        <ul class="bullet-list"><li>Расследовал дефекты JDK в области многопоточности, модели памяти Java и загрузки классов, проверяя исправления в тестовых прогонах для предотвращения регрессий в релизах.</li><li>Разрабатывал и стабилизировал автоматизированные наборы тестов на Java, JUnit и Jemmy для релизов платформы Java, повышая стабильность прогонов и выявление дефектов.</li><li>Автоматизировал подготовку и запуск тестовых сред с помощью Python и скриптовых инструментов, снижая затраты на настройку и сопровождение.</li></ul>
+        <ul class="bullet-list"><li>Более 3 лет расследовал дефекты JDK в области многопоточности, модели памяти Java и загрузки классов, проверяя исправления в тестовых прогонах для предотвращения регрессий в релизах Java.</li><li>Разрабатывал и стабилизировал автоматизированные наборы тестов на Java, JUnit и Jemmy для релизов платформы Java, повышая стабильность прогонов и выявление дефектов.</li><li>Автоматизировал подготовку и запуск тестовых сред с помощью Python и скриптовых инструментов, снижая затраты на настройку и сопровождение.</li></ul>
         <ul class="badge-list"><li><a class="badge" href="../tech/java.html">Java</a></li><li><span class="badge">JVM</span></li><li><a class="badge" href="../tech/java.html">JDK</a></li><li><span class="badge">JUnit</span></li><li><span class="badge">Jemmy</span></li><li><a class="badge" href="../tech/python.html">Python</a></li></ul>
       </article>
       <article class="role-card">
@@ -217,18 +217,18 @@
     <h2>Избранные проекты</h2>
     <div class="case-grid">
       <article class="card">
-        <span class="case-scope case-scope-personal">Открытый Java-проект · github.com/stden/EntityLocker</span>
-        <h3 class="card-title">EntityLocker — утилита для блокировки отдельных сущностей</h3>
-        <p class="card-body"><strong>Задача:</strong> Исследовать, как потоки Java могут координироваться по ключу сущности в одном процессе.</p>
-        <p class="card-body" style="margin-top:0.5rem"><strong>Архитектура:</strong> Потокобезопасная карта связывает идентификаторы сущностей с реентерабельными блокировками. Локальное значение потока фиксирует порядок захвата и отклоняет меньший вложенный идентификатор. При выходе из критической секции утилита пытается удалить запись из реестра.</p>
-        <p class="card-body" style="margin-top:0.5rem"><strong>Стек:</strong> Java, ConcurrentHashMap, ReentrantLock, JUnit</p>
-      </article>
-      <article class="card">
         <span class="case-scope case-scope-personal">Независимый личный проект</span>
         <h3 class="card-title">Архив сообщений и семантический поиск</h3>
         <p class="card-body"><strong>Задача:</strong> Поиск по смыслу в текстах и расшифровках аудио из личного архива сообщений.</p>
         <p class="card-body" style="margin-top:0.5rem"><strong>Архитектура:</strong> Сервис на Rust загружает сообщения через MTProto в PostgreSQL, где обработчики забирают задания транскрибации Whisper с помощью блокировок строк (FOR UPDATE SKIP LOCKED). Индексатор на Rust записывает эмбеддинги в Qdrant по детерминированным UUIDv5 ID до сдвига контрольной точки, а read-only MCP-сервер предоставляет семантический поиск.</p>
         <p class="card-body" style="margin-top:0.5rem"><strong>Стек:</strong> Rust, Python, MTProto, PostgreSQL, Whisper, Qdrant, MCP</p>
+      </article>
+      <article class="card">
+        <span class="case-scope case-scope-personal">Открытый Java-проект · github.com/stden/EntityLocker</span>
+        <h3 class="card-title">EntityLocker — утилита для блокировки отдельных сущностей</h3>
+        <p class="card-body"><strong>Задача:</strong> Исследовать, как потоки Java могут координироваться по ключу сущности в одном процессе.</p>
+        <p class="card-body" style="margin-top:0.5rem"><strong>Архитектура:</strong> Потокобезопасная карта связывает идентификаторы сущностей с реентерабельными блокировками. Локальное значение потока фиксирует порядок захвата и отклоняет меньший вложенный идентификатор. При выходе из критической секции утилита пытается удалить запись из реестра.</p>
+        <p class="card-body" style="margin-top:0.5rem"><strong>Стек:</strong> Java, ConcurrentHashMap, ReentrantLock, JUnit</p>
       </article>
     </div>
     <h3 style="margin-top:1.75rem">Избранные публичные репозитории</h3>

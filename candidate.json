@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "canonicalProfileUrl": "https://stden.github.io/CV/",
-  "contentRevisionDate": "2026-11-27",
+  "contentRevisionDate": "2026-12-01",
   "language": "en",
   "name": "Denis Stepulenok",
   "professionalTitle": "Senior Software Engineer — Java & Distributed Systems",
@@ -14,7 +14,10 @@
   },
   "cv": {
     "web": "https://stden.github.io/CV/cv/general.html",
-    "pdf": "https://stden.github.io/CV/assets/pdf/Denis-Stepulenok-CV-EN.pdf"
+    "pdf": "https://stden.github.io/CV/assets/pdf/Denis-Stepulenok-CV-EN.pdf",
+    "genaiWeb": "https://stden.github.io/CV/cv/genai-platform.html",
+    "genaiPdf": "https://stden.github.io/CV/assets/pdf/Denis-Stepulenok-GenAI-Platform-Engineer.pdf",
+    "architecture": "https://stden.github.io/CV/architecture/"
   },
   "languages": [
     {
@@ -23,7 +26,7 @@
     },
     {
       "name": "English",
-      "level": "Intermediate"
+      "level": "Upper-Intermediate (B2)"
     }
   ],
   "employment": [

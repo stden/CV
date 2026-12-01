@@ -2,7 +2,7 @@
 
 > Senior Software Engineer — Java & Distributed Systems. Tallinn, Estonia.
 
-The English portfolio is the canonical profile. Employment is candidate-reported. Independent work is documented separately. Schema version 1.0.0. Content revised 2026-11-27.
+The English portfolio is the canonical profile. Employment is candidate-reported. Independent work is documented separately. Schema version 1.0.0. Content revised 2026-12-01.
 
 ## Professional profile
 
@@ -10,6 +10,9 @@ The English portfolio is the canonical profile. Employment is candidate-reported
 - [Resume Markdown](https://stden.github.io/CV/resume.md): Human-readable CV with sources.
 - [Resume text](https://stden.github.io/CV/resume.txt): Plain-text CV.
 - [English CV PDF](https://stden.github.io/CV/assets/pdf/Denis-Stepulenok-CV-EN.pdf): Tagged A4 resume.
+- [Generative AI & LLM Platform CV](https://stden.github.io/CV/cv/genai-platform.html): Targeted web CV for Distributed Systems & GenAI Platform roles.
+- [Generative AI & LLM Platform PDF](https://stden.github.io/CV/assets/pdf/Denis-Stepulenok-GenAI-Platform-Engineer.pdf): Targeted two-page A4 resume.
+- [Architecture portfolio](https://stden.github.io/CV/architecture/): Interactive diagrams including LLM Gateway, PII Guardrails & Audit Pipeline.
 - [Candidate profile](https://stden.github.io/CV/candidate.json): Structured identity, experience and public projects.
 
 ## Evidence

@@ -112,7 +112,7 @@
       </article>
       <article class="skill-card">
         <h3>Infrastruktur und DevOps</h3>
-        <ul class="skill-items"><li><a class="tier-pill tier-core" href="../tech/jenkins.html">Jenkins</a></li><li><a class="tier-pill tier-core" href="../tech/gitlab.html">GitLab CI/CD</a></li></ul>
+        <ul class="skill-items"><li><a class="tier-pill tier-additional" href="../tech/docker.html">Docker / Compose</a></li><li><a class="tier-pill tier-additional" href="../tech/kubernetes.html">Kubernetes</a></li><li><a class="tier-pill tier-core" href="../tech/jenkins.html">Jenkins</a></li><li><a class="tier-pill tier-core" href="../tech/gitlab.html">GitLab CI/CD</a></li></ul>
       </article>
       <article class="skill-card">
         <h3>Qualitätssicherung</h3>
@@ -136,7 +136,7 @@
         </div>
         <p class="role-company">Tallinn, Estland</p>
         <p class="role-summary">Entwicklung und Wartung von Java-Backend-Diensten und Integrationen für Unternehmen sowie Unterstützung der automatisierten Softwarebereitstellung.</p>
-        <ul class="bullet-list"><li>Entwickelte Enterprise-Backend-Dienste mit Java (6–25) und Spring Boot sowie PostgreSQL- und Oracle-Database-Integration über SQL, JPA und Hibernate für zuverlässige, wartbare Produktionsabläufe.</li><li>Implementierte ereignisgesteuerte Messaging-Pipelines mit Apache Kafka und RabbitMQ zur Entkopplung asynchroner Service-Integrationen über Unternehmenssysteme hinweg.</li><li>Verbesserte die Zuverlässigkeit der Nachrichtenverarbeitung in verteilten Workflows, um Fehlerauswirkungen zu verringern und die Wiederherstellung im Betrieb zu vereinfachen.</li><li>Automatisierte Builds, JUnit-Tests und containerisierte Deployments mit Jenkins, GitLab CI/CD, Docker und Kubernetes für reproduzierbare, reibungsarme Releases.</li></ul>
+        <ul class="bullet-list"><li>Entwickelte und wartete über 8+ Jahre Enterprise-Backend-Dienste mit Java (6–25) und Spring Boot sowie PostgreSQL- und Oracle-Database-Integration über SQL, JPA und Hibernate für wartbare Produktionsabläufe.</li><li>Implementierte ereignisgesteuerte Messaging-Pipelines mit Apache Kafka und RabbitMQ zur Entkopplung asynchroner Service-Integrationen über Unternehmenssysteme hinweg.</li><li>Verbesserte die Zuverlässigkeit der Nachrichtenverarbeitung in verteilten Workflows, um Fehlerauswirkungen zu verringern und die Wiederherstellung im Betrieb zu vereinfachen.</li><li>Automatisierte Builds, JUnit-Tests und containerisierte Deployments mit Jenkins, GitLab CI/CD, Docker und Kubernetes für reproduzierbare, reibungsarme Releases.</li></ul>
         <ul class="badge-list"><li><a class="badge" href="../tech/java.html">Java</a></li><li><a class="badge" href="../tech/spring-boot.html">Spring Boot</a></li><li><span class="badge">RabbitMQ</span></li><li><span class="badge">Apache Kafka</span></li><li><a class="badge" href="../tech/sql.html">SQL</a></li><li><a class="badge" href="../tech/postgresql.html">PostgreSQL</a></li><li><a class="badge" href="../tech/oracle.html">Oracle Database</a></li><li><a class="badge" href="../tech/jenkins.html">Jenkins</a></li><li><a class="badge" href="../tech/gitlab.html">GitLab CI/CD</a></li><li><a class="badge" href="../tech/docker.html">Docker</a></li><li><a class="badge" href="../tech/kubernetes.html">Kubernetes</a></li></ul>
       </article>
       <article class="role-card">
@@ -156,7 +156,7 @@
         </div>
         <p class="role-company">Sankt Petersburg</p>
         <p class="role-summary">Untersuchte JDK-Fehler und entwickelte automatisierte Tests für Releases der Java-Plattform.</p>
-        <ul class="bullet-list"><li>Analysierte JDK-Defekte in den Bereichen Nebenläufigkeit, Java Memory Model und Class Loading und verifizierte Plattform-Fixes in Testläufen zur Vermeidung von Release-Regressionen.</li><li>Entwickelte und stabilisierte automatisierte Java-, JUnit- und Jemmy-Testsuiten für Java-Plattform-Releases, um Laufkonsistenz und Fehlererkennung zu verbessern.</li><li>Automatisierte die Bereitstellung und Ausführung von Testumgebungen mit Python und Skripting-Tools, um Einrichtungs- und Wartungsaufwand zu verringern.</li></ul>
+        <ul class="bullet-list"><li>Analysierte über 3+ Jahre JDK-Defekte in den Bereichen Nebenläufigkeit, Java Memory Model und Class Loading und verifizierte Plattform-Fixes in Testläufen zur Vermeidung von Java-Release-Regressionen.</li><li>Entwickelte und stabilisierte automatisierte Java-, JUnit- und Jemmy-Testsuiten für Java-Plattform-Releases, um Laufkonsistenz und Fehlererkennung zu verbessern.</li><li>Automatisierte die Bereitstellung und Ausführung von Testumgebungen mit Python und Skripting-Tools, um Einrichtungs- und Wartungsaufwand zu verringern.</li></ul>
         <ul class="badge-list"><li><a class="badge" href="../tech/java.html">Java</a></li><li><span class="badge">JVM</span></li><li><a class="badge" href="../tech/java.html">JDK</a></li><li><span class="badge">JUnit</span></li><li><span class="badge">Jemmy</span></li><li><a class="badge" href="../tech/python.html">Python</a></li></ul>
       </article>
       <article class="role-card">
@@ -217,18 +217,18 @@
     <h2>Ausgewählte Projekte</h2>
     <div class="case-grid">
       <article class="card">
-        <span class="case-scope case-scope-personal">Open-Source-Java-Projekt · github.com/stden/EntityLocker</span>
-        <h3 class="card-title">EntityLocker – Java-Werkzeug für Sperren pro Entität</h3>
-        <p class="card-body"><strong>Problemstellung:</strong> Untersucht, wie sich Java-Threads innerhalb eines Prozesses anhand eines Entitätsschlüssels koordinieren lassen.</p>
-        <p class="card-body" style="margin-top:0.5rem"><strong>Architektur:</strong> Eine nebenläufige Map ordnet Entitäts-IDs reentranten Sperren zu. Ein threadlokaler Wert speichert die aktuelle Sperrreihenfolge und weist beim Verschachteln eine kleinere ID zurück. Beim Verlassen des kritischen Abschnitts wird versucht, den Eintrag aus der Registry zu entfernen.</p>
-        <p class="card-body" style="margin-top:0.5rem"><strong>Technologien:</strong> Java, ConcurrentHashMap, ReentrantLock, JUnit</p>
-      </article>
-      <article class="card">
         <span class="case-scope case-scope-personal">Eigenständiges persönliches Projekt</span>
         <h3 class="card-title">Messenger-Archiv und semantische Suche</h3>
         <p class="card-body"><strong>Problemstellung:</strong> Suche nach Inhalten in Textnachrichten und transkribierten Audiodateien eines privaten Nachrichtenarchivs.</p>
         <p class="card-body" style="margin-top:0.5rem"><strong>Architektur:</strong> Rust lädt Nachrichten über MTProto in PostgreSQL, wo Worker Whisper-Transkriptionsaufträge per Zeilensperre (FOR UPDATE SKIP LOCKED) übernehmen. Ein Rust-Indexer schreibt Embeddings unter deterministischen UUIDv5-IDs in Qdrant, bevor Checkpoints fortgeschrieben werden, und ein schreibgeschützter MCP-Server stellt die semantische Suche bereit.</p>
         <p class="card-body" style="margin-top:0.5rem"><strong>Technologien:</strong> Rust, Python, MTProto, PostgreSQL, Whisper, Qdrant, MCP</p>
+      </article>
+      <article class="card">
+        <span class="case-scope case-scope-personal">Open-Source-Java-Projekt · github.com/stden/EntityLocker</span>
+        <h3 class="card-title">EntityLocker – Java-Werkzeug für Sperren pro Entität</h3>
+        <p class="card-body"><strong>Problemstellung:</strong> Untersucht, wie sich Java-Threads innerhalb eines Prozesses anhand eines Entitätsschlüssels koordinieren lassen.</p>
+        <p class="card-body" style="margin-top:0.5rem"><strong>Architektur:</strong> Eine nebenläufige Map ordnet Entitäts-IDs reentranten Sperren zu. Ein threadlokaler Wert speichert die aktuelle Sperrreihenfolge und weist beim Verschachteln eine kleinere ID zurück. Beim Verlassen des kritischen Abschnitts wird versucht, den Eintrag aus der Registry zu entfernen.</p>
+        <p class="card-body" style="margin-top:0.5rem"><strong>Technologien:</strong> Java, ConcurrentHashMap, ReentrantLock, JUnit</p>
       </article>
     </div>
     <h3 style="margin-top:1.75rem">Ausgewählte öffentliche Repositories</h3>

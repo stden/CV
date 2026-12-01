@@ -84,7 +84,7 @@
       "compact": false,
       "summary": "Develop and maintain enterprise Java backend services and integrations, and support automated software delivery.",
       "responsibilities": [
-        "Engineered enterprise Java (6–25) and Spring Boot backend services integrating PostgreSQL and Oracle Database via SQL, JPA, and Hibernate to support dependable, maintainable production workflows.",
+        "Engineered and maintained enterprise Java (6–25) and Spring Boot backend services over 8+ years, integrating PostgreSQL and Oracle Database via SQL, JPA, and Hibernate for maintainable production workflows.",
         "Built event-driven messaging pipelines with Apache Kafka and RabbitMQ to decouple asynchronous service integrations across enterprise systems.",
         "Improved message processing reliability across distributed workflows to reduce failure impact and simplify operational recovery.",
         "Automated build, JUnit test, and containerised deployment workflows with Jenkins, GitLab CI/CD, Docker, and Kubernetes for repeatable, low-friction releases."
@@ -155,7 +155,7 @@
       "compact": false,
       "summary": "Investigated JDK defects and developed automated tests for Java platform releases.",
       "responsibilities": [
-        "Investigated JDK defects across concurrency, the Java Memory Model, and class loading and verified platform fixes across test runs to prevent release regressions.",
+        "Investigated JDK defects across concurrency, the Java Memory Model, and class loading over 3+ years, verifying platform fixes across test runs to prevent Java release regressions.",
         "Engineered and stabilised automated Java, JUnit, and Jemmy test suites for Java platform releases to improve run consistency and defect detection.",
         "Automated test environment provisioning and execution using Python and scripting tools to reduce environment setup and maintenance overhead."
       ],
@@ -1659,7 +1659,7 @@
     },
     {
       "name": "English",
-      "level": "Intermediate"
+      "level": "Upper-Intermediate (B2)"
     }
   ],
   "interests": [
@@ -2161,6 +2161,8 @@
         "RabbitMQ",
         "Apache Kafka",
         "Oracle Database",
+        "Docker / Compose",
+        "Kubernetes",
         "Jenkins",
         "GitLab CI/CD",
         "JUnit",
@@ -2168,8 +2170,8 @@
         "Rust"
       ],
       "caseStudyIds": [
-        "entity-concurrency-locking",
-        "messenger-archive-search"
+        "messenger-archive-search",
+        "entity-concurrency-locking"
       ],
       "githubProjectNames": [],
       "includeCompactRoles": true,
@@ -2360,7 +2362,7 @@
       "pdfFilename": "Denis-Stepulenok-GenAI-Platform-Engineer.pdf",
       "summary": "Senior software engineer bridging 8+ years of high-reliability Java/JVM and distributed event-driven systems (Kuehne+Nagel, Taxify/Bolt, Oracle JDK) with production-grade LLM infrastructure: RAG and semantic search pipelines, Model Context Protocol (MCP) servers, deterministic guardrails, idempotent asynchronous processing, and AI-assisted delivery automation.",
       "focusHighlights": [
-        "High-reliability Java/JVM, Spring Boot, Kafka, RabbitMQ, and PostgreSQL engineering with transactional outbox, idempotent consumers, and CI/CD automation.",
+        "8+ years of Java/JVM, Spring Boot, Apache Kafka, RabbitMQ, and PostgreSQL backend engineering with JUnit, Jenkins, GitLab CI/CD, Docker, and Kubernetes delivery.",
         "RAG & semantic search pipeline (Rust, Python, PostgreSQL, Qdrant, MCP) with deterministic UUIDv5 upserts, SKIP LOCKED worker coordination, and replay-safe checkpoints.",
         "Fintech LLM gateway reference architecture covering deterministic PII redaction, JSON schema validation, fallback routing, and outbox-backed compliance auditing."
       ],
@@ -2486,7 +2488,7 @@
     }
   ],
   "publicProfile": {
-    "contentRevisionDate": "2026-11-27",
+    "contentRevisionDate": "2026-12-01",
     "employmentIds": [
       "kuehne-nagel",
       "taxify-bolt",

@@ -4,7 +4,7 @@ Canonical profile: <https://stden.github.io/CV/>
 
 Schema version: 1.0.0
 
-Content revised: 2026-11-27
+Content revised: 2026-12-01
 
 ## Profile
 
@@ -118,7 +118,7 @@ Educational JPA and Hibernate examples with persistence tests.
 
 Russian: Native
 
-English: Intermediate
+English: Upper-Intermediate (B2)
 
 ## Contact and CV
 
@@ -131,3 +131,9 @@ English: Intermediate
 <https://stden.github.io/CV/cv/general.html>
 
 <https://stden.github.io/CV/assets/pdf/Denis-Stepulenok-CV-EN.pdf>
+
+<https://stden.github.io/CV/cv/genai-platform.html>
+
+<https://stden.github.io/CV/assets/pdf/Denis-Stepulenok-GenAI-Platform-Engineer.pdf>
+
+<https://stden.github.io/CV/architecture/>

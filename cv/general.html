@@ -112,7 +112,7 @@
       </article>
       <article class="skill-card">
         <h3>Infrastructure &amp; DevOps</h3>
-        <ul class="skill-items"><li><a class="tier-pill tier-core" href="../tech/jenkins.html">Jenkins</a></li><li><a class="tier-pill tier-core" href="../tech/gitlab.html">GitLab CI/CD</a></li></ul>
+        <ul class="skill-items"><li><a class="tier-pill tier-additional" href="../tech/docker.html">Docker / Compose</a></li><li><a class="tier-pill tier-additional" href="../tech/kubernetes.html">Kubernetes</a></li><li><a class="tier-pill tier-core" href="../tech/jenkins.html">Jenkins</a></li><li><a class="tier-pill tier-core" href="../tech/gitlab.html">GitLab CI/CD</a></li></ul>
       </article>
       <article class="skill-card">
         <h3>Quality Engineering</h3>
@@ -136,7 +136,7 @@
         </div>
         <p class="role-company">Tallinn, Estonia</p>
         <p class="role-summary">Develop and maintain enterprise Java backend services and integrations, and support automated software delivery.</p>
-        <ul class="bullet-list"><li>Engineered enterprise Java (6–25) and Spring Boot backend services integrating PostgreSQL and Oracle Database via SQL, JPA, and Hibernate to support dependable, maintainable production workflows.</li><li>Built event-driven messaging pipelines with Apache Kafka and RabbitMQ to decouple asynchronous service integrations across enterprise systems.</li><li>Improved message processing reliability across distributed workflows to reduce failure impact and simplify operational recovery.</li><li>Automated build, JUnit test, and containerised deployment workflows with Jenkins, GitLab CI/CD, Docker, and Kubernetes for repeatable, low-friction releases.</li></ul>
+        <ul class="bullet-list"><li>Engineered and maintained enterprise Java (6–25) and Spring Boot backend services over 8+ years, integrating PostgreSQL and Oracle Database via SQL, JPA, and Hibernate for maintainable production workflows.</li><li>Built event-driven messaging pipelines with Apache Kafka and RabbitMQ to decouple asynchronous service integrations across enterprise systems.</li><li>Improved message processing reliability across distributed workflows to reduce failure impact and simplify operational recovery.</li><li>Automated build, JUnit test, and containerised deployment workflows with Jenkins, GitLab CI/CD, Docker, and Kubernetes for repeatable, low-friction releases.</li></ul>
         <ul class="badge-list"><li><a class="badge" href="../tech/java.html">Java</a></li><li><a class="badge" href="../tech/spring-boot.html">Spring Boot</a></li><li><span class="badge">RabbitMQ</span></li><li><span class="badge">Apache Kafka</span></li><li><a class="badge" href="../tech/sql.html">SQL</a></li><li><a class="badge" href="../tech/postgresql.html">PostgreSQL</a></li><li><a class="badge" href="../tech/oracle.html">Oracle Database</a></li><li><a class="badge" href="../tech/jenkins.html">Jenkins</a></li><li><a class="badge" href="../tech/gitlab.html">GitLab CI/CD</a></li><li><a class="badge" href="../tech/docker.html">Docker</a></li><li><a class="badge" href="../tech/kubernetes.html">Kubernetes</a></li></ul>
       </article>
       <article class="role-card">
@@ -156,7 +156,7 @@
         </div>
         <p class="role-company">Saint Petersburg</p>
         <p class="role-summary">Investigated JDK defects and developed automated tests for Java platform releases.</p>
-        <ul class="bullet-list"><li>Investigated JDK defects across concurrency, the Java Memory Model, and class loading and verified platform fixes across test runs to prevent release regressions.</li><li>Engineered and stabilised automated Java, JUnit, and Jemmy test suites for Java platform releases to improve run consistency and defect detection.</li><li>Automated test environment provisioning and execution using Python and scripting tools to reduce environment setup and maintenance overhead.</li></ul>
+        <ul class="bullet-list"><li>Investigated JDK defects across concurrency, the Java Memory Model, and class loading over 3+ years, verifying platform fixes across test runs to prevent Java release regressions.</li><li>Engineered and stabilised automated Java, JUnit, and Jemmy test suites for Java platform releases to improve run consistency and defect detection.</li><li>Automated test environment provisioning and execution using Python and scripting tools to reduce environment setup and maintenance overhead.</li></ul>
         <ul class="badge-list"><li><a class="badge" href="../tech/java.html">Java</a></li><li><span class="badge">JVM</span></li><li><a class="badge" href="../tech/java.html">JDK</a></li><li><span class="badge">JUnit</span></li><li><span class="badge">Jemmy</span></li><li><a class="badge" href="../tech/python.html">Python</a></li></ul>
       </article>
       <article class="role-card">
@@ -217,18 +217,18 @@
     <h2>Selected Projects</h2>
     <div class="case-grid">
       <article class="card">
-        <span class="case-scope case-scope-personal">Open-source Java project · github.com/stden/EntityLocker</span>
-        <h3 class="card-title">EntityLocker — Row-Level Entity Concurrency Utility</h3>
-        <p class="card-body"><strong>Problem:</strong> Explore how Java threads can coordinate by an entity key within one process.</p>
-        <p class="card-body" style="margin-top:0.5rem"><strong>Architecture:</strong> A concurrent map associates entity IDs with reentrant lock objects. A thread-local value records the current acquisition order and rejects a lower nested ID. Registry removal is attempted when a critical section exits.</p>
-        <p class="card-body" style="margin-top:0.5rem"><strong>Stack:</strong> Java, ConcurrentHashMap, ReentrantLock, JUnit</p>
-      </article>
-      <article class="card">
         <span class="case-scope case-scope-personal">Independent personal project</span>
         <h3 class="card-title">Messenger Archive &amp; Semantic Search</h3>
         <p class="card-body"><strong>Problem:</strong> Search text and transcribed audio by meaning in a private message archive.</p>
         <p class="card-body" style="margin-top:0.5rem"><strong>Architecture:</strong> Rust loads message records through MTProto into PostgreSQL, where workers claim Whisper transcription jobs using row-level locks (FOR UPDATE SKIP LOCKED). A Rust indexer upserts embeddings to Qdrant under deterministic UUIDv5 IDs before advancing checkpoints, and a read-only MCP server exposes semantic search to AI clients.</p>
         <p class="card-body" style="margin-top:0.5rem"><strong>Stack:</strong> Rust, Python, MTProto, PostgreSQL, Whisper, Qdrant, MCP</p>
+      </article>
+      <article class="card">
+        <span class="case-scope case-scope-personal">Open-source Java project · github.com/stden/EntityLocker</span>
+        <h3 class="card-title">EntityLocker — Row-Level Entity Concurrency Utility</h3>
+        <p class="card-body"><strong>Problem:</strong> Explore how Java threads can coordinate by an entity key within one process.</p>
+        <p class="card-body" style="margin-top:0.5rem"><strong>Architecture:</strong> A concurrent map associates entity IDs with reentrant lock objects. A thread-local value records the current acquisition order and rejects a lower nested ID. Registry removal is attempted when a critical section exits.</p>
+        <p class="card-body" style="margin-top:0.5rem"><strong>Stack:</strong> Java, ConcurrentHashMap, ReentrantLock, JUnit</p>
       </article>
     </div>
     <h3 style="margin-top:1.75rem">Selected Public Repositories</h3>
