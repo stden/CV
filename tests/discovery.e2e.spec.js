@@ -1,4 +1,5 @@
 const { expect, test } = require('@playwright/test');
+const articles = require('../data/articles.json');
 
 const HOME = '/CV/';
 const CANONICAL = 'https://stden.github.io/CV/';
@@ -42,7 +43,7 @@ test('document metadata and independent engineering evidence are usable without 
         await expect(page.locator('header [data-locale="de"]')).toHaveJSProperty('pathname', HOME + 'de/');
 
         await page.locator('footer a[href$="articles/"]').click();
-        await expect(page.locator('main article')).toHaveCount(3);
+        await expect(page.locator('main article')).toHaveCount(articles.length);
         await page.locator('main article a').first().click();
         const ld = JSON.parse(await page.locator('head script[type="application/ld+json"]').textContent());
         expect(ld['@graph']).toEqual(expect.arrayContaining([expect.objectContaining({
