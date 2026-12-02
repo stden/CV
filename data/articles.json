@@ -1,0 +1,240 @@
+[
+  {
+    "slug": "keyed-lock-registry-lifetime",
+    "title": "Java keyed locks and registry lifetime",
+    "summary": "EntityLocker is a small public Java experiment. Its timeout test checks what a caller can do while a key is held, and a separate invariant governs when the key’s lock can be retired.",
+    "topic": "Java concurrency",
+    "published": "2026-11-27",
+    "revised": "2026-11-27",
+    "sections": [
+      {
+        "heading": "What the registry coordinates",
+        "paragraphs": [
+          "A caller supplies an entity key and an action. ConcurrentHashMap.computeIfAbsent looks up or creates that key’s lock in one EntityLocker instance. A thread-local check rejects nested acquisition of a smaller key. This ordering rule only covers acquisitions made through the utility."
+        ],
+        "sources": [
+          {
+            "label": "EntityLocker implementation at the reviewed commit",
+            "url": "https://github.com/stden/EntityLocker/blob/d3de8482cd2f7d24c688217ccc51c4eabde5373b/src/main/java/util/EntityLocker.java"
+          }
+        ]
+      },
+      {
+        "heading": "Run the timed-acquisition test",
+        "paragraphs": [
+          "The test uses a latch to wait until one thread holds key 1. A second attempt on that key has a 50 ms timeout while the holder pauses for 500 ms. The assertions check that the second action never runs and the holder finishes. With Java and Maven installed, run this single test from the pinned revision."
+        ],
+        "examples": [
+          {
+            "label": "Run the existing JUnit test",
+            "language": "sh",
+            "code": "git clone https://github.com/stden/EntityLocker.git\ncd EntityLocker\ngit checkout d3de8482cd2f7d24c688217ccc51c4eabde5373b\nmvn -Dtest=EntityLockerTest#testTimeouts test"
+          }
+        ],
+        "sources": [
+          {
+            "label": "Source for testTimeouts",
+            "url": "https://github.com/stden/EntityLocker/blob/d3de8482cd2f7d24c688217ccc51c4eabde5373b/src/test/java/EntityLockerTest.java"
+          }
+        ]
+      },
+      {
+        "heading": "What a passing test leaves open",
+        "paragraphs": [
+          "The registry must keep a mapping alive while a caller has reserved its lock, even if that caller is still waiting. The reviewed code attempts removal during cleanup and uses a counter that the blocking lock() path increments. The inherited timed tryLock path does not increment that counter. The timeout test covers an acquisition outcome and gives no proof about registry retirement.",
+          "For a registry that reclaims entries, I would make reservation and retirement part of one per-key lifecycle. Every acquisition path would reserve an entry before waiting and release that reservation on timeout, interruption or completion. Removal would require both zero reservations and a match to the exact entry still in the registry. I would test overlapping acquisition and retirement with a deterministic schedule before relying on the reclamation policy."
+        ],
+        "sources": [
+          {
+            "label": "CountLock implementation at the reviewed commit",
+            "url": "https://github.com/stden/EntityLocker/blob/d3de8482cd2f7d24c688217ccc51c4eabde5373b/src/main/java/util/CountLock.java"
+          }
+        ]
+      }
+    ],
+    "related": {
+      "label": "Read the EntityLocker case study",
+      "route": "projects/#case-entity-concurrency-locking"
+    }
+  },
+  {
+    "slug": "idempotent-consumer-boundaries",
+    "title": "Idempotency across a database commit and a Kafka offset",
+    "summary": "A short SQL exercise separates a PostgreSQL job claim, an idempotent database update and a Kafka consumer offset. Each advances at a different boundary.",
+    "topic": "Independent educational example",
+    "published": "2026-11-27",
+    "revised": "2026-11-27",
+    "sections": [
+      {
+        "heading": "Follow each commit separately",
+        "paragraphs": [
+          "An outbox transaction puts the application change and its event row in the same database commit. A relay that publishes to Kafka and then marks the event sent has a different boundary. A crash after broker acknowledgement can leave the row pending, so the relay may publish the same event again.",
+          "On the consumer side, polling advances its position. The group’s committed offset is where recovery resumes. Commit the database effect first, then advance the offset for the processed portion of that partition. A crash in between allows replay. Committing the offset first can skip an effect that never reached the database."
+        ],
+        "sources": [
+          {
+            "label": "Kafka 4.3 consumer API on offsets and manual commits",
+            "url": "https://github.com/apache/kafka/blob/4.3.0/clients/src/main/java/org/apache/kafka/clients/consumer/KafkaConsumer.java"
+          }
+        ]
+      },
+      {
+        "heading": "Observe a row claim in two sessions",
+        "paragraphs": [
+          "In a disposable PostgreSQL database, run the setup once and open two sessions. Leave the first transaction open while you run the second. The second query returns 2 because the first transaction holds the row for 1. Roll back both transactions after the observation."
+        ],
+        "examples": [
+          {
+            "label": "Setup followed by two sessions",
+            "language": "sql",
+            "code": "-- Setup\nCREATE TABLE queue_demo (id integer PRIMARY KEY);\nINSERT INTO queue_demo VALUES (1), (2);\n\n-- Session A\nBEGIN;\nSELECT id FROM queue_demo WHERE id = 1 FOR UPDATE;\n\n-- Session B\nBEGIN;\nSELECT id FROM queue_demo\nORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;\nROLLBACK;\n\n-- Session A\nROLLBACK;"
+          }
+        ],
+        "sources": [
+          {
+            "label": "PostgreSQL SELECT locking clause",
+            "url": "https://www.postgresql.org/docs/18/sql-select.html#SQL-FOR-UPDATE-SHARE"
+          }
+        ]
+      },
+      {
+        "heading": "Replay one database effect",
+        "paragraphs": [
+          "In one new session, run the setup and execute the common table expression twice. The second insertion sees the same event ID and returns no row, so the update runs only on the first attempt. The counter ends at 1. In a consumer, use a stable event ID and commit the marker and effect in one transaction before updating the offset."
+        ],
+        "examples": [
+          {
+            "label": "Repeat the statement and inspect the result",
+            "language": "sql",
+            "code": "CREATE TEMP TABLE processed (event_id text PRIMARY KEY);\nCREATE TEMP TABLE totals (value integer NOT NULL);\nINSERT INTO totals VALUES (0);\n\n-- Run this statement twice.\nWITH accepted AS (\n    INSERT INTO processed VALUES ('demo-event')\n    ON CONFLICT (event_id) DO NOTHING\n    RETURNING event_id\n)\nUPDATE totals SET value = value + 1\nWHERE EXISTS (SELECT 1 FROM accepted);\n\nSELECT value FROM totals;  -- Expected: 1"
+          }
+        ],
+        "sources": [
+          {
+            "label": "PostgreSQL INSERT and ON CONFLICT",
+            "url": "https://www.postgresql.org/docs/18/sql-insert.html#SQL-ON-CONFLICT"
+          }
+        ]
+      },
+      {
+        "heading": "Where the guarantees stop",
+        "paragraphs": [
+          "SKIP LOCKED lets concurrent workers take another available row. To keep a claim after the transaction ends, persist a state change or lease and define who recovers it on expiry. Rows can be processed out of arrival order.",
+          "The deduplication record covers the example’s database effect only. A separate network call needs an idempotency contract of its own. If work completes in parallel, the committed offset must leave any unfinished earlier work recoverable within its partition. The SQL exercise models neither broker failure nor consumer group rebalancing."
+        ]
+      }
+    ],
+    "related": {
+      "label": "Open the transactional outbox diagram",
+      "route": "architecture/#arch-tab-ref-event-driven-outbox"
+    }
+  },
+  {
+    "slug": "replay-safe-vector-indexing",
+    "title": "Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5",
+    "summary": "Separating PostgreSQL job claims from Qdrant vector upserts lets indexing workers crash and replay without creating duplicate embeddings or advancing checkpoints early.",
+    "topic": "Independent personal project",
+    "published": "2026-12-01",
+    "revised": "2026-12-01",
+    "sections": [
+      {
+        "heading": "Decouple claiming from vector writes",
+        "paragraphs": [
+          "A relational store and a vector database do not share a distributed transaction. In a multi-worker ingestion pipeline, workers claim pending messages from PostgreSQL with row-level locks (FOR UPDATE SKIP LOCKED) so concurrent workers skip locked rows without blocking each other.",
+          "Because vector embedding and upsert happen outside the relational commit boundary, a worker crash or timeout after writing to Qdrant can leave the PostgreSQL checkpoint unadvanced."
+        ],
+        "sources": [
+          {
+            "label": "PostgreSQL SELECT locking clause",
+            "url": "https://www.postgresql.org/docs/18/sql-select.html#SQL-FOR-UPDATE-SHARE"
+          }
+        ]
+      },
+      {
+        "heading": "Write deterministic UUIDv5 points before advancing the checkpoint",
+        "paragraphs": [
+          "To make replays safe without a two-phase commit, derive each vector point ID deterministically from a fixed namespace and the source message and chunk identity. Write the vector batch to Qdrant first, then advance the PostgreSQL checkpoint only after the upsert succeeds.",
+          "If the worker stops before committing the checkpoint, the next retry generates the exact same UUIDv5 point ID and overwrites the existing vector rather than appending duplicates."
+        ],
+        "examples": [
+          {
+            "label": "Derive deterministic UUIDv5 point IDs before checkpoint commit",
+            "language": "python",
+            "code": "import uuid\n\nNAMESPACE = uuid.UUID(\"6ba7b810-9dad-11d1-80b4-00c04fd430c8\")\n\ndef point_id(chat_id: int, message_id: int, chunk_index: int) -> str:\n    key = f\"{chat_id}:{message_id}:{chunk_index}\"\n    return str(uuid.uuid5(NAMESPACE, key))\n\n# 1. Upsert vector to Qdrant using point_id(...)\n# 2. Commit PostgreSQL checkpoint only after upsert succeeds"
+          }
+        ],
+        "sources": [
+          {
+            "label": "pythorust_tg source repository",
+            "url": "https://github.com/stden/pythorust_tg"
+          }
+        ]
+      },
+      {
+        "heading": "Where the guarantees stop",
+        "paragraphs": [
+          "Deterministic point IDs make vector upserts idempotent under at-least-once replay, and SKIP LOCKED prevents two workers from claiming the same unblocked job concurrently.",
+          "Any external side effect outside PostgreSQL and Qdrant, such as webhook notifications or billing calls, still requires its own deduplication key and separate retry policy."
+        ]
+      }
+    ],
+    "related": {
+      "label": "Explore the Semantic Search & MCP diagram",
+      "route": "architecture/#arch-tab-messenger-archive-search"
+    }
+  },
+  {
+    "slug": "clean-code-clean-architecture-java",
+    "title": "Clean Code and Clean Architecture in enterprise Java services",
+    "summary": "Separating pure Java domain rules from Spring Boot, JPA, and messaging adapters keeps business logic testable without a framework container and limits the blast radius of integration changes.",
+    "topic": "Java architecture & design",
+    "published": "2026-12-02",
+    "revised": "2026-12-02",
+    "sections": [
+      {
+        "heading": "Clean Code as defect prevention",
+        "paragraphs": [
+          "In long-lived enterprise Java services, Clean Code reduces defect risk and review overhead more than clever abstractions. Use domain-explicit names for classes and methods, keep functions small and single-purpose, prefer immutable value objects such as Java records, validate inputs at service boundaries, and raise domain-specific exceptions rather than swallowing failures. Comments should document non-obvious invariants, regulatory constraints, or concurrency assumptions rather than restating code.",
+          "SOLID principles reinforce this discipline in Java codebases: Single Responsibility separates business rules from transport serialization, Open/Closed extends behaviour through strategy interfaces rather than branching chains, Liskov Substitution preserves contract expectations across implementations, Interface Segregation favours narrow client-specific ports, and Dependency Inversion ensures core business logic depends on abstractions instead of concrete frameworks or drivers."
+        ],
+        "sources": [
+          {
+            "label": "EntityLocker pure-Java utility without framework coupling",
+            "url": "https://github.com/stden/EntityLocker"
+          }
+        ]
+      },
+      {
+        "heading": "The Dependency Rule and Ports & Adapters in Spring Boot",
+        "paragraphs": [
+          "Clean Architecture (and the closely related Hexagonal / Ports & Adapters style) organises a service into concentric layers: pure Java domain entities and policies at the centre, application use cases and port interfaces around them, and interface adapters plus frameworks such as Spring Web, JPA/Hibernate, and Kafka at the outer edge. The Dependency Rule states that source-code dependencies always point inward: domain and use-case classes never import framework annotations, ORM entities, or transport DTOs.",
+          "In a Spring Boot integration service, inbound adapters such as REST controllers or Kafka listeners translate external payloads into domain commands and invoke an inbound use-case port. Outbound adapters implement domain-defined repository or publisher ports using Spring Data JPA or KafkaTemplate, wired together in Spring configuration. Core business rules can then be verified with plain JUnit tests in milliseconds without starting a Spring context or database."
+        ],
+        "examples": [
+          {
+            "label": "Keep domain rules and outbound ports free of Spring and JPA annotations",
+            "language": "java",
+            "code": "// Domain layer: pure Java, zero Spring or JPA imports\npublic record Money(BigDecimal amount, String currency) {\n    public Money {\n        if (amount == null || amount.signum() <= 0) {\n            throw new IllegalArgumentException(\"Amount must be positive\");\n        }\n    }\n}\n\n// Application layer: outbound port owned by the use case\npublic interface TransferRepository {\n    void save(TransferOrder order);\n}\n\npublic final class SubmitTransferUseCase {\n    private final TransferRepository repository;\n\n    public SubmitTransferUseCase(TransferRepository repository) {\n        this.repository = repository;\n    }\n\n    public TransferOrder execute(TransferCommand command) {\n        TransferOrder order = TransferOrder.create(command.id(), command.amount());\n        repository.save(order);\n        return order;\n    }\n}"
+          }
+        ],
+        "sources": [
+          {
+            "label": "JPA2 persistence mapping and test isolation example",
+            "url": "https://github.com/stden/JPA2"
+          }
+        ]
+      },
+      {
+        "heading": "Where strict layering stops paying off",
+        "paragraphs": [
+          "Strict Clean Architecture earns its extra interfaces and mappers where business invariants, external integrations, or database schemas evolve independently—such as payment workflows, order orchestration, or regulated integration boundaries.",
+          "For thin CRUD endpoints or simple read-only reporting queries, duplicating identical models across four layers adds boilerplate without reducing risk. Apply Clean and Hexagonal boundaries selectively around core business workflows, and protect those boundaries with automated unit and architecture tests rather than ceremony alone."
+        ]
+      }
+    ],
+    "related": {
+      "label": "Explore the architecture diagrams and concepts",
+      "route": "architecture/"
+    }
+  }
+]

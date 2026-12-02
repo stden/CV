@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5 — Denis Stepulenok</title>
+  <meta name="description" content="Separating PostgreSQL job claims from Qdrant vector upserts lets indexing workers crash and replay without creating duplicate embeddings or advancing checkpoints early.">
+  <meta name="author" content="Denis Stepulenok">
+  <link rel="canonical" href="https://stden.github.io/CV/articles/replay-safe-vector-indexing/">
+  <link rel="alternate" hreflang="en" href="https://stden.github.io/CV/articles/replay-safe-vector-indexing/">
+  <link rel="alternate" hreflang="x-default" href="https://stden.github.io/CV/articles/replay-safe-vector-indexing/">
+
+  <meta property="og:locale" content="en_GB">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5 — Denis Stepulenok">
+  <meta property="og:description" content="Separating PostgreSQL job claims from Qdrant vector upserts lets indexing workers crash and replay without creating duplicate embeddings or advancing checkpoints early.">
+  <meta property="og:url" content="https://stden.github.io/CV/articles/replay-safe-vector-indexing/">
+  <meta property="og:image" content="https://stden.github.io/CV/assets/images/og-preview.png">
+  <meta property="og:image:alt" content="Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5 — Denis Stepulenok">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5 — Denis Stepulenok">
+  <meta name="twitter:description" content="Separating PostgreSQL job claims from Qdrant vector upserts lets indexing workers crash and replay without creating duplicate embeddings or advancing checkpoints early.">
+  <meta name="twitter:image" content="https://stden.github.io/CV/assets/images/og-preview.png">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script>(function(){try{var t=localStorage.getItem('cv-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.dataset.theme='dark';}}catch(_){}})();</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://stden.github.io/CV/articles/replay-safe-vector-indexing/#article","url":"https://stden.github.io/CV/articles/replay-safe-vector-indexing/","headline":"Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5","description":"Separating PostgreSQL job claims from Qdrant vector upserts lets indexing workers crash and replay without creating duplicate embeddings or advancing checkpoints early.","inLanguage":"en","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","@id":"https://stden.github.io/CV/#person","name":"Denis Stepulenok","url":"https://stden.github.io/CV/"},"mainEntityOfPage":"https://stden.github.io/CV/articles/replay-safe-vector-indexing/","citation":["https://www.postgresql.org/docs/18/sql-select.html#SQL-FOR-UPDATE-SHARE","https://github.com/stden/pythorust_tg"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfolio","item":"https://stden.github.io/CV/"},{"@type":"ListItem","position":2,"name":"Engineering articles","item":"https://stden.github.io/CV/articles/"},{"@type":"ListItem","position":3,"name":"Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5","item":"https://stden.github.io/CV/articles/replay-safe-vector-indexing/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">DS</span>
+      <span>Denis Stepulenok</span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="../../index.html#overview">Overview</a></li>
+        <li><a href="../../experience/">Experience</a></li>
+        <li><a href="../../skills/">Skills</a></li>
+        <li><a href="../../projects/">Projects</a></li>
+        <li><a href="../../architecture/">Architecture</a></li>
+        <li><a href="../../cv/">CV Versions</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Dark · Switch to dark theme"
+        data-light-label="Light" data-dark-label="Dark"
+        data-to-light="Light · Switch to light theme"
+        data-to-dark="Dark · Switch to dark theme">
+        <span class="theme-label">Dark</span>
+      </button>
+      <a class="btn btn-primary btn-sm header-cv-btn" href="../../assets/pdf/Denis-Stepulenok-CV-EN.pdf" download>Download CV</a>
+      <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu · Toggle navigation menu">
+        Menu
+      </button>
+    </div>
+    <nav class="language-menu" aria-label="Website language"><a href="../../articles/replay-safe-vector-indexing/" hreflang="en" lang="en" aria-label="EN · English" data-locale="en" aria-current="page">EN</a><a href="../../et/" hreflang="et" lang="et" aria-label="ET · Eesti" data-locale="et">ET</a><a href="../../de/" hreflang="de" lang="de" aria-label="DE · Deutsch" data-locale="de">DE</a><a href="../../ru/" hreflang="ru" lang="ru" aria-label="RU · Русский" data-locale="ru">RU</a></nav>
+  </div>
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <ul>
+        <li><a href="../../index.html#overview">Overview</a></li>
+        <li><a href="../../experience/">Experience</a></li>
+        <li><a href="../../skills/">Skills</a></li>
+        <li><a href="../../projects/">Projects</a></li>
+        <li><a href="../../architecture/">Architecture</a></li>
+        <li><a href="../../cv/">CV Versions</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+      <li><a href="../../assets/pdf/Denis-Stepulenok-CV-EN.pdf" download>Download CV (PDF)</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main-content">
+<article aria-labelledby="article-title">
+  <header class="subpage-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="../">Engineering articles</a> / Independent personal project</p>
+      <h1 id="article-title">Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5</h1>
+      <p class="section-lead">Separating PostgreSQL job claims from Qdrant vector upserts lets indexing workers crash and replay without creating duplicate embeddings or advancing checkpoints early.</p>
+      <p>By <a href="../../">Denis Stepulenok</a> · Published <time datetime="2026-12-01">1 December 2026</time> · Revised <time datetime="2026-12-01">1 December 2026</time></p>
+    </div>
+  </header>
+  <div class="section">
+    <div class="container">
+      <div style="max-width:75ch">
+        <section aria-labelledby="note-section-1">
+      <h2 id="note-section-1">Decouple claiming from vector writes</h2>
+      <p>A relational store and a vector database do not share a distributed transaction. In a multi-worker ingestion pipeline, workers claim pending messages from PostgreSQL with row-level locks (FOR UPDATE SKIP LOCKED) so concurrent workers skip locked rows without blocking each other.</p>
+<p>Because vector embedding and upsert happen outside the relational commit boundary, a worker crash or timeout after writing to Qdrant can leave the PostgreSQL checkpoint unadvanced.</p>
+
+      <ul class="bullet-list"><li><a href="https://www.postgresql.org/docs/18/sql-select.html#SQL-FOR-UPDATE-SHARE">PostgreSQL SELECT locking clause</a></li></ul>
+    </section>
+<section aria-labelledby="note-section-2">
+      <h2 id="note-section-2">Write deterministic UUIDv5 points before advancing the checkpoint</h2>
+      <p>To make replays safe without a two-phase commit, derive each vector point ID deterministically from a fixed namespace and the source message and chunk identity. Write the vector batch to Qdrant first, then advance the PostgreSQL checkpoint only after the upsert succeeds.</p>
+<p>If the worker stops before committing the checkpoint, the next retry generates the exact same UUIDv5 point ID and overwrites the existing vector rather than appending duplicates.</p>
+
+      <figure>
+        <figcaption>Derive deterministic UUIDv5 point IDs before checkpoint commit</figcaption>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code class="language-python">import uuid
+
+NAMESPACE = uuid.UUID(&quot;6ba7b810-9dad-11d1-80b4-00c04fd430c8&quot;)
+
+def point_id(chat_id: int, message_id: int, chunk_index: int) -&gt; str:
+    key = f&quot;{chat_id}:{message_id}:{chunk_index}&quot;
+    return str(uuid.uuid5(NAMESPACE, key))
+
+# 1. Upsert vector to Qdrant using point_id(...)
+# 2. Commit PostgreSQL checkpoint only after upsert succeeds</code></pre>
+      </figure>
+      <ul class="bullet-list"><li><a href="https://github.com/stden/pythorust_tg">pythorust_tg source repository</a></li></ul>
+    </section>
+<section aria-labelledby="note-section-3">
+      <h2 id="note-section-3">Where the guarantees stop</h2>
+      <p>Deterministic point IDs make vector upserts idempotent under at-least-once replay, and SKIP LOCKED prevents two workers from claiming the same unblocked job concurrently.</p>
+<p>Any external side effect outside PostgreSQL and Qdrant, such as webhook notifications or billing calls, still requires its own deduplication key and separate retry policy.</p>
+
+
+    </section>
+        <p><a href="../../architecture/#arch-tab-messenger-archive-search">Explore the Semantic Search &amp; MCP diagram</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; 2026 Denis Stepulenok &middot; Tallinn, Estonia</p>
+    <div class="footer-links">
+      <a href="../../index.html">Portfolio</a>
+      <a href="../../cv/">All CV versions</a>
+      <a href="../../contact/#public-cv-formats" hreflang="en">Machine-readable CV</a>
+      <a href="../../role-alignment/" hreflang="en">Role alignment</a>
+      <a href="../../articles/" hreflang="en">Engineering articles</a>
+      <a href="https://github.com/stden" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/denis-stepulenok-2149b514/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:super.denis@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
