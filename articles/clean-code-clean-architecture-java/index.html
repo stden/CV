@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clean Code and Clean Architecture in enterprise Java services — Denis Stepulenok</title>
+  <meta name="description" content="Separating pure Java domain rules from Spring Boot, JPA, and messaging adapters keeps business logic testable without a framework container and limits the blast radius of integration changes.">
+  <meta name="author" content="Denis Stepulenok">
+  <link rel="canonical" href="https://stden.github.io/CV/articles/clean-code-clean-architecture-java/">
+  <link rel="alternate" hreflang="en" href="https://stden.github.io/CV/articles/clean-code-clean-architecture-java/">
+  <link rel="alternate" hreflang="x-default" href="https://stden.github.io/CV/articles/clean-code-clean-architecture-java/">
+
+  <meta property="og:locale" content="en_GB">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Clean Code and Clean Architecture in enterprise Java services — Denis Stepulenok">
+  <meta property="og:description" content="Separating pure Java domain rules from Spring Boot, JPA, and messaging adapters keeps business logic testable without a framework container and limits the blast radius of integration changes.">
+  <meta property="og:url" content="https://stden.github.io/CV/articles/clean-code-clean-architecture-java/">
+  <meta property="og:image" content="https://stden.github.io/CV/assets/images/og-preview.png">
+  <meta property="og:image:alt" content="Clean Code and Clean Architecture in enterprise Java services — Denis Stepulenok">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clean Code and Clean Architecture in enterprise Java services — Denis Stepulenok">
+  <meta name="twitter:description" content="Separating pure Java domain rules from Spring Boot, JPA, and messaging adapters keeps business logic testable without a framework container and limits the blast radius of integration changes.">
+  <meta name="twitter:image" content="https://stden.github.io/CV/assets/images/og-preview.png">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script>(function(){try{var t=localStorage.getItem('cv-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.dataset.theme='dark';}}catch(_){}})();</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://stden.github.io/CV/articles/clean-code-clean-architecture-java/#article","url":"https://stden.github.io/CV/articles/clean-code-clean-architecture-java/","headline":"Clean Code and Clean Architecture in enterprise Java services","description":"Separating pure Java domain rules from Spring Boot, JPA, and messaging adapters keeps business logic testable without a framework container and limits the blast radius of integration changes.","inLanguage":"en","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://stden.github.io/CV/#person","name":"Denis Stepulenok","url":"https://stden.github.io/CV/"},"mainEntityOfPage":"https://stden.github.io/CV/articles/clean-code-clean-architecture-java/","citation":["https://github.com/stden/EntityLocker","https://github.com/stden/JPA2"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfolio","item":"https://stden.github.io/CV/"},{"@type":"ListItem","position":2,"name":"Engineering articles","item":"https://stden.github.io/CV/articles/"},{"@type":"ListItem","position":3,"name":"Clean Code and Clean Architecture in enterprise Java services","item":"https://stden.github.io/CV/articles/clean-code-clean-architecture-java/"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">DS</span>
+      <span>Denis Stepulenok</span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="../../index.html#overview">Overview</a></li>
+        <li><a href="../../experience/">Experience</a></li>
+        <li><a href="../../skills/">Skills</a></li>
+        <li><a href="../../projects/">Projects</a></li>
+        <li><a href="../../architecture/">Architecture</a></li>
+        <li><a href="../../cv/">CV Versions</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Dark · Switch to dark theme"
+        data-light-label="Light" data-dark-label="Dark"
+        data-to-light="Light · Switch to light theme"
+        data-to-dark="Dark · Switch to dark theme">
+        <span class="theme-label">Dark</span>
+      </button>
+      <a class="btn btn-primary btn-sm header-cv-btn" href="../../assets/pdf/Denis-Stepulenok-CV-EN.pdf" download>Download CV</a>
+      <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu · Toggle navigation menu">
+        Menu
+      </button>
+    </div>
+    <nav class="language-menu" aria-label="Website language"><a href="../../articles/clean-code-clean-architecture-java/" hreflang="en" lang="en" aria-label="EN · English" data-locale="en" aria-current="page">EN</a><a href="../../et/" hreflang="et" lang="et" aria-label="ET · Eesti" data-locale="et">ET</a><a href="../../de/" hreflang="de" lang="de" aria-label="DE · Deutsch" data-locale="de">DE</a><a href="../../ru/" hreflang="ru" lang="ru" aria-label="RU · Русский" data-locale="ru">RU</a></nav>
+  </div>
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <ul>
+        <li><a href="../../index.html#overview">Overview</a></li>
+        <li><a href="../../experience/">Experience</a></li>
+        <li><a href="../../skills/">Skills</a></li>
+        <li><a href="../../projects/">Projects</a></li>
+        <li><a href="../../architecture/">Architecture</a></li>
+        <li><a href="../../cv/">CV Versions</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+      <li><a href="../../assets/pdf/Denis-Stepulenok-CV-EN.pdf" download>Download CV (PDF)</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main-content">
+<article aria-labelledby="article-title">
+  <header class="subpage-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="../">Engineering articles</a> / Java architecture &amp; design</p>
+      <h1 id="article-title">Clean Code and Clean Architecture in enterprise Java services</h1>
+      <p class="section-lead">Separating pure Java domain rules from Spring Boot, JPA, and messaging adapters keeps business logic testable without a framework container and limits the blast radius of integration changes.</p>
+      <p>By <a href="../../">Denis Stepulenok</a> · Published <time datetime="2026-12-02">2 December 2026</time> · Revised <time datetime="2026-12-02">2 December 2026</time></p>
+    </div>
+  </header>
+  <div class="section">
+    <div class="container">
+      <div style="max-width:75ch">
+        <section aria-labelledby="note-section-1">
+      <h2 id="note-section-1">Clean Code as defect prevention</h2>
+      <p>In long-lived enterprise Java services, Clean Code reduces defect risk and review overhead more than clever abstractions. Use domain-explicit names for classes and methods, keep functions small and single-purpose, prefer immutable value objects such as Java records, validate inputs at service boundaries, and raise domain-specific exceptions rather than swallowing failures. Comments should document non-obvious invariants, regulatory constraints, or concurrency assumptions rather than restating code.</p>
+<p>SOLID principles reinforce this discipline in Java codebases: Single Responsibility separates business rules from transport serialization, Open/Closed extends behaviour through strategy interfaces rather than branching chains, Liskov Substitution preserves contract expectations across implementations, Interface Segregation favours narrow client-specific ports, and Dependency Inversion ensures core business logic depends on abstractions instead of concrete frameworks or drivers.</p>
+
+      <ul class="bullet-list"><li><a href="https://github.com/stden/EntityLocker">EntityLocker pure-Java utility without framework coupling</a></li></ul>
+    </section>
+<section aria-labelledby="note-section-2">
+      <h2 id="note-section-2">The Dependency Rule and Ports &amp; Adapters in Spring Boot</h2>
+      <p>Clean Architecture (and the closely related Hexagonal / Ports &amp; Adapters style) organises a service into concentric layers: pure Java domain entities and policies at the centre, application use cases and port interfaces around them, and interface adapters plus frameworks such as Spring Web, JPA/Hibernate, and Kafka at the outer edge. The Dependency Rule states that source-code dependencies always point inward: domain and use-case classes never import framework annotations, ORM entities, or transport DTOs.</p>
+<p>In a Spring Boot integration service, inbound adapters such as REST controllers or Kafka listeners translate external payloads into domain commands and invoke an inbound use-case port. Outbound adapters implement domain-defined repository or publisher ports using Spring Data JPA or KafkaTemplate, wired together in Spring configuration. Core business rules can then be verified with plain JUnit tests in milliseconds without starting a Spring context or database.</p>
+
+      <figure>
+        <figcaption>Keep domain rules and outbound ports free of Spring and JPA annotations</figcaption>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code class="language-java">// Domain layer: pure Java, zero Spring or JPA imports
+public record Money(BigDecimal amount, String currency) {
+    public Money {
+        if (amount == null || amount.signum() &lt;= 0) {
+            throw new IllegalArgumentException(&quot;Amount must be positive&quot;);
+        }
+    }
+}
+
+// Application layer: outbound port owned by the use case
+public interface TransferRepository {
+    void save(TransferOrder order);
+}
+
+public final class SubmitTransferUseCase {
+    private final TransferRepository repository;
+
+    public SubmitTransferUseCase(TransferRepository repository) {
+        this.repository = repository;
+    }
+
+    public TransferOrder execute(TransferCommand command) {
+        TransferOrder order = TransferOrder.create(command.id(), command.amount());
+        repository.save(order);
+        return order;
+    }
+}</code></pre>
+      </figure>
+      <ul class="bullet-list"><li><a href="https://github.com/stden/JPA2">JPA2 persistence mapping and test isolation example</a></li></ul>
+    </section>
+<section aria-labelledby="note-section-3">
+      <h2 id="note-section-3">Where strict layering stops paying off</h2>
+      <p>Strict Clean Architecture earns its extra interfaces and mappers where business invariants, external integrations, or database schemas evolve independently—such as payment workflows, order orchestration, or regulated integration boundaries.</p>
+<p>For thin CRUD endpoints or simple read-only reporting queries, duplicating identical models across four layers adds boilerplate without reducing risk. Apply Clean and Hexagonal boundaries selectively around core business workflows, and protect those boundaries with automated unit and architecture tests rather than ceremony alone.</p>
+
+
+    </section>
+        <p><a href="../../architecture/">Explore the architecture diagrams and concepts</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; 2026 Denis Stepulenok &middot; Tallinn, Estonia</p>
+    <div class="footer-links">
+      <a href="../../index.html">Portfolio</a>
+      <a href="../../cv/">All CV versions</a>
+      <a href="../../contact/#public-cv-formats" hreflang="en">Machine-readable CV</a>
+      <a href="../../role-alignment/" hreflang="en">Role alignment</a>
+      <a href="../../articles/" hreflang="en">Engineering articles</a>
+      <a href="https://github.com/stden" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/denis-stepulenok-2149b514/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:super.denis@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

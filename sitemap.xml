@@ -82,6 +82,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stden.github.io/CV/articles/replay-safe-vector-indexing/"/>
   </url>
   <url>
+    <loc>https://stden.github.io/CV/articles/clean-code-clean-architecture-java/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stden.github.io/CV/articles/clean-code-clean-architecture-java/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stden.github.io/CV/articles/clean-code-clean-architecture-java/"/>
+  </url>
+  <url>
     <loc>https://stden.github.io/CV/cv/general.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://stden.github.io/CV/cv/general.html"/>
     <xhtml:link rel="alternate" hreflang="et" href="https://stden.github.io/CV/et/cv/general.html"/>
