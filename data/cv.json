@@ -915,6 +915,10 @@
     {
       "name": "Security",
       "description": "Use authentication, authorisation, appropriate data handling and a documented threat model to protect access."
+    },
+    {
+      "name": "Clean Code & Clean Architecture",
+      "description": "Keep domain rules readable, cohesive, and independent of frameworks, databases, and transport adapters so business logic stays unit-testable and resilient to integration changes."
     }
   ],
   "skills": [
@@ -1082,6 +1086,32 @@
             {
               "kind": "public-repository",
               "ref": "https://github.com/stden/EntityLocker"
+            }
+          ]
+        },
+        {
+          "name": "Clean Code & Clean Architecture",
+          "id": "clean-code-clean-architecture",
+          "synonyms": [
+            "Clean Code",
+            "Clean Architecture",
+            "SOLID",
+            "Hexagonal Architecture",
+            "Ports and Adapters"
+          ],
+          "tier": "core",
+          "evidence": [
+            {
+              "kind": "employment",
+              "ref": "kuehne-nagel"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/EntityLocker"
+            },
+            {
+              "kind": "public-repository",
+              "ref": "https://github.com/stden/JPA2"
             }
           ]
         }
@@ -2217,6 +2247,7 @@
         "PostgreSQL",
         "JPA / Hibernate",
         "Enterprise Integration",
+        "Clean Code & Clean Architecture",
         "RabbitMQ",
         "Apache Kafka",
         "Oracle Database",
@@ -2299,6 +2330,7 @@
         "PostgreSQL",
         "JPA / Hibernate",
         "Enterprise Integration",
+        "Clean Code & Clean Architecture",
         "RabbitMQ",
         "Apache Kafka",
         "Oracle Database",
@@ -2488,7 +2520,7 @@
     }
   ],
   "publicProfile": {
-    "contentRevisionDate": "2026-12-01",
+    "contentRevisionDate": "2026-12-02",
     "employmentIds": [
       "kuehne-nagel",
       "taxify-bolt",
@@ -2519,6 +2551,7 @@
       "jpa-hibernate",
       "enterprise-integration",
       "software-design-algorithms",
+      "clean-code-clean-architecture",
       "rabbitmq",
       "apache-kafka",
       "oracle-database",
@@ -2568,6 +2601,7 @@
         "competencyIds": [
           "java",
           "spring-boot",
+          "clean-code-clean-architecture",
           "sql",
           "postgresql",
           "apache-kafka",
@@ -2588,6 +2622,7 @@
           "java",
           "distributed-systems",
           "software-design-algorithms",
+          "clean-code-clean-architecture",
           "integration-testing",
           "continuous-integration"
         ],

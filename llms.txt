@@ -2,7 +2,7 @@
 
 > Senior Software Engineer — Java & Distributed Systems. Tallinn, Estonia.
 
-The English portfolio is the canonical profile. Employment is candidate-reported. Independent work is documented separately. Schema version 1.0.0. Content revised 2026-12-01.
+The English portfolio is the canonical profile. Employment is candidate-reported. Independent work is documented separately. Schema version 1.0.0. Content revised 2026-12-02.
 
 ## Professional profile
 

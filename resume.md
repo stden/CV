@@ -4,7 +4,7 @@ Canonical profile: <https://stden.github.io/CV/>
 
 Schema version: 1.0.0
 
-Content revised: 2026-12-01
+Content revised: 2026-12-02
 
 ## Profile
 
@@ -68,7 +68,7 @@ Source: <https://stden.github.io/CV/experience/#role-spb-etu-research>
 
 ## Technical skills
 
-primary-professional: Java (6–25), JVM & Concurrency, Spring Framework, Spring Boot, Distributed Systems, SQL, PostgreSQL, Enterprise Integration, RabbitMQ, Apache Kafka, Jenkins, GitLab CI/CD, JUnit, Continuous Integration
+primary-professional: Java (6–25), JVM & Concurrency, Spring Framework, Spring Boot, Distributed Systems, SQL, PostgreSQL, Enterprise Integration, Clean Code & Clean Architecture, RabbitMQ, Apache Kafka, Jenkins, GitLab CI/CD, JUnit, Continuous Integration
 
 additional-professional: Microservices, JPA / Hibernate, Software Design & Algorithms, Oracle Database, Redis, Docker / Compose, Kubernetes, Maven, Git, AWS, Python (2 & 3), TypeScript, Node.js, React, AngularJS, Mockito / JMockit / EasyMock
 

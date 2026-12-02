@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "canonicalProfileUrl": "https://stden.github.io/CV/",
-  "contentRevisionDate": "2026-12-01",
+  "contentRevisionDate": "2026-12-02",
   "roles": [
     {
       "id": "senior-java-backend-engineer",
@@ -10,6 +10,7 @@
       "competencyIds": [
         "java",
         "spring-boot",
+        "clean-code-clean-architecture",
         "sql",
         "postgresql",
         "apache-kafka",
@@ -25,6 +26,9 @@
         "java-employment-kuehne-nagel",
         "java-employment-oracle",
         "spring-boot-employment-kuehne-nagel",
+        "clean-code-clean-architecture-employment-kuehne-nagel",
+        "clean-code-clean-architecture-public-repository-entitylocker",
+        "clean-code-clean-architecture-public-repository-jpa2",
         "sql-employment-kuehne-nagel",
         "postgresql-employment-kuehne-nagel",
         "postgresql-independent-messenger-archive-search",
@@ -43,6 +47,7 @@
         "java",
         "distributed-systems",
         "software-design-algorithms",
+        "clean-code-clean-architecture",
         "integration-testing",
         "continuous-integration"
       ],
@@ -60,6 +65,9 @@
         "distributed-systems-independent-messenger-archive-search",
         "software-design-algorithms-employment-sds",
         "software-design-algorithms-public-repository-entitylocker",
+        "clean-code-clean-architecture-employment-kuehne-nagel",
+        "clean-code-clean-architecture-public-repository-entitylocker",
+        "clean-code-clean-architecture-public-repository-jpa2",
         "integration-testing-public-repository-sonarqubechecker",
         "integration-testing-public-repository-rustshot",
         "continuous-integration-employment-kuehne-nagel",

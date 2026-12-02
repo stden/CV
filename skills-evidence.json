@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "canonicalProfileUrl": "https://stden.github.io/CV/",
-  "contentRevisionDate": "2026-12-01",
+  "contentRevisionDate": "2026-12-02",
   "skills": [
     {
       "id": "java",
@@ -389,6 +389,68 @@
           "lastVerifiedDate": null,
           "sourceUrls": [
             "https://github.com/stden/EntityLocker"
+          ],
+          "limitations": [
+            "Independent evidence demonstrates the documented scope and does not establish employer usage."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clean-code-clean-architecture",
+      "name": "Clean Code & Clean Architecture",
+      "synonyms": [
+        "Clean Code",
+        "Clean Architecture",
+        "SOLID",
+        "Hexagonal Architecture",
+        "Ports and Adapters"
+      ],
+      "category": "primary-professional",
+      "evidence": [
+        {
+          "id": "clean-code-clean-architecture-employment-kuehne-nagel",
+          "type": "employment",
+          "context": {
+            "id": "kuehne-nagel",
+            "name": "Kuehne+Nagel"
+          },
+          "verificationStatus": "candidate-reported",
+          "lastVerifiedDate": null,
+          "sourceUrls": [
+            "https://stden.github.io/CV/experience/#role-kuehne-nagel"
+          ],
+          "limitations": [
+            "A citation to the candidate’s CV records the reported scope. Employer attestation is unavailable."
+          ]
+        },
+        {
+          "id": "clean-code-clean-architecture-public-repository-entitylocker",
+          "type": "public-repository",
+          "context": {
+            "id": "entitylocker",
+            "name": "EntityLocker"
+          },
+          "verificationStatus": "candidate-described",
+          "lastVerifiedDate": null,
+          "sourceUrls": [
+            "https://github.com/stden/EntityLocker"
+          ],
+          "limitations": [
+            "Independent evidence demonstrates the documented scope and does not establish employer usage."
+          ]
+        },
+        {
+          "id": "clean-code-clean-architecture-public-repository-jpa2",
+          "type": "public-repository",
+          "context": {
+            "id": "jpa2",
+            "name": "JPA2"
+          },
+          "verificationStatus": "candidate-described",
+          "lastVerifiedDate": null,
+          "sourceUrls": [
+            "https://github.com/stden/JPA2"
           ],
           "limitations": [
             "Independent evidence demonstrates the documented scope and does not establish employer usage."

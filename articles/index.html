@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Engineering articles — Denis Stepulenok</title>
-  <meta name="description" content="Short notes on Java concurrency and distributed processing, with public sources and reproducible examples.">
+  <meta name="description" content="Short notes on Java concurrency, clean architecture, and distributed processing, with public sources and reproducible examples.">
   <meta name="author" content="Denis Stepulenok">
   <link rel="canonical" href="https://stden.github.io/CV/articles/">
   <link rel="alternate" hreflang="en" href="https://stden.github.io/CV/articles/">
@@ -14,19 +14,19 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Engineering articles — Denis Stepulenok">
-  <meta property="og:description" content="Short notes on Java concurrency and distributed processing, with public sources and reproducible examples.">
+  <meta property="og:description" content="Short notes on Java concurrency, clean architecture, and distributed processing, with public sources and reproducible examples.">
   <meta property="og:url" content="https://stden.github.io/CV/articles/">
   <meta property="og:image" content="https://stden.github.io/CV/assets/images/og-preview.png">
   <meta property="og:image:alt" content="Engineering articles — Denis Stepulenok">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Engineering articles — Denis Stepulenok">
-  <meta name="twitter:description" content="Short notes on Java concurrency and distributed processing, with public sources and reproducible examples.">
+  <meta name="twitter:description" content="Short notes on Java concurrency, clean architecture, and distributed processing, with public sources and reproducible examples.">
   <meta name="twitter:image" content="https://stden.github.io/CV/assets/images/og-preview.png">
   <link rel="icon" href="../favicon.ico">
   <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
   <script>(function(){try{var t=localStorage.getItem('cv-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.dataset.theme='dark';}}catch(_){}})();</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://stden.github.io/CV/articles/#page","url":"https://stden.github.io/CV/articles/","name":"Engineering articles","description":"Short notes on Java concurrency and distributed processing, with public sources and reproducible examples.","inLanguage":"en","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://stden.github.io/CV/articles/keyed-lock-registry-lifetime/","name":"Java keyed locks and registry lifetime"},{"@type":"ListItem","position":2,"url":"https://stden.github.io/CV/articles/idempotent-consumer-boundaries/","name":"Idempotency across a database commit and a Kafka offset"},{"@type":"ListItem","position":3,"url":"https://stden.github.io/CV/articles/replay-safe-vector-indexing/","name":"Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfolio","item":"https://stden.github.io/CV/"},{"@type":"ListItem","position":2,"name":"Engineering articles","item":"https://stden.github.io/CV/articles/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://stden.github.io/CV/articles/#page","url":"https://stden.github.io/CV/articles/","name":"Engineering articles","description":"Short notes on Java concurrency, clean architecture, and distributed processing, with public sources and reproducible examples.","inLanguage":"en","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://stden.github.io/CV/articles/keyed-lock-registry-lifetime/","name":"Java keyed locks and registry lifetime"},{"@type":"ListItem","position":2,"url":"https://stden.github.io/CV/articles/idempotent-consumer-boundaries/","name":"Idempotency across a database commit and a Kafka offset"},{"@type":"ListItem","position":3,"url":"https://stden.github.io/CV/articles/replay-safe-vector-indexing/","name":"Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5"},{"@type":"ListItem","position":4,"url":"https://stden.github.io/CV/articles/clean-code-clean-architecture-java/","name":"Clean Code and Clean Architecture in enterprise Java services"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfolio","item":"https://stden.github.io/CV/"},{"@type":"ListItem","position":2,"name":"Engineering articles","item":"https://stden.github.io/CV/articles/"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -79,7 +79,7 @@
   <div class="container">
     <p class="breadcrumb"><a href="../">Portfolio</a> / Engineering articles</p>
     <h1>Engineering articles</h1>
-    <p class="section-lead">Short notes on Java concurrency and distributed processing, with public sources and reproducible examples.</p>
+    <p class="section-lead">Short notes on Java concurrency, clean architecture, and distributed processing, with public sources and reproducible examples.</p>
   </div>
 </section>
 <div class="section">
@@ -102,6 +102,12 @@
         <h2 class="card-title"><a href="replay-safe-vector-indexing/">Replay-safe vector indexing with PostgreSQL SKIP LOCKED and Qdrant UUIDv5</a></h2>
         <p class="card-body">Separating PostgreSQL job claims from Qdrant vector upserts lets indexing workers crash and replay without creating duplicate embeddings or advancing checkpoints early.</p>
         <p class="role-period"><time datetime="2026-12-01">1 December 2026</time></p>
+      </article>
+<article class="card">
+        <p class="section-eyebrow">Java architecture &amp; design</p>
+        <h2 class="card-title"><a href="clean-code-clean-architecture-java/">Clean Code and Clean Architecture in enterprise Java services</a></h2>
+        <p class="card-body">Separating pure Java domain rules from Spring Boot, JPA, and messaging adapters keeps business logic testable without a framework container and limits the blast radius of integration changes.</p>
+        <p class="role-period"><time datetime="2026-12-02">2 December 2026</time></p>
       </article>
     </div>
   </div>

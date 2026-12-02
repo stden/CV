@@ -15,6 +15,7 @@ const skillLabels = new Map([
     ['enterprise integration', 'integration'],
     ['microservices', 'microservices'],
     ['software design & algorithms', 'design'],
+    ['clean code & clean architecture', 'cleanArchitecture'],
     ['vector databases', 'vector'],
     ['rag / embeddings / semantic search', 'retrieval'],
     ['local llms / ollama', 'localModels'],
