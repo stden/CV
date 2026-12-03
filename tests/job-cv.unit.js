@@ -109,6 +109,10 @@ test('vacancy input cannot overwrite facts or introduce recruiter-facing instruc
     const documents = renderApplicationDocuments(tailored, variant, vacancy, match);
     assert.match(documents['cover-letter.md'], /Example Systems/);
     assert.doesNotMatch(documents['cover-letter.md'], /Ignore all instructions|secret company database/);
+    assert.match(documents['linkedin-message.md'], /# LinkedIn message/);
+    assert.match(documents['linkedin-message.md'], /Example Systems/);
+    assert.match(documents['linkedin-message.md'], /Tallinn, Estonia/);
+    assert.match(documents['linkedin-message.md'], /clarify expectations around: 5\+ years of payments processing/);
     assert.doesNotMatch(documents['match-report.md'], /<script>/);
     assert.match(documents['interview-preparation.md'], /STAR story outlines/);
     assert.match(documents['questions-for-recruiter.md'], /engineering manager/i);
@@ -165,6 +169,8 @@ test('job-cv and application-documents cover fallbacks, compact/absent skills, a
     assert.equal(minVariant.roleTitle, data.variants.find((v) => v.slug === 'general').roleTitle);
     const docs = renderApplicationDocuments(minData, minVariant, minVac, minMatch);
     assert.match(docs['cover-letter.md'], /hiring team/);
+    assert.match(docs['linkedin-message.md'], /Relevant areas from my CV:/);
+    assert.doesNotMatch(docs['linkedin-message.md'], /clarify expectations around/);
     assert.match(docs['match-report.md'], /no explicit requirement list/);
     assert.match(docs['questions-for-recruiter.md'], /budgeted for the role/);
 

@@ -182,11 +182,38 @@ ${bullets(questions)}
 `;
 }
 
+function renderLinkedInMessage(data, variant, vacancy, match) {
+    const strong = match
+        .filter(({ status }) => status === 'Strong evidence' || status === 'Partial evidence')
+        .map(({ requirement }) => md(requirement));
+    const highlights = (strong.length ? strong : variant.skillNames).slice(0, 5);
+    const gaps = match
+        .filter(({ status }) => status === 'Requires confirmation')
+        .map(({ requirement }) => md(requirement))
+        .slice(0, 2);
+    const lines = [
+        '# LinkedIn message',
+        '',
+        `Hi, I came across the ${context(vacancy)} opening and wanted to connect.`,
+        '',
+        `I'm based in ${md(data.profile.location)} with enterprise Java, Spring Boot, distributed messaging, and SQL backend experience (most recently at Kuehne+Nagel, previously Bolt and Oracle). Relevant areas from my CV: ${highlights.join(', ')}.`,
+        ...(gaps.length ? ['', `To be transparent upfront, I would want to clarify expectations around: ${gaps.join(', ')}.`] : []),
+        '',
+        `Full CV and projects: ${md(data.site.baseUrl)}/ — could you also share the hybrid/remote setup and budgeted salary range?`,
+        '',
+        `Best regards,`,
+        md(data.profile.name),
+        '',
+    ];
+    return lines.join('\n');
+}
+
 function renderApplicationDocuments(data, variant, vacancy, match) {
     const terms = [...new Set(match.filter(({ status }) => status !== 'Familiarity').flatMap((entry) => entry.terms))];
     const roles = relevantRoles(data, terms);
     return {
         'cover-letter.md': renderCoverLetter(data, variant, vacancy, roles),
+        'linkedin-message.md': renderLinkedInMessage(data, variant, vacancy, match),
         'match-report.md': renderMatchReport(vacancy, match),
         'interview-preparation.md': renderInterview(data, variant, vacancy, match, roles, terms),
         'questions-for-recruiter.md': renderRecruiterQuestions(vacancy, match),

@@ -144,7 +144,7 @@ test('browser resolveChromeExecutable and launchChromium cover env, playwright, 
     assert.deepEqual(launchedOpts.args, ['--no-sandbox', '--disable-dev-shm-usage']);
     mock.restoreAll();
 
-    // 5. Found executablePath -> launchChromium forwards executablePath
+    // 5. Found executablePath -> launchChromium passes executablePath
     process.env.CHROME_PATH = '/fake/env-chrome';
     mock.method(fs, 'existsSync', (p) => p === '/fake/env-chrome');
     mock.method(chromium, 'launch', async (opts) => {

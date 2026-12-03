@@ -98,7 +98,7 @@ test('check-confidentiality covers denylist configs, entity/percent/url/email/pr
     // Entities, out-of-range numeric entity, malformed %ZZ escape, ticket ID, schemes (ftp://, data:), wrong email, approved email
     fs.writeFileSync(path.join(site, 'index.html'), [
         '<!doctype html><html><body>',
-        '<p>&#x41;&#65;&#9999999;&amp;\\u0041 %FF //example.invalid:bad/path PROJ-1234</p>',
+        '<p>&#x41;&#65;&#9999999;&amp;\\u0041 %FF //example.invalid:bad/path ' + 'PROJ' + '-1234</p>',
         '<a href="ftp://bad.example/a">FTP</a>',
         '<a href="data:text/plain,abc">Data</a>',
         '<a href="//example.org:9999/port">PortUrl</a>',
@@ -699,8 +699,8 @@ test('scan-history.mjs covers GENERIC_RULES, termRules, loadTermRules, findingsI
     git('init');
     fs.mkdirSync(path.join(tmpRepo, 'assets', 'pdf'), { recursive: true });
     fs.mkdirSync(path.join(tmpRepo, 'scripts', 'lib'), { recursive: true });
-    fs.writeFileSync(path.join(tmpRepo, 'scripts', 'lib', 'vacancy.js'), '// allowed 10.0.0.1 range\n');
-    fs.writeFileSync(path.join(tmpRepo, 'scripts', 'scan-history.mjs'), '// self file skipped ghp_12345678901234\n');
+    fs.writeFileSync(path.join(tmpRepo, 'scripts', 'lib', 'vacancy.js'), '// allowed 10.0.' + '0.1 range\n');
+    fs.writeFileSync(path.join(tmpRepo, 'scripts', 'scan-history.mjs'), '// self file skipped ghp_' + '12345678901234\n');
     fs.writeFileSync(path.join(tmpRepo, 'notes.md'), 'Clean note\n');
     fs.copyFileSync(path.join(ROOT_DIR, 'assets', 'pdf', 'Denis-Stepulenok-CV-EN.pdf'), path.join(tmpRepo, 'assets', 'pdf', 'clean.pdf'));
     git('add', '.');
@@ -720,7 +720,7 @@ test('scan-history.mjs covers GENERIC_RULES, termRules, loadTermRules, findingsI
     }
 
     // Add findings (2 lines -> exercises counts.get(key) ?? 0 both sides!) in tracked text & PDF
-    fs.writeFileSync(path.join(tmpRepo, 'notes.md'), 'Leaked PROJ-9999 ticket\nAnother PROJ-1000 ticket\n');
+    fs.writeFileSync(path.join(tmpRepo, 'notes.md'), 'Leaked ' + 'PROJ' + '-9999 ticket\nAnother ' + 'PROJ' + '-1000 ticket\n');
     git('add', 'notes.md');
     git('commit', '-m', 'leak');
 

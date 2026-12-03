@@ -23,7 +23,8 @@
     "check:history": "node scripts/scan-history.mjs --history",
     "test:e2e": "playwright test",
     "audit:lighthouse": "node scripts/run-lighthouse.js",
-    "preview": "node scripts/serve-subpath.js"
+    "preview": "node scripts/serve-subpath.js",
+    "academy": "node academy/server.js"
   },
   "author": "Denis Stepulenok",
   "license": "ISC",
