@@ -130,5 +130,9 @@ ${renderFooter(data, { depth })}
 }
 
 module.exports = {
+    NAV_ITEMS,
+    THEME_INIT_SCRIPT,
+    renderHeader,
+    renderFooter,
     renderDocument,
 };

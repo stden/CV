@@ -19,7 +19,7 @@ const MIME_TYPES = {
     '.txt': 'text/plain; charset=utf-8',
 };
 
-function startServer(port = Number(process.env.PORT) || 4174) {
+function startServer(port = Number(process.env.PORT) || 4174, { rootDir = ROOT_DIR } = {}) {
     const server = http.createServer((req, res) => {
         const reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
         if (reqPath === '/CV') {
@@ -34,8 +34,8 @@ function startServer(port = Number(process.env.PORT) || 4174) {
         }
 
         const relPath = reqPath.slice('/CV/'.length) || 'index.html';
-        const candidate = path.resolve(ROOT_DIR, relPath);
-        if (!candidate.startsWith(ROOT_DIR)) {
+        const candidate = path.resolve(rootDir, relPath);
+        if (!candidate.startsWith(rootDir)) {
             res.writeHead(403);
             res.end('Forbidden');
             return;
@@ -63,12 +63,17 @@ function startServer(port = Number(process.env.PORT) || 4174) {
     });
 }
 
-if (require.main === module) {
-    const portArgIndex = process.argv.indexOf('--port');
-    const port = portArgIndex !== -1 ? Number(process.argv[portArgIndex + 1]) : 4174;
-    startServer(port).then(() => {
-        console.log(`Serving /CV/ at http://127.0.0.1:${port}/CV/`);
+function runCli({ argv = process.argv, logger = console, start = startServer } = {}) {
+    const portArgIndex = argv.indexOf('--port');
+    const port = portArgIndex !== -1 ? Number(argv[portArgIndex + 1]) : 4174;
+    return start(port).then((server) => {
+        logger.log(`Serving /CV/ at http://127.0.0.1:${port}/CV/`);
+        return server;
     });
 }
 
-module.exports = { startServer };
+if (require.main === module) {
+    runCli();
+}
+
+module.exports = { MIME_TYPES, startServer, runCli };

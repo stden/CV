@@ -62,18 +62,28 @@ ${usedIn}
     });
 }
 
-function main() {
-    const data = loadCvData();
-    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+function main({
+    rootDir = ROOT_DIR,
+    outputDir = path.join(rootDir, 'tech'),
+    data = loadCvData(rootDir),
+    logger = console,
+} = {}) {
+    fs.mkdirSync(outputDir, { recursive: true });
     for (const technology of data.technologies) {
         fs.writeFileSync(
-            path.join(OUTPUT_DIR, `${technology.slug}.html`),
+            path.join(outputDir, `${technology.slug}.html`),
             renderTechPage(data, technology)
         );
     }
-    console.log(`Generated ${data.technologies.length} technology pages in ${OUTPUT_DIR}`);
+    logger.log(`Generated ${data.technologies.length} technology pages in ${outputDir}`);
 }
 
 if (require.main === module) {
     main();
 }
+
+module.exports = {
+    renderHeaderIcon,
+    renderTechPage,
+    main,
+};

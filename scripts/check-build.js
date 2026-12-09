@@ -5,10 +5,10 @@ const { execFileSync } = require('node:child_process');
 const { ROOT_DIR, loadCvData } = require('./lib/utils');
 const { runConfidentialityCheck } = require('./check-confidentiality');
 
-function runBuild() {
+function runBuild({ rootDir = ROOT_DIR, exec = execFileSync } = {}) {
     for (const script of ['build-project-diagrams.js', 'build-tech-pages.js', 'build-site.js']) {
-        execFileSync(process.execPath, [path.join(ROOT_DIR, 'scripts', script)], {
-            cwd: ROOT_DIR,
+        exec(process.execPath, [path.join(rootDir, 'scripts', script)], {
+            cwd: rootDir,
             stdio: 'inherit',
         });
     }
@@ -31,9 +31,9 @@ function collectHtmlPages(data) {
     ];
 }
 
-function checkHtmlPages(data, pages) {
+function checkHtmlPages(data, pages, { rootDir = ROOT_DIR } = {}) {
     for (const page of pages) {
-        const fullPath = path.join(ROOT_DIR, page);
+        const fullPath = path.join(rootDir, page);
         assert.ok(fs.existsSync(fullPath), `Missing generated HTML page: ${page}`);
         const html = fs.readFileSync(fullPath, 'utf8');
         const pageDir = path.dirname(fullPath);
@@ -59,7 +59,7 @@ function checkHtmlPages(data, pages) {
         }
     }
 
-    const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+    const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
     const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(ldMatch, 'index.html must include JSON-LD structured data');
     const jsonLd = JSON.parse(ldMatch[1]);
@@ -67,29 +67,29 @@ function checkHtmlPages(data, pages) {
     assert.ok(types.includes('Person') && types.includes('ProfilePage'), 'JSON-LD must include Person and ProfilePage');
 }
 
-function checkAssetsAndDiscovery(data) {
-    assert.ok(fs.existsSync(path.join(ROOT_DIR, 'assets', 'fonts', 'inter-latin-wght-normal.woff2')), 'Self-hosted Inter font missing');
-    assert.ok(fs.existsSync(path.join(ROOT_DIR, 'assets', 'images', 'og-preview.png')), 'OG preview PNG missing');
-    assert.ok(fs.existsSync(path.join(ROOT_DIR, 'sitemap.xml')), 'sitemap.xml missing');
-    assert.ok(fs.existsSync(path.join(ROOT_DIR, 'robots.txt')), 'robots.txt missing');
-    const sitemap = fs.readFileSync(path.join(ROOT_DIR, 'sitemap.xml'), 'utf8');
+function checkAssetsAndDiscovery(data, { rootDir = ROOT_DIR } = {}) {
+    assert.ok(fs.existsSync(path.join(rootDir, 'assets', 'fonts', 'inter-latin-wght-normal.woff2')), 'Self-hosted Inter font missing');
+    assert.ok(fs.existsSync(path.join(rootDir, 'assets', 'images', 'og-preview.png')), 'OG preview PNG missing');
+    assert.ok(fs.existsSync(path.join(rootDir, 'sitemap.xml')), 'sitemap.xml missing');
+    assert.ok(fs.existsSync(path.join(rootDir, 'robots.txt')), 'robots.txt missing');
+    const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
     assert.ok(sitemap.includes(`${data.site.baseUrl}/cv/wise.html`), 'sitemap.xml must include wise CV URL');
     for (const d of data.architectureDiagrams) {
-        const svgPath = path.join(ROOT_DIR, 'assets', 'images', 'projects', `${d.slug}.svg`);
+        const svgPath = path.join(rootDir, 'assets', 'images', 'projects', `${d.slug}.svg`);
         assert.ok(fs.existsSync(svgPath), `Missing SVG diagram: ${d.slug}.svg`);
         const svg = fs.readFileSync(svgPath, 'utf8');
         assert.match(svg, /<svg[\s\S]*<title>/, `SVG ${d.slug}.svg must have <title>`);
     }
 }
 
-function checkPdfs(data) {
+function checkPdfs(data, { rootDir = ROOT_DIR, exec = execFileSync } = {}) {
     for (const variant of data.variants) {
-        const pdfPath = path.join(ROOT_DIR, 'assets', 'pdf', variant.pdfFilename);
+        const pdfPath = path.join(rootDir, 'assets', 'pdf', variant.pdfFilename);
         assert.ok(fs.existsSync(pdfPath), `Missing generated PDF: ${pdfPath}`);
         const header = fs.readFileSync(pdfPath).subarray(0, 5).toString('ascii');
         assert.equal(header, '%PDF-', `${variant.pdfFilename} must start with %PDF-`);
 
-        const info = execFileSync('pdfinfo', [pdfPath], { encoding: 'utf8' });
+        const info = exec('pdfinfo', [pdfPath], { encoding: 'utf8' });
         const pagesMatch = info.match(/^Pages:\s+(\d+)/m);
         assert.ok(pagesMatch, `Could not read page count for ${variant.pdfFilename}`);
         const pages = Number(pagesMatch[1]);
@@ -98,7 +98,7 @@ function checkPdfs(data) {
             `${variant.pdfFilename} has ${pages} pages, expected <= ${variant.expectedPages}`
         );
 
-        const text = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8' });
+        const text = exec('pdftotext', [pdfPath, '-'], { encoding: 'utf8' });
         for (const required of ['Denis Stepulenok', 'Kuehne+Nagel', 'Oracle', 'Taxify', 'Bolt', 'Tallinn', 'super.denis@gmail.com']) {
             assert.ok(text.includes(required), `${variant.pdfFilename} extracted text missing "${required}"`);
         }
@@ -107,16 +107,33 @@ function checkPdfs(data) {
     }
 }
 
-function main() {
-    runBuild();
-    const data = loadCvData();
+function main({
+    rootDir = ROOT_DIR,
+    exec = execFileSync,
+    checkConfidentiality = runConfidentialityCheck,
+    logger = console,
+} = {}) {
+    runBuild({ rootDir, exec });
+    const data = loadCvData(rootDir);
     checkDataIntegrity(data);
     const pages = collectHtmlPages(data);
-    checkHtmlPages(data, pages);
-    checkAssetsAndDiscovery(data);
-    checkPdfs(data);
-    runConfidentialityCheck();
-    console.log(`Static & PDF validation passed: ${pages.length} HTML pages, ${data.architectureDiagrams.length} SVG diagrams, ${data.variants.length} ATS PDFs.`);
+    checkHtmlPages(data, pages, { rootDir });
+    checkAssetsAndDiscovery(data, { rootDir });
+    checkPdfs(data, { rootDir, exec });
+    checkConfidentiality({ rootDir, exec, logger });
+    logger.log(`Static & PDF validation passed: ${pages.length} HTML pages, ${data.architectureDiagrams.length} SVG diagrams, ${data.variants.length} ATS PDFs.`);
 }
 
-main();
+if (require.main === module) {
+    main();
+}
+
+module.exports = {
+    runBuild,
+    checkDataIntegrity,
+    collectHtmlPages,
+    checkHtmlPages,
+    checkAssetsAndDiscovery,
+    checkPdfs,
+    main,
+};

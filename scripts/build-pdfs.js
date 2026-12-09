@@ -164,14 +164,19 @@ function renderPdfHtml(data, variant, fontBase64) {
 </html>`;
 }
 
-async function main() {
-    const data = loadCvData();
-    fs.mkdirSync(PDF_DIR, { recursive: true });
+async function main({
+    rootDir = ROOT_DIR,
+    pdfDir = path.join(rootDir, 'assets', 'pdf'),
+    data = loadCvData(rootDir),
+    launch = launchChromium,
+    logger = console,
+} = {}) {
+    fs.mkdirSync(pdfDir, { recursive: true });
 
-    const fontPath = path.join(ROOT_DIR, 'assets', 'fonts', 'inter-latin-wght-normal.woff2');
+    const fontPath = path.join(rootDir, 'assets', 'fonts', 'inter-latin-wght-normal.woff2');
     const fontBase64 = fs.existsSync(fontPath) ? fs.readFileSync(fontPath).toString('base64') : '';
 
-    const browser = await launchChromium();
+    const browser = await launch();
     try {
         const context = await browser.newContext();
         const page = await context.newPage();
@@ -179,33 +184,41 @@ async function main() {
         for (const variant of data.variants) {
             const html = renderPdfHtml(data, variant, fontBase64);
             await page.setContent(html, { waitUntil: 'load' });
-            const outPath = path.join(PDF_DIR, variant.pdfFilename);
+            const outPath = path.join(pdfDir, variant.pdfFilename);
             await page.pdf({
                 path: outPath,
                 format: 'A4',
                 printBackground: true,
                 preferCSSPageSize: true,
             });
-            console.log(`Generated ${variant.pdfFilename}`);
+            logger.log(`Generated ${variant.pdfFilename}`);
         }
 
         // Rasterize og-preview.png (1200x630)
-        const ogSvgPath = path.join(ROOT_DIR, 'assets', 'images', 'og-preview.svg');
+        const ogSvgPath = path.join(rootDir, 'assets', 'images', 'og-preview.svg');
         if (fs.existsSync(ogSvgPath)) {
             const ogSvg = fs.readFileSync(ogSvgPath, 'utf8');
             await page.setViewportSize({ width: 1200, height: 630 });
             await page.setContent(`<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;">${ogSvg}</body></html>`, { waitUntil: 'load' });
-            await page.screenshot({ path: path.join(ROOT_DIR, 'assets', 'images', 'og-preview.png') });
-            console.log('Generated assets/images/og-preview.png');
+            await page.screenshot({ path: path.join(rootDir, 'assets', 'images', 'og-preview.png') });
+            logger.log('Generated assets/images/og-preview.png');
         }
     } finally {
         await browser.close();
     }
 }
 
-if (require.main === module) {
-    main().catch((err) => {
-        console.error(err);
-        process.exit(1);
+function runCliMain({ run = main, logger = console, exit = process.exit } = {}) {
+    return run().catch((err) => {
+        logger.error(err);
+        exit(1);
     });
 }
+
+if (require.main === module) runCliMain();
+
+module.exports = {
+    renderPdfHtml,
+    main,
+    runCliMain,
+};

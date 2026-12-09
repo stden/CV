@@ -138,23 +138,31 @@ export function scanHistory(rules, rootDir = process.env.CV_SCAN_REPO_ROOT || de
   return [...counts].map(([key, count]) => `${key} x${count}`);
 }
 
-function main() {
-  const rules = loadTermRules();
-  const inCi = process.env.CI === 'true';
+export function main({
+  argv = process.argv,
+  env = process.env,
+  exit = process.exit,
+  logger = console,
+  rootDir,
+} = {}) {
+  const rules = loadTermRules(env);
+  const inCi = env.CI === 'true';
   if (!rules && inCi) {
-    console.error('CONFIDENTIAL_TERMS is not set. Add the repository secret so the terms list can be checked.');
-    process.exit(1);
+    logger.error('CONFIDENTIAL_TERMS is not set. Add the repository secret so the terms list can be checked.');
+    exit(1);
+    return;
   }
   const allRules = [...GENERIC_RULES, ...(rules ?? [])];
-  if (!rules) console.log('No confidential terms list found; only the generic checks ran.');
-  const historyMode = process.argv.includes('--history');
-  const problems = historyMode ? scanHistory(allRules) : scanRepository({ rules: allRules });
+  if (!rules) logger.log('No confidential terms list found; only the generic checks ran.');
+  const historyMode = argv.includes('--history');
+  const problems = historyMode ? scanHistory(allRules, rootDir) : scanRepository({ rules: allRules, rootDir });
   if (problems.length) {
-    console.error(`${problems.length} confidentiality finding(s). The matched text is not printed.`);
-    for (const problem of problems) console.error(`  ${problem}`);
-    process.exit(1);
+    logger.error(`${problems.length} confidentiality finding(s). The matched text is not printed.`);
+    for (const problem of problems) logger.error(`  ${problem}`);
+    exit(1);
+    return;
   }
-  console.log(historyMode ? 'No findings in the commit history.' : 'No confidentiality findings.');
+  logger.log(historyMode ? 'No findings in the commit history.' : 'No confidentiality findings.');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

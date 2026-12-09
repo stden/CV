@@ -7,10 +7,10 @@ const { resolveChromeExecutable } = require('./lib/browser');
 
 const OUT_DIR = path.join(ROOT_DIR, '.lighthouse');
 
-function runCommandAsync(cmd, args, env) {
+function runCommandAsync(cmd, args, env, { cwd = ROOT_DIR, spawnFn = spawn } = {}) {
     return new Promise((resolve, reject) => {
-        const child = spawn(cmd, args, {
-            cwd: ROOT_DIR,
+        const child = spawnFn(cmd, args, {
+            cwd,
             env,
             stdio: 'inherit',
         });
@@ -22,8 +22,8 @@ function runCommandAsync(cmd, args, env) {
     });
 }
 
-async function runPreset(url, preset, chromePath) {
-    const outFile = path.join(OUT_DIR, `lighthouse-${preset}.json`);
+async function runPreset(url, preset, chromePath, { outDir = OUT_DIR, runCmd = runCommandAsync, env = process.env } = {}) {
+    const outFile = path.join(outDir, `lighthouse-${preset}.json`);
     const args = [
         '--yes',
         'lighthouse',
@@ -38,8 +38,8 @@ async function runPreset(url, preset, chromePath) {
         args.push('--preset=desktop');
     }
 
-    await runCommandAsync('npx', args, {
-        ...process.env,
+    await runCmd('npx', args, {
+        ...env,
         ...(chromePath ? { CHROME_PATH: chromePath } : {}),
     });
 
@@ -57,16 +57,23 @@ async function runPreset(url, preset, chromePath) {
     };
 }
 
-async function main() {
-    fs.mkdirSync(OUT_DIR, { recursive: true });
-    const chromePath = resolveChromeExecutable();
-    const server = await startServer(4174);
+async function main({
+    outDir = OUT_DIR,
+    port = 4174,
+    resolveChrome = resolveChromeExecutable,
+    startSrv = startServer,
+    runPresetFn = runPreset,
+    logger = console,
+} = {}) {
+    fs.mkdirSync(outDir, { recursive: true });
+    const chromePath = resolveChrome();
+    const server = await startSrv(port);
     try {
-        const url = 'http://127.0.0.1:4174/CV/';
-        const mobile = await runPreset(url, 'mobile', chromePath);
-        const desktop = await runPreset(url, 'desktop', chromePath);
-        console.log('=== LIGHTHOUSE RESULTS ===');
-        console.log(JSON.stringify({ mobile, desktop }, null, 2));
+        const url = `http://127.0.0.1:${port}/CV/`;
+        const mobile = await runPresetFn(url, 'mobile', chromePath, { outDir });
+        const desktop = await runPresetFn(url, 'desktop', chromePath, { outDir });
+        logger.log('=== LIGHTHOUSE RESULTS ===');
+        logger.log(JSON.stringify({ mobile, desktop }, null, 2));
         for (const r of [mobile, desktop]) {
             if (r.performance < 95 || r.accessibility < 95 || r.bestPractices < 95 || r.seo < 95 || r.lcpMs >= 2500 || r.cls >= 0.1) {
                 throw new Error(`Lighthouse threshold not met for ${r.preset}: ${JSON.stringify(r)}`);
@@ -77,7 +84,13 @@ async function main() {
     }
 }
 
-main().catch((err) => {
-    console.error(err);
-    process.exit(1);
-});
+function runCliMain({ run = main, logger = console, exit = process.exit } = {}) {
+    return run().catch((err) => {
+        logger.error(err);
+        exit(1);
+    });
+}
+
+if (require.main === module) runCliMain();
+
+module.exports = { runCommandAsync, runPreset, main, runCliMain };

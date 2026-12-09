@@ -66,9 +66,9 @@ const SECRET_AND_TOPOLOGY_RULES = [
     },
 ];
 
-function loadPrivateDenylist() {
+function loadPrivateDenylist({ rootDir = ROOT_DIR, env = process.env } = {}) {
     const terms = [];
-    const envRaw = process.env.CONFIDENTIAL_DENYLIST || '';
+    const envRaw = env.CONFIDENTIAL_DENYLIST || '';
     if (envRaw.trim()) {
         const decoded = envRaw.startsWith('base64:')
             ? Buffer.from(envRaw.slice(7), 'base64').toString('utf8')
@@ -77,7 +77,7 @@ function loadPrivateDenylist() {
             if (t.trim()) terms.push(t.trim());
         }
     }
-    const localFile = path.join(ROOT_DIR, '.confidential-denylist');
+    const localFile = path.join(rootDir, '.confidential-denylist');
     if (fs.existsSync(localFile)) {
         for (const line of fs.readFileSync(localFile, 'utf8').split(/\r?\n/)) {
             const clean = line.trim();
@@ -87,15 +87,15 @@ function loadPrivateDenylist() {
     return terms;
 }
 
-function collectPublicTextFiles() {
+function collectPublicTextFiles(rootDir = ROOT_DIR) {
     const files = [];
     const topFiles = ['index.html', 'robots.txt', 'sitemap.xml', 'README.md', 'CONTENT_REVIEW.md', 'data/cv.json'];
     for (const rel of topFiles) {
-        const p = path.join(ROOT_DIR, rel);
+        const p = path.join(rootDir, rel);
         if (fs.existsSync(p)) files.push(rel);
     }
     for (const dir of ['cv', 'tech', 'assets/css', 'assets/js', 'assets/images']) {
-        const absDir = path.join(ROOT_DIR, dir);
+        const absDir = path.join(rootDir, dir);
         if (!fs.existsSync(absDir)) continue;
         const walk = (cur) => {
             for (const entry of fs.readdirSync(cur, { withFileTypes: true })) {
@@ -103,7 +103,7 @@ function collectPublicTextFiles() {
                 if (entry.isDirectory()) {
                     walk(abs);
                 } else if (/\.(html|css|js|svg|json|md|txt|xml)$/i.test(entry.name)) {
-                    files.push(path.relative(ROOT_DIR, abs));
+                    files.push(path.relative(rootDir, abs));
                 }
             }
         };
@@ -144,8 +144,8 @@ function scanText(label, text, privateTerms, failures) {
     }
 }
 
-function checkJpegHasNoExif(relPath, failures) {
-    const abs = path.join(ROOT_DIR, relPath);
+function checkJpegHasNoExif(relPath, failures, rootDir = ROOT_DIR) {
+    const abs = path.join(rootDir, relPath);
     if (!fs.existsSync(abs)) {
         failures.push(`Missing image: ${relPath}`);
         return;
@@ -169,10 +169,15 @@ function checkJpegHasNoExif(relPath, failures) {
     }
 }
 
-function runConfidentialityCheck() {
+function runConfidentialityCheck({
+    rootDir = ROOT_DIR,
+    env = process.env,
+    exec = execFileSync,
+    logger = console,
+} = {}) {
     const failures = [];
-    const data = loadCvData();
-    const privateTerms = loadPrivateDenylist();
+    const data = loadCvData(rootDir);
+    const privateTerms = loadPrivateDenylist({ rootDir, env });
 
     if (data.profile.availability?.showOpenToWork) {
         failures.push('data/cv.json: availability.showOpenToWork must be false by default');
@@ -190,8 +195,8 @@ function runConfidentialityCheck() {
         }
     }
 
-    for (const rel of collectPublicTextFiles()) {
-        const text = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf8');
+    for (const rel of collectPublicTextFiles(rootDir)) {
+        const text = fs.readFileSync(path.join(rootDir, rel), 'utf8');
         if (rel.endsWith('.svg')) {
             if (/<metadata\b/i.test(text) || /<!--/.test(text)) {
                 failures.push(`${rel}: SVG must not contain <metadata> or comments`);
@@ -201,23 +206,33 @@ function runConfidentialityCheck() {
     }
 
     for (const variant of data.variants) {
-        const pdfPath = path.join(ROOT_DIR, 'assets', 'pdf', variant.pdfFilename);
+        const pdfPath = path.join(rootDir, 'assets', 'pdf', variant.pdfFilename);
         if (fs.existsSync(pdfPath)) {
-            const pdfText = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8' });
+            const pdfText = exec('pdftotext', [pdfPath, '-'], { encoding: 'utf8' });
             scanText(`assets/pdf/${variant.pdfFilename}`, pdfText, privateTerms, failures);
         }
     }
 
-    checkJpegHasNoExif(data.profile.photo, failures);
+    checkJpegHasNoExif(data.profile.photo, failures, rootDir);
 
     if (failures.length > 0) {
         throw new Error(`Confidentiality verification failed:\n - ${failures.join('\n - ')}`);
     }
-    console.log('Confidentiality verification passed: 0 prohibited patterns, 0 unapproved hosts, 0 EXIF/SVG metadata leaks.');
+    logger.log('Confidentiality verification passed: 0 prohibited patterns, 0 unapproved hosts, 0 EXIF/SVG metadata leaks.');
 }
 
 if (require.main === module) {
     runConfidentialityCheck();
 }
 
-module.exports = { runConfidentialityCheck };
+module.exports = {
+    ALLOWED_ORIGINS,
+    ALLOWED_PUBLIC_HOSTS,
+    SAFE_HYPHEN_CODES,
+    SECRET_AND_TOPOLOGY_RULES,
+    loadPrivateDenylist,
+    collectPublicTextFiles,
+    scanText,
+    checkJpegHasNoExif,
+    runConfidentialityCheck,
+};

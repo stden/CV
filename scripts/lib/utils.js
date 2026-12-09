@@ -20,8 +20,8 @@ function escapeXml(text) {
         .replace(/"/g, '&quot;');
 }
 
-function loadCvData() {
-    const raw = fs.readFileSync(path.join(ROOT_DIR, 'data', 'cv.json'), 'utf8');
+function loadCvData(rootDir = ROOT_DIR) {
+    const raw = fs.readFileSync(path.join(rootDir, 'data', 'cv.json'), 'utf8');
     const data = JSON.parse(raw);
     if (!data?.profile?.name || !Array.isArray(data.experience) || !Array.isArray(data.variants)) {
         throw new Error('Invalid data/cv.json structure');

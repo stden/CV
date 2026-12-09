@@ -4,11 +4,13 @@ const { ROOT_DIR, escapeHtml, escapeXml, loadCvData, relPrefix } = require('./li
 const { renderDocument } = require('./lib/layout');
 const { renderInteractiveSvg } = require('./build-project-diagrams');
 
-function copyFonts() {
-    const src = path.join(ROOT_DIR, 'node_modules', '@fontsource-variable', 'inter', 'files', 'inter-latin-wght-normal.woff2');
-    const dstDir = path.join(ROOT_DIR, 'assets', 'fonts');
+function copyFonts(
+    rootDir = ROOT_DIR,
+    fontSrc = path.join(ROOT_DIR, 'node_modules', '@fontsource-variable', 'inter', 'files', 'inter-latin-wght-normal.woff2')
+) {
+    const dstDir = path.join(rootDir, 'assets', 'fonts');
     fs.mkdirSync(dstDir, { recursive: true });
-    fs.copyFileSync(src, path.join(dstDir, 'inter-latin-wght-normal.woff2'));
+    fs.copyFileSync(fontSrc, path.join(dstDir, 'inter-latin-wght-normal.woff2'));
 }
 
 function buildTechSlugLookup(data) {
@@ -718,7 +720,7 @@ function renderOgSvg(data) {
 `;
 }
 
-function writeDiscoveryFiles(data) {
+function writeDiscoveryFiles(data, rootDir = ROOT_DIR) {
     const base = data.site.baseUrl;
     const urls = [
         `${base}/`,
@@ -738,19 +740,23 @@ Allow: /
 Sitemap: ${base}/sitemap.xml
 `;
 
-    fs.writeFileSync(path.join(ROOT_DIR, 'sitemap.xml'), sitemap);
-    fs.writeFileSync(path.join(ROOT_DIR, 'robots.txt'), robots);
+    fs.writeFileSync(path.join(rootDir, 'sitemap.xml'), sitemap);
+    fs.writeFileSync(path.join(rootDir, 'robots.txt'), robots);
 }
 
-function main() {
-    const data = loadCvData();
+function main({
+    rootDir = ROOT_DIR,
+    data = loadCvData(rootDir),
+    fontSrc,
+    logger = console,
+} = {}) {
     const techLookup = buildTechSlugLookup(data);
 
-    copyFonts();
+    copyFonts(rootDir, fontSrc);
 
-    fs.writeFileSync(path.join(ROOT_DIR, 'index.html'), renderHomePage(data, techLookup));
+    fs.writeFileSync(path.join(rootDir, 'index.html'), renderHomePage(data, techLookup));
 
-    const cvDir = path.join(ROOT_DIR, 'cv');
+    const cvDir = path.join(rootDir, 'cv');
     fs.mkdirSync(cvDir, { recursive: true });
     fs.writeFileSync(path.join(cvDir, 'index.html'), renderCvIndexPage(data));
     for (const variant of data.variants) {
@@ -760,15 +766,37 @@ function main() {
         );
     }
 
+    const imagesDir = path.join(rootDir, 'assets', 'images');
+    fs.mkdirSync(imagesDir, { recursive: true });
     fs.writeFileSync(
-        path.join(ROOT_DIR, 'assets', 'images', 'og-preview.svg'),
+        path.join(imagesDir, 'og-preview.svg'),
         renderOgSvg(data)
     );
 
-    writeDiscoveryFiles(data);
-    console.log(`Built index.html, cv/index.html, ${data.variants.length} CV variant pages, sitemap.xml, robots.txt`);
+    writeDiscoveryFiles(data, rootDir);
+    logger.log(`Built index.html, cv/index.html, ${data.variants.length} CV variant pages, sitemap.xml, robots.txt`);
 }
 
 if (require.main === module) {
     main();
 }
+
+module.exports = {
+    copyFonts,
+    buildTechSlugLookup,
+    renderTechChips,
+    renderHero,
+    renderExpertise,
+    renderExperience,
+    renderProjects,
+    renderArchitecture,
+    renderSkills,
+    renderEducation,
+    renderContact,
+    renderHomePage,
+    renderCvIndexPage,
+    renderVariantPage,
+    renderOgSvg,
+    writeDiscoveryFiles,
+    main,
+};

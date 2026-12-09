@@ -11,7 +11,8 @@ const MIME_TYPES = {
     '.md': 'text/markdown; charset=utf-8',
 };
 
-function createAcademyServer() {
+function createAcademyServer({ rootDir = ACADEMY_ROOT } = {}) {
+    const resolvedRoot = fs.realpathSync(rootDir);
     return http.createServer((req, res) => {
         let reqPath;
         try {
@@ -21,8 +22,8 @@ function createAcademyServer() {
             return;
         }
         const rel = reqPath === '/' ? 'index.html' : reqPath.replace(/^\/+/, '');
-        const resolved = path.resolve(ACADEMY_ROOT, rel);
-        if (resolved !== ACADEMY_ROOT && !resolved.startsWith(ACADEMY_ROOT + path.sep)) {
+        const resolved = path.resolve(resolvedRoot, rel);
+        if (resolved !== resolvedRoot && !resolved.startsWith(resolvedRoot + path.sep)) {
             res.writeHead(403).end('Forbidden');
             return;
         }
@@ -36,13 +37,23 @@ function createAcademyServer() {
     });
 }
 
-if (require.main === module) {
-    const portArg = process.argv.indexOf('--port');
-    const port = portArg !== -1 ? Number(process.argv[portArg + 1]) : Number(process.env.PORT || 4180);
-    const server = createAcademyServer();
+function startAcademyCli({
+    argv = process.argv,
+    env = process.env,
+    logger = console,
+    createServer = createAcademyServer,
+} = {}) {
+    const portArg = argv.indexOf('--port');
+    const port = portArg !== -1 ? Number(argv[portArg + 1]) : Number(env.PORT || 4180);
+    const server = createServer();
     server.listen(port, 'localhost', () => {
-        console.log(`Senior Developer Academy running at http://localhost:${port}/`);
+        logger.log(`Senior Developer Academy running at http://localhost:${server.address().port}/`);
     });
+    return server;
 }
 
-module.exports = { createAcademyServer };
+if (require.main === module) {
+    startAcademyCli();
+}
+
+module.exports = { createAcademyServer, startAcademyCli };

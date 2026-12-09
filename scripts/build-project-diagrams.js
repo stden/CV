@@ -74,16 +74,20 @@ ${arrow}`;
 ${steps}</svg>`;
 }
 
-function main() {
-    const data = loadCvData();
-    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+function main({
+    rootDir = ROOT_DIR,
+    outputDir = path.join(rootDir, 'assets', 'images', 'projects'),
+    data = loadCvData(rootDir),
+    logger = console,
+} = {}) {
+    fs.mkdirSync(outputDir, { recursive: true });
     for (const diagram of data.architectureDiagrams) {
         fs.writeFileSync(
-            path.join(OUTPUT_DIR, `${diagram.slug}.svg`),
+            path.join(outputDir, `${diagram.slug}.svg`),
             renderStandaloneSvg(diagram)
         );
     }
-    console.log(`Generated ${data.architectureDiagrams.length} architecture SVG diagrams in ${OUTPUT_DIR}`);
+    logger.log(`Generated ${data.architectureDiagrams.length} architecture SVG diagrams in ${outputDir}`);
 }
 
 if (require.main === module) {
@@ -93,4 +97,5 @@ if (require.main === module) {
 module.exports = {
     renderStandaloneSvg,
     renderInteractiveSvg,
+    main,
 };
