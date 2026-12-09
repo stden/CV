@@ -55,6 +55,9 @@ ${usedIn}
 
     return renderDocument(data, {
         depth: 1,
+        lang: 'en',
+        localeDepth: 1,
+        pagePath: `tech/${technology.slug}.html`,
         title: `${technology.title} — ${data.profile.name} | Technology Notes`,
         description: technology.summary,
         canonicalPath: `tech/${technology.slug}.html`,

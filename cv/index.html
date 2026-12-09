@@ -7,6 +7,10 @@
   <meta name="description" content="Role-specific Senior Java, Distributed Systems, Fintech, Wise, AI/MCP, and Full CV web and PDF versions for Denis Stepulenok.">
   <meta name="author" content="Denis Stepulenok">
   <link rel="canonical" href="https://stden.github.io/CV/cv/index.html">
+  <link rel="alternate" hreflang="en" href="https://stden.github.io/CV/cv/index.html">
+  <link rel="alternate" hreflang="et" href="https://stden.github.io/CV/ee/cv/index.html">
+  <link rel="alternate" hreflang="ru" href="https://stden.github.io/CV/ru/cv/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://stden.github.io/CV/cv/index.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Targeted CV Versions — Denis Stepulenok">
   <meta property="og:description" content="Role-specific Senior Java, Distributed Systems, Fintech, Wise, AI/MCP, and Full CV web and PDF versions for Denis Stepulenok.">
@@ -41,7 +45,12 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <a class="lang-btn" href="../cv/index.html" hreflang="en" data-lang-link="en" aria-label="EN — English" aria-current="true">EN</a>
+        <a class="lang-btn" href="../ee/cv/index.html" hreflang="et" data-lang-link="ee" aria-label="EE — Eesti">EE</a>
+        <a class="lang-btn" href="../ru/cv/index.html" hreflang="ru" data-lang-link="ru" aria-label="RU — Русский">RU</a>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme" data-label-dark="Dark" data-label-light="Light" data-aria-dark="Switch to dark theme" data-aria-light="Switch to light theme">
         <span class="theme-label">Dark</span>
       </button>
       <a class="btn btn-primary btn-sm header-cv-btn" href="../assets/pdf/Denis-Stepulenok-Full-CV.pdf" download>Download CV</a>

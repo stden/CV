@@ -62,7 +62,7 @@ const SECRET_AND_TOPOLOGY_RULES = [
     },
     {
         name: 'phone-number',
-        regex: /\+\d[\d\s().-]{7,16}\d/g,
+        regex: /(?<![UA-Za-z])\+\d[\d\s().-]{7,16}\d/g,
     },
 ];
 
@@ -94,7 +94,7 @@ function collectPublicTextFiles(rootDir = ROOT_DIR) {
         const p = path.join(rootDir, rel);
         if (fs.existsSync(p)) files.push(rel);
     }
-    for (const dir of ['cv', 'tech', 'assets/css', 'assets/js', 'assets/images']) {
+    for (const dir of ['cv', 'ee', 'ru', 'tech', 'data/i18n', 'assets/css', 'assets/js', 'assets/images']) {
         const absDir = path.join(rootDir, dir);
         if (!fs.existsSync(absDir)) continue;
         const walk = (cur) => {

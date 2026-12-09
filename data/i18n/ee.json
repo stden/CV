@@ -1,0 +1,642 @@
+{
+  "site": {
+    "title": "Denis Stepulenok — Vanemtarkvarainsener | Java ja hajussüsteemid",
+    "description": "Tallinnas tegutsev vanemtarkvarainsener, kes keskendub Javale, Spring Bootile, hajussüsteemidele, ettevõttesüsteemide integratsioonile, tootmistöökindlusele ja AI inseneritööriistadele. Kogemus ettevõtetes Kuehne+Nagel, Bolt (Taxify) ja Oracle."
+  },
+  "profile": {
+    "name": "Denis Stepulenok",
+    "title": "Vanemtarkvarainsener | Java, hajussüsteemid ja AI-inseneeria",
+    "location": "Tallinn, Eesti",
+    "photoAlt": "Denis Stepulenoki portreefoto, vanemtarkvarainsener",
+    "summary": "Vanemtarkvarainsener, kes on spetsialiseerunud Java taustasüsteemidele, hajussüsteemidele, sündmuspõhisele arhitektuurile, ettevõttesüsteemide integratsioonile ja tootmiskeskkonna töökindlusele. Töökogemus ettevõtetes Kuehne+Nagel, Oracle ja Taxify (Bolt), mida täiendavad iseseisvad avatud lähtekoodiga projektid Pythonis, Rustis, semantilises otsingus ja AI-tööriistades.",
+    "availability": {
+      "statusText": "Avatud vanem taustainseneri ja hajussüsteemide rollidele"
+    }
+  },
+  "expertise": [
+    {
+      "id": "java-jvm",
+      "title": "Java ja JVM inseneeria",
+      "description": "Ettevõtte taustateenused Java versioonides Java 6 kuni Java 25, kasutades Spring Frameworki, Spring Booti, JPA/Hibernate'i ning JVM-i sisemust alates konkurentsusest ja klasside laadimisest kuni Java mälumudelini."
+    },
+    {
+      "id": "distributed-systems",
+      "title": "Hajussüsteemid",
+      "description": "Töökindlate taustatöövoogude, peeneteraliste konkurentsuse utiliitide ja idempotentsete salvestuskonveierite kavandamine deterministlike võtmete ja korduskindlate kontrollpunktidega."
+    },
+    {
+      "id": "event-driven",
+      "title": "Sündmuspõhine arhitektuur",
+      "description": "Asünkroonsed sõnumivahendajad, piiratud tarbijakonkurentsus, tehingulise outbox-mustri rakendused ning selge korduskatsete ja dead-letter veakäsitlus."
+    },
+    {
+      "id": "enterprise-integration",
+      "title": "Ettevõttesüsteemide integratsioon",
+      "description": "Integratsiooniteenuste ehitamine üles- ja allavoolu süsteemide ühendamiseks REST API-de, sõnumijärjekordade, struktureeritud andmeteisenduste ja relatsiooniandmebaaside kaudu."
+    },
+    {
+      "id": "cloud-infra",
+      "title": "Pilv ja taristu",
+      "description": "Konteinerdatud paigaldused ja CI/CD automatiseerimine Dockeri, Kubernetese, Maveni, Jenkinsi, GitLabi ja GitHub Actionsi abil koos pilveteenustega."
+    },
+    {
+      "id": "quality-reliability",
+      "title": "Tarkvarakvaliteet ja töökindlus",
+      "description": "Automaattestimine, vigade analüüs, testikomplektide stabiliseerimine ja kvaliteediväravate jõustamine JUnit, Mockito, BDD/E2E raamistike ning tootmismonitooringu kaudu."
+    },
+    {
+      "id": "ai-automation",
+      "title": "AI-inseneeria ja automatiseerimine",
+      "description": "Iseseisvad inseneriprojektid, mis ühendavad Rusti, Pythoni, kohaliku kõnetuvastuse, Qdrant vektorotsingu ja Model Context Protocol (MCP) serverid LLM-agentide jaoks."
+    }
+  ],
+  "experience": [
+    {
+      "id": "kuehne-nagel",
+      "company": "Kuehne+Nagel",
+      "companyNote": "",
+      "role": "Vanem Java arendaja",
+      "period": "Mai 2018 – november 2026",
+      "location": "Tallinn, Eesti",
+      "summary": "Vanem taustainsener, kes arendas ja hooldas ettevõtte Java taustarakendusi, hajutatud integratsioonilahendusi ning automatiseeritud tarnekonveiereid.",
+      "responsibilities": [
+        "Arendas ja hooldas ettevõtte Java taustarakendusi mitmel Java LTS versioonil, kasutades Spring Frameworki ja Spring Booti.",
+        "Töötas hajutatud, asünkroonsete ja sündmuspõhiste süsteemidega töökindlate ettevõtte integratsioonide tagamiseks.",
+        "Integreeris relatsiooniandmebaase (PostgreSQL ja Oracle Database), kasutades SQL-i, JPA-d ja Hibernate'i.",
+        "Lõi automatiseeritud ühik- ja integratsiooniteste raamistikega JUnit, Mockito, JMockit ja EasyMock.",
+        "Panustas CI/CD automatiseerimisse, konteinerdatud juurutustesse ja rakenduste moderniseerimisse Maveni, Jenkinsi, GitLabi, Dockeri ja Kubernetese abil.",
+        "Toetas tootmiskeskkonna töökindlust, tõrkeotsingut ja operatsiooniskriptide loomist Pythonis."
+      ]
+    },
+    {
+      "id": "taxify-bolt",
+      "company": "Taxify (nüüd Bolt)",
+      "companyNote": "Taxify nimetati hiljem ümber Boltiks",
+      "role": "Vanem taustaarendaja",
+      "period": "Mai 2017 – mai 2018",
+      "location": "Tallinn, Eesti",
+      "summary": "Vanem taustainsener suure koormusega taustateenuste ja REST API-de ehitamisel Boltis (tol ajal Taxify).",
+      "responsibilities": [
+        "Arendas ja hooldas suure koormusega Node.js mikroteenuseid ja REST API-sid TypeScriptis ning JavaScriptis.",
+        "Lõi haldus- ja tugirakendusi PHP, MySQL, Nginx, HTML ja CSS tehnoloogiatega.",
+        "Töötas konteinerdatud paigalduste, vahemälude, relatsioon- ja graafandmebaaside ning pilvetaristuga."
+      ]
+    },
+    {
+      "id": "oracle",
+      "company": "Oracle (Oracle Russia & CIS)",
+      "companyNote": "",
+      "role": "SQE / Java arendaja",
+      "period": "Jaanuar 2014 – mai 2017",
+      "location": "Peterburi",
+      "summary": "Java Core kvaliteediinseneeria, defektide uurimine, automaattestide stabiliseerimine ja hajutatud testkeskkondade haldus.",
+      "responsibilities": [
+        "Tegeles Java Core kvaliteediinseneeria, testide arendamise, vigade analüüsi ja testikomplektide stabiliseerimisega Java, JUnit ja Mockito abil.",
+        "Rakendas sügavaid Java Core teadmisi Java mälumudelist, konkurentsusest, kollektsioonidest, geneerikutest, klasside laadimisest, JDBC-st, Swingist ja JavaFX-ist.",
+        "Analüüsis regulaarsete ja öiste testkäivituste tulemusi ning kinnitas veaparandusi JDK komponentides.",
+        "Hooldas ja automatiseeris hajutatud testimistaristut Pythoni ja automatiseeritud konfiguratsioonitööriistadega."
+      ]
+    },
+    {
+      "id": "sds",
+      "company": "Software Development & Solutions",
+      "companyNote": "",
+      "role": "Vanem Java arendaja",
+      "period": "August 2013 – jaanuar 2014",
+      "location": "Peterburi",
+      "summary": "Ettevõtte andmete koondamise veebirakenduse terviktarne nõuetest ja disainist kuni teostuse, testimise ja avaldamiseni.",
+      "responsibilities": [
+        "Kavandas ja arendas Java veebimooduleid Springi, Play, GWT, Hibernate'i ja JUnitiga MySQL-i ja Oracle andmebaaside peal.",
+        "Lõi tugitööriistu ja kasutajaliidese komponente Tomcati, Pythoni, C# .NET WPF, jQuery, Bootstrapi, LESS-i ja SASS-iga."
+      ]
+    },
+    {
+      "id": "bonus-club",
+      "company": "Bonus Club",
+      "companyNote": "",
+      "role": "C/C++ / Java / Android arendaja",
+      "period": "September 2012 – august 2013",
+      "location": "Peterburi",
+      "summary": "Tuumikraamatukogude, teenusutiliitide, tehingutöötlustarkvara ja Androidi klientrakenduste integratsioonide arendamine.",
+      "responsibilities": [
+        "Arendas tuumikraamatukogusid, operatsioonitööriistu ja tarkvara automaatse uuendamise teenuseid.",
+        "Hooldas serveripoolseid töötlusrakendusi Java, Springi, Hibernate'i, Oracle andmebaasi ja Tomcatiga.",
+        "Töötas välja Androidi mobiiliekraane ja REST API kliendiintegratsioone."
+      ]
+    },
+    {
+      "id": "early-engineering-2005",
+      "company": "OAO INRUSKOM",
+      "companyNote": "",
+      "role": "Tarkvaraarendaja",
+      "period": "November 2005 – veebruar 2007",
+      "location": "Peterburi",
+      "summary": "Relatsiooniandmebaaside arendamine ja töölauarakenduste kasutajaliideste loomine.",
+      "responsibilities": [
+        "Kavandas ja teostas MS SQL andmebaasiskeeme ning C# .NET töölauarakendusi operatiivandmete haldamiseks."
+      ]
+    },
+    {
+      "id": "i-free",
+      "company": "i-Free",
+      "companyNote": "",
+      "role": "Tarkvaraarendaja",
+      "period": "Märts 2005 – oktoober 2005",
+      "location": "Peterburi",
+      "summary": "Sisemised sisuhaldustööriistad ja väliste andmevoogude automaatne laadimine.",
+      "responsibilities": [
+        "Ehitas sisemisi CMS-mooduleid, kasutajaliideseid ja automaatseid andmelaadimise konveiereid MS SQL-i Java/JUnit ja C# .NET abil."
+      ]
+    },
+    {
+      "id": "spb-etu-research",
+      "company": "Peterburi Riikliku Elektrotehnikaülikooli (ETU) teadus- ja insenerikeskus",
+      "companyNote": "",
+      "role": "Tarkvarainseneri praktikant",
+      "period": "September 2001 – märts 2005",
+      "location": "Peterburi",
+      "summary": "Teadusandmete töötlemine, numbriline analüüs ja visualiseerimistööriistad.",
+      "responsibilities": [
+        "Lõi andmetöötlus- ja visualiseerimisrakendusi Java, Delphi, C++ Builderi, Matlabi ja SQL-i abil."
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "messenger-archive-search",
+      "title": "Sõnumiarhiiv ja semantiline otsing",
+      "scope": "Iseseisev isiklik projekt",
+      "problem": "Pikaajalised isiklikud vestlusarhiivid ühendavad teksti- ja häälsõnumeid tuhandetes lõimedes, mistõttu märksõnaotsingust ei piisa konteksti taastamiseks ega LLM-agentidele struktureeritud ajaloo andmiseks.",
+      "context": "Isiklik inseneriprojekt väljaspool tööandjate süsteeme, et uurida Rusti ja Pythoni koostööd, kohalikku kõnetuvastust, vektorindekseerimist ja Model Context Protocoli (MCP) tööriistu.",
+      "architecture": "Rusti sünkroonimisteenus tõmbab isikliku vestlusajaloo üle MTProto flood-wait viivitusega PostgreSQL-i. Pythoni tööprotsess võtab häälsõnumeid järjekorrast PostgreSQL SKIP LOCKED abil ja transkribeerib need Whisperiga. Rusti indekseerija arvutab kohalikud vektorid ja salvestab need Qdranti, tehes need kättesaadavaks ainult lugemisõigusega MCP serveri kaudu (stdio ja Streamable HTTP koos OAuth 2.1, PKCE S256 ja Dynamic Client Registrationiga vastavalt RFC 7591, RFC 8414 ja RFC 9728 standarditele, talletades vaid räsitud tokeneid).",
+      "challenges": [
+        "Puudub hajutatud tehing, mis hõlmaks korraga PostgreSQL-i, Qdranti ja sünkroonimiskursorit.",
+        "Ülesvoolu MTProto kiiruspiirangute järgimine ning katkestustest puhtalt taastumine."
+      ],
+      "decisions": [
+        "Deterministlike UUIDv5 Qdrant punktide genereerimine sõnumi identiteedist, et korduskatsed kirjutaksid idempotentselt üle.",
+        "Indekseerimise kontrollpunkti salvestamine alles pärast iga Qdrant partii edukat kirjutamist.",
+        "PostgreSQL SELECT ... FOR UPDATE SKIP LOCKED kasutamine lukuvabade paralleelsete hääletuvastustööliste jaoks."
+      ],
+      "reliability": [
+        "Vähemalt-ühekordne töötlus koos deterministlike UUIDv5 uuendustega annab idempotentse lõpliku kooskõla ilma 2PC-ta.",
+        "Flood-wait viivitus ja piiratud korduskatsed kaitsevad API sessioone."
+      ],
+      "results": [
+        "Terviklik isiklik arhiiv on semantiliselt otsitav nii teksti kui ka transkribeeritud häälsõnumite lõikes standardsete MCP klientide kaudu (sh ChatGPT, Claude ja Grok)."
+      ]
+    },
+    {
+      "id": "entity-concurrency-locking",
+      "title": "EntityLocker — rea tasemel olemite konkurentsuse utiliit",
+      "scope": "Avatud lähtekoodiga Java projekt · github.com/stden/EntityLocker",
+      "problem": "Rakendustes, mis samaaegselt vahemälustavad või muudavad domeeniolemeid, tekivad jämedate globaallukkude tõttu läbilaskvuse pudelikaelad või keerukad võtmepõhised lukustustabelid koos mälulekete ja võidujooksutingimustega.",
+      "context": "Avalik avatud lähtekoodiga Java teek, mis demonstreerib peeneteralisi JVM-i konkurentsuse primitiive sarnaselt andmebaasi ridade lukustamisele.",
+      "architecture": "Geneeriline EntityLocker<ID> koordinaator haldab vastastikust välistamist olemi ID alusel ilma sidumiseta olemi tüübiga, toetades erinevaid võtmetüüpe, korduvsisenemist (reentrancy), globaalset eskalatsiooni ja kasutamata lukkude ohutut vabastamist.",
+      "challenges": [
+        "Võidujooksutingimuste vältimine lukustamise, viitade loendamise ja tabelist eemaldamise vahel.",
+        "Suvaliste geneeriliste ID tüüpide ohutu tugi ilma ummikute ja piiramatu mälukasvuta."
+      ],
+      "decisions": [
+        "Lukustamise koordineerimine on täielikult eraldatud olemite hoidlast.",
+        "Atomaarsete tabeloperatsioonide ja viidete loendamise abil vabastatakse jõudeolekus lukud ohutult."
+      ],
+      "reliability": [
+        "Piirab lukustuse vaid muudetava olemi ID-ga, blokeerimata teisi olemeid.",
+        "Väldib mälulekkeid suure võtmete arvu korral ohutu puhastamisega."
+      ],
+      "results": [
+        "Avaldatud iseseisva taaskasutatava Java utiliidina GitHubis (stden/EntityLocker)."
+      ]
+    },
+    {
+      "id": "rust-desktop-tooling",
+      "title": "FunnyFileManager & RustShot — süsteemi- ja töölauatööriistad",
+      "scope": "Avatud lähtekoodiga Rust projektid · github.com/stden",
+      "problem": "Kiirete platvormiüleste arendajatööriistade — klaviatuuripõhise kahe paneeliga terminali failihalduri ja ekraanisalvesti — loomine range testikatvuse ja automaatsete väljalasetega.",
+      "context": "Iseseisvad avatud lähtekoodiga Rusti projektid, mis näitavad natiivset jõudlust, kasutajaliidese sujuvust, BDD-testimist ja GitHub Actionsi tarnet.",
+      "architecture": "FunnyFileManager (ffm) pakub mitteblokeeruvat kahe paneeliga TUI-d ratatui peal asünkroonsete failitoimingutega; RustShot salvestab ekraanipilte ja H.264 MP4 videot natiivselt. Mõlemad on kaetud Gherkin BDD testide ja automaatse CI/Release torustikuga.",
+      "challenges": [
+        "Terminali UI ja videosalvestuse sujuvana hoidmine aeglase kettasisendi või suure eraldusvõime korral.",
+        "Töölaua ja terminali töövoogude deterministlik valideerimine CI keskkonnas."
+      ],
+      "decisions": [
+        "UI sündmusetsükli eraldamine blokeerivatest I/O- ja kodeerimistoimingutest.",
+        "Gherkin käitumispõhiste testikomplektide lisamine koos pideva GitHub Actions ehituse ja avaldamisega."
+      ],
+      "reliability": [
+        "Rohelised CI ja Release töövood kinnitavad ehituse ja regressioonitestid igal muudatusel."
+      ],
+      "results": [
+        "Avalikult hooldatavad repositooriumid töötava CI ja automaatsete väljalasetega GitHubis."
+      ]
+    }
+  ],
+  "githubProjects": [
+    {
+      "name": "pythorust_tg",
+      "description": "Rusti-põhine Telegrami automatiseerimiskomplekt vestluste ekspordi, AI automaatvastaja, LightRAG indekseerimise, ops-utiliitide (HTTP koormustest, k8s/veebiseire) ning Pythoni MCP/analüüsimoodulitega.",
+      "ciStatus": "CI/CD korras"
+    },
+    {
+      "name": "FunnyFileManager",
+      "description": "Suure jõudlusega kahe paneeliga terminali failihaldur (ffm) Rustis ja ratatui raamistikul (inspireeritud Far Managerist ja Norton Commanderist), koos BDD testidega.",
+      "ciStatus": "CI korras"
+    },
+    {
+      "name": "RustShot",
+      "description": "Kiire töölauautiliit koheseks ekraanipiltide tegemiseks ja H.264 MP4 ekraanivideo salvestamiseks.",
+      "ciStatus": "Väljalase korras"
+    },
+    {
+      "name": "SonarQubeChecker",
+      "description": "Automatiseeritud kvaliteedivärava kontrollija, mis pärib SonarCloudi / SonarQube'i mõõdikuid vigade, koodilõhnade ja kvaliteedistaatuse osas.",
+      "ciStatus": "Testid korras"
+    },
+    {
+      "name": "EntityLocker",
+      "description": "Taaskasutatav Java konkurentsuse utiliit, mis pakub peeneteralist sünkroniseerimist sarnaselt andmebaasi rea tasemel lukustamisele olemi ID järgi.",
+      "ciStatus": "CI töövoog puudub"
+    },
+    {
+      "name": "JPA2",
+      "description": "Spring Framework 6, Hibernate 6 ja Jakarta Persistence 3.2 katsetused ning integratsioonitestid Maveni ja H2 baasil.",
+      "ciStatus": "Java CI (Maven) korras"
+    }
+  ],
+  "architectureDiagrams": [
+    {
+      "slug": "messenger-archive-search",
+      "originLabel": "Iseseisev isiklik projekt (väljaspool tööandja tööd)",
+      "tabTitle": "Semantiline otsing ja MCP",
+      "title": "Semantiline otsing ja MCP integratsioon",
+      "label": "Iseseisva isikliku projekti arhitektuur: Rusti MTProto sünkroonimisteenus, PostgreSQL järjekord, Python Whisper tööprotsess, Rusti indekseerija, Qdrant vektorbaas ja MCP server",
+      "summary": "Mitmekeelne isiklik andmevoog, mis ühendab PostgreSQL-i ja Qdranti idempotentsete UUIDv5 uuenduste ning ainult lugemiseks mõeldud MCP liidese kaudu.",
+      "nodes": [
+        {
+          "id": "mtproto",
+          "title": "Sõnumirakenduse API (MTProto)",
+          "detail": "Lähtesõnumid ja kõneajalugu",
+          "responsibility": "Pakub järkjärgulist sõnumi- ja häälsõnumite ajalugu vastavalt API kiiruspiirangutele.",
+          "concepts": ["Tõrkekäsitlus"],
+          "tradeoffs": "Kiiruspiirangutega väline API nõuab püsivaid kursoripunkte, et vältida korduvaid täissünkroonimisi."
+        },
+        {
+          "id": "rust-sync",
+          "title": "Sünkroonimisteenus (Rust)",
+          "detail": "Flood-wait viivitus ja kordused",
+          "responsibility": "Laeb sõnumiajaloo eksponentsiaalse/flood-wait viivitusega ja salvestab toorandmed PostgreSQL-i.",
+          "concepts": ["Tõrkekäsitlus", "Idempotentsus"],
+          "tradeoffs": "Rusti asünkroonne käituskeskkond hoiab pikkade sessioonide mälukasutuse stabiilsena."
+        },
+        {
+          "id": "postgres-queue",
+          "title": "PostgreSQL hoidla ja järjekord",
+          "detail": "Sõnumid + SKIP LOCKED järjekord",
+          "responsibility": "Salvestab kanoonilised vestlus kirjed ja koordineerib häälsõnumite transkribeerimist FOR UPDATE SKIP LOCKED abil.",
+          "concepts": ["Hajutatud koordineerimine", "Lõplik kooskõla"],
+          "tradeoffs": "PostgreSQL-i kasutus nii salvestuseks kui ka järjekorraks vähendab sõltuvusi isiklikus mastaabis."
+        },
+        {
+          "id": "whisper-worker",
+          "title": "Transkribeerimistööline (Python)",
+          "detail": "Whisper kõnetuvastus",
+          "responsibility": "Võtab töötlemata häälsõnumid ja salvestab tekstitranskiptsioonid PostgreSQL-i.",
+          "concepts": ["Tõrkekäsitlus", "Idempotentsus"],
+          "tradeoffs": "Pythoni ML-töötluse eraldamine hoiab Rusti sünkroonimise ja indekseerimise kergekaalulisena."
+        },
+        {
+          "id": "rust-indexer",
+          "title": "Partii-indekseerija (Rust)",
+          "detail": "Kohalikud vektorid + kontrollpunkt",
+          "responsibility": "Arvutab partiidena kohalikud vektorid ja salvestab kursori alles pärast Qdranti kinnitust.",
+          "concepts": ["Idempotentsus", "Lõplik kooskõla"],
+          "tradeoffs": "Kontrollpunkt pärast kirjutamist välistab hajutatud 2PC tehingud PostgreSQL-i ja Qdranti vahel."
+        },
+        {
+          "id": "qdrant",
+          "title": "Vektorhoidla (Qdrant)",
+          "detail": "Deterministlikud UUIDv5 ID-d",
+          "responsibility": "Salvestab semantilisi vektoreid deterministlike UUIDv5 identifikaatorite all.",
+          "concepts": ["Idempotentsus", "Jälgitavus"],
+          "tradeoffs": "Deterministlikud ID-d teevad taastamise pärast krahhi täielikult korduskindlaks."
+        },
+        {
+          "id": "mcp-server",
+          "title": "MCP server (stdio / HTTP)",
+          "detail": "Ainult lugemiseks agentliides",
+          "responsibility": "Pakub semantilise otsingu ja vestluste lugemise tööriistu LLM-abilistele üle MCP protokolli.",
+          "concepts": ["Turvalisus", "Jälgitavus"],
+          "tradeoffs": "Ainult lugemisõigusega tööriistad hoiavad andmebaasi ja sessioonivõtmed LLM-idest eraldatuna."
+        }
+      ]
+    },
+    {
+      "slug": "entity-concurrency-locking",
+      "originLabel": "Avatud lähtekoodiga Java projekt (github.com/stden/EntityLocker)",
+      "tabTitle": "Olemite konkurentsuse lukustus",
+      "title": "Peeneteraline olemite lukustamine (EntityLocker)",
+      "label": "Avatud lähtekoodiga Java teek EntityLocker: kutsuvad lõimed, lukuregister, võtmepõhine lukk, kaitstud kriitiline sektsioon ja lukkude vabastamine",
+      "summary": "Avalik Java konkurentsuse lahendus, mis tagab rea tasemel vastastikuse välistamise olemi ID järgi ilma teisi võtmeid blokeerimata.",
+      "nodes": [
+        {
+          "id": "caller-threads",
+          "title": "Paralleelsed lõimed",
+          "detail": "Tööpäringud olemi ID järgi",
+          "responsibility": "Mitu rakenduse lõime konkureerib lugemistel või muudatustel, mida eristab üksnes geneeriline olemi ID.",
+          "concepts": ["Hajutatud koordineerimine"],
+          "tradeoffs": "Võtmepõhine lukustus säilitab paralleelsuse erinevate olemite vahel võrreldes klassilukkudega."
+        },
+        {
+          "id": "lock-registry",
+          "title": "Konkurentne lukuregister",
+          "detail": "ConcurrentHashMap<ID, Entry>",
+          "responsibility": "Leiab või loob atomaarselt antud olemi võtmele vastava sünkroniseerimiskirje.",
+          "concepts": ["Vahemälu kooskõla", "Idempotentsus"],
+          "tradeoffs": "Atomaarsed tabeliuuendused väldivad sama võtme jaoks topeltlukkude loomist."
+        },
+        {
+          "id": "entity-lock",
+          "title": "Võtmepõhine ReentrantLock",
+          "detail": "Vastastikune välistus ja aegumine",
+          "responsibility": "Järjestab ligipääsu olemi ID järgi koos valikulise globaalse eskalatsiooni ja ajalõppudega.",
+          "concepts": ["Tõrkekäsitlus", "Hajutatud koordineerimine"],
+          "tradeoffs": "Ajalõpud kaitsevad lõimi ummikute ja aeglaste allavoolu operatsioonide eest."
+        },
+        {
+          "id": "critical-section",
+          "title": "Kaitstud kriitiline sektsioon",
+          "detail": "Vahemälu / hoidla muutmine",
+          "responsibility": "Teostab kaitstud olekumuutuse, hoides vaid sihtolemi lukku.",
+          "concepts": ["Vahemälu kooskõla"],
+          "tradeoffs": "Hoiab kriitilised sektsioonid lühikestena saba-latentsuse vähendamiseks."
+        },
+        {
+          "id": "reclaim",
+          "title": "Viitekindel puhastamine",
+          "detail": "Vabastab jõudeolekus kirjed",
+          "responsibility": "Vähendab ootajate loendurit vabastamisel ja kustutab kasutamata kirjed registrist ohutult.",
+          "concepts": ["Jälgitavus", "Tõrkekäsitlus"],
+          "tradeoffs": "Hoolikas viitekontroll välistab kirje eemaldamise hetkel, kui teine lõim seda parasjagu lukustab."
+        }
+      ]
+    },
+    {
+      "slug": "ref-event-driven-outbox",
+      "originLabel": "Iseseisev hariduslik näidisarhitektuur — sõltumatu tööandjate süsteemidest",
+      "tabTitle": "Outbox ja idempotentsus",
+      "title": "Tehinguline Outbox ja idempotentne tarbija",
+      "label": "Hariduslik näidisarhitektuur: domeeniteenus, relatsiooniline outbox-tehing, outbox-relee, sõnumivahendaja, idempotentne tarbija ja dead-letter järjekord",
+      "summary": "Klassikaline hajussüsteemide muster, mis tagab atomaarsed andmebaasikirjutused ja töökindla sündmuste edastamise.",
+      "nodes": [
+        {
+          "id": "app-service",
+          "title": "Domeeniteenus (Java / Spring)",
+          "detail": "Töötleb API käsku",
+          "responsibility": "Kontrollib sissetulevaid päringuid ja teostab domeeniolekute muutused ühes kohalikus tehingus.",
+          "concepts": ["Turvalisus", "Tõrkekäsitlus"],
+          "tradeoffs": "Väldib haprat kahefaasilist tehingut andmebaasi ja sõnumivahendaja vahel."
+        },
+        {
+          "id": "db-outbox",
+          "title": "Relatsioonbaas + Outbox tabel",
+          "detail": "Atomaarne oleku ja sündmuse salvestus",
+          "responsibility": "Salvestab domeeniolekud ja sündmuse kirje samas ACID PostgreSQL tehingus.",
+          "concepts": ["Lõplik kooskõla", "Sõnumiedastuse garantiid"],
+          "tradeoffs": "Tagab sündmuste säilimise krahhi korral minimaalse lisakirjutuse hinnaga."
+        },
+        {
+          "id": "outbox-relay",
+          "title": "Outbox relee avaldaja",
+          "detail": "Loeb ja avaldab sündmusi",
+          "responsibility": "Loeb avaldamata outbox-read ja saadab need sõnumivahendajasse monotoonsete kontrollpunktidega.",
+          "concepts": ["Sõnumiedastuse garantiid", "Jälgitavus"],
+          "tradeoffs": "Vähemalt-ühekordne edastus eeldab, et tarbijad käsitlevad korduvaid sõnumeid ohutult."
+        },
+        {
+          "id": "broker",
+          "title": "Sõnumivahendaja (Kafka / AMQP)",
+          "detail": "Partitsioneeritud sündmuskanali teema",
+          "responsibility": "Lahutab tootjad tarbijatest, tasandab koormustippe ja hoiab võtmepõhist järjekorda.",
+          "concepts": ["Hajutatud koordineerimine", "Sõnumiedastuse garantiid"],
+          "tradeoffs": "Partitsioneerimine skaleerib läbilaskvust horisontaalselt; üle-partitsiooniline järjekord pole globaalne."
+        },
+        {
+          "id": "idempotent-consumer",
+          "title": "Idempotentne tarbija",
+          "detail": "Dedubleerimisvõtmete register",
+          "responsibility": "Kontrollib deterministlikku sündmuse ID-d enne muudatuste tegemist, muutes kordused ohutuks.",
+          "concepts": ["Idempotentsus", "Lõplik kooskõla"],
+          "tradeoffs": "Idempotentsusvõtmete hoidmine vahetab väikese salvestusmahu turvaliste korduskatsete vastu."
+        },
+        {
+          "id": "dlq",
+          "title": "Kordus- ja Dead-Letter järjekord",
+          "detail": "Piiratud kordused ja teavitused",
+          "responsibility": "Suunab vigased sõnumid pärast piiratud korduskatseid dead-letter järjekorda analüüsiks.",
+          "concepts": ["Tõrkekäsitlus", "Jälgitavus"],
+          "tradeoffs": "Hoiab ära vigaste sõnumite tõttu kogu partitsiooni peatumise."
+        }
+      ]
+    },
+    {
+      "slug": "ref-async-job-pipeline",
+      "originLabel": "Iseseisev hariduslik näidisarhitektuur — sõltumatu tööandjate süsteemidest",
+      "tabTitle": "Asünkroonne tööjärjekord",
+      "title": "Töökindel asünkroonne tööjärjekord ja koormuspiirang",
+      "label": "Hariduslik näidisarhitektuur: API tootja, püsiv tööjärjekord, piiratud tööliskogum, atomaarne avaldamine ja mõõdikud",
+      "summary": "Klassikaline muster aeglaste taustatööde eraldamiseks sünkroonsest API latentsusest piiratud töölisbasseinide ja ohutute kordustega.",
+      "nodes": [
+        {
+          "id": "api-gateway",
+          "title": "Olekuta API eesliides",
+          "detail": "Valideerib ja lisab järjekorda",
+          "responsibility": "Autendib päringud, lisab töö asünkroonselt järjekorda ja tagastab kohe korrelatsiooni-ID.",
+          "concepts": ["Turvalisus", "Jälgitavus"],
+          "tradeoffs": "Hoiab päringulõimed kiiretena ega blokeeri neid pikkade taustatööde ajal."
+        },
+        {
+          "id": "job-queue",
+          "title": "Püsiv tööjärjekord",
+          "detail": "SKIP LOCKED / vahendaja järjekord",
+          "responsibility": "Jälgib püsivalt ootel, töös, lõpetatud ja ebaõnnestunud tööde olekut koos aegumispiiridega.",
+          "concepts": ["Hajutatud koordineerimine", "Sõnumiedastuse garantiid"],
+          "tradeoffs": "Eksplitsiitsed rendiajad võimaldavad töö taastada töölise ootamatu seiskumise korral."
+        },
+        {
+          "id": "bounded-workers",
+          "title": "Piiratud töölisbassein",
+          "detail": "Kontrollitud konkurentsus",
+          "responsibility": "Käivitab töid kuni seadistatud piirini, kaitstes CPU-d, mälu ja andmebaasi ühendusi.",
+          "concepts": ["Tõrkekäsitlus", "Hajutatud koordineerimine"],
+          "tradeoffs": "Vasturõhk piirab järjekorra tühjendamise kiirust ülekoormuse vältimiseks."
+        },
+        {
+          "id": "atomic-publish",
+          "title": "Etapiviisiline atomaarne avaldamine",
+          "detail": "Kirjuta ajutiselt, kinnita olek",
+          "responsibility": "Kirjutab tulemuse vahealale enne töö lõpetatuks märkimist, et lugejad ei näeks poolikuid andmeid.",
+          "concepts": ["Vahemälu kooskõla", "Idempotentsus"],
+          "tradeoffs": "Kasutab lühiajaliselt veidi rohkem kettaruumi puhta lugemiskooskõla nimel."
+        },
+        {
+          "id": "metrics-alerts",
+          "title": "Tervisekontroll, mõõdikud ja puhastus",
+          "detail": "Järjekorra maht ja TTL puhastus",
+          "responsibility": "Väljastab järjekorra viivituse, korduste arvu ning kustutab aegunud ajutised failid ajakava alusel.",
+          "concepts": ["Jälgitavus", "Vahemälu kooskõla"],
+          "tradeoffs": "Ajastatud TTL puhastus lahutab salvestusruumi vabastamise kasutajapäringutest."
+        }
+      ]
+    }
+  ],
+  "engineeringConcepts": [
+    {
+      "name": "Idempotentsus",
+      "description": "Deterministlikud UUIDv5 vektor-ID-d isiklikus arhiivis ja dedubleerimisvõtmed outbox-mustris tagavad korduskatsete turvalise ülekirjutamise."
+    },
+    {
+      "name": "Lõplik kooskõla",
+      "description": "Sünkroonimiskursori nihutamine pärast allavoolu kirjutust ja outbox-sündmuste salvestamine domeenitehingus hoiavad hajussalvestid kooskõlas."
+    },
+    {
+      "name": "Sõnumiedastuse garantiid",
+      "description": "Püsivate järjekordade ja idempotentsete tarbijate kombineerimine muudab vähemalt-ühekordse edastuse praktiliselt ühekordseks tulemuseks."
+    },
+    {
+      "name": "Tõrkekäsitlus",
+      "description": "Piiratud korduskatsed, flood-wait viivitus ja dead-letter järjekorrad hoiavad ajutised tõrked taastuvana põhiliiklust peatamata."
+    },
+    {
+      "name": "Hajutatud koordineerimine",
+      "description": "PostgreSQL SKIP LOCKED tööjaotus, võtmepõhised lukud (EntityLocker) ja partitsioonid koordineerivad töölisi globaallukkudeta."
+    },
+    {
+      "name": "Vahemälu kooskõla",
+      "description": "Etapiviisiline avaldamine ja viidetega kaitstud lukkude puhastamine ennetavad poolikuid lugemisi ja aegunud vahemälu kirjeid."
+    },
+    {
+      "name": "Jälgitavus",
+      "description": "Järjekorra viivituse mõõdikud, selged olekumasinad, dead-letter teavitused ja kvaliteedikontrollid (SonarQubeChecker) muudavad tõrked diagnoositavaks."
+    },
+    {
+      "name": "Turvalisus",
+      "description": "Vähimate õigustega ainult-lugemis liidesed MCP jaoks, olekuta sisendkontroll ja võtmete eraldamine AI-agentidest."
+    }
+  ],
+  "skills": [
+    { "id": "core", "title": "Põhipädevused" },
+    { "id": "messaging-data", "title": "Sõnumivahetus ja andmed" },
+    { "id": "infra-devops", "title": "Taristu ja DevOps" },
+    { "id": "additional-languages", "title": "Täiendavad keeled ja raamistikud" },
+    { "id": "ai-engineering", "title": "AI-inseneeria" },
+    { "id": "quality-engineering", "title": "Kvaliteediinseneeria" }
+  ],
+  "education": [
+    {
+      "degree": "Arvutiteaduse spetsialist",
+      "institution": "Peterburi Riiklik Elektrotehnikaülikool \"LETI\"",
+      "period": "1999 – 2005"
+    }
+  ],
+  "languages": [
+    { "name": "Vene keel", "level": "Emakeel" },
+    { "name": "Inglise keel", "level": "Kesktase" },
+    { "name": "Eesti keel", "level": "Algtase" }
+  ],
+  "interests": [
+    "Programmeerimisolümpiaadid",
+    "Reisimine"
+  ],
+  "variants": [
+    {
+      "slug": "senior-java",
+      "shortLabel": "Vanem Java taustaarendaja",
+      "roleTitle": "Vanem Java taustaarendaja",
+      "targetAudience": "Rahvusvahelised Java / Spring Boot taustaarenduse tiimid",
+      "summary": "Vanem Java taustaarendaja kogemusega versioonides Java 6–25, Spring Framework, Spring Boot, relatsioonilised andmebaasid (PostgreSQL, Oracle Database) ja asünkroonne sõnumivahetus. Karjäär ettevõtetes Kuehne+Nagel, Taxify (Bolt) ja Oracle JDK kvaliteediinseneeria.",
+      "focusHighlights": [
+        "Ettevõtte Java taustarakenduste arendus (Java 6–25), Spring Boot, JPA/Hibernate ja SQL PostgreSQL-i ning Oracle baasidega.",
+        "Sügavad JVM teadmised Oracle JDK kvaliteeditööst: Java mälumudel, konkurentsus, kollektsioonid, geneerikud ja klasside laadimine.",
+        "Avatud lähtekoodiga Java teegid ja testikomplektid, sh EntityLocker ja JPA2 (Spring 6 / Hibernate 6).",
+        "Konteinerdatud CI/CD tarne Maveni, Jenkinsi, GitLabi, Dockeri ja Kubernetese abil."
+      ]
+    },
+    {
+      "slug": "distributed-systems",
+      "shortLabel": "Hajussüsteemid",
+      "roleTitle": "Vanemtarkvarainsener — hajussüsteemid",
+      "targetAudience": "Hajutatud taustasüsteemide, sündmuspõhise arhitektuuri ja töökindluse tiimid",
+      "summary": "Vanemtarkvarainsener fookusega hajutatud taustateenustele, asünkroonsele sõnumivahetusele, konkurentsusele, tõrketaluvusele ja töökindlusele ettevõtetes Kuehne+Nagel, Taxify (Bolt) ja Oracle koos iseseisvate hajussüsteemide projektidega.",
+      "focusHighlights": [
+        "Ettevõttekogemus hajutatud, asünkroonsete ja sündmuspõhiste Java teenuste, RabbitMQ ning relatsioonbaasidega.",
+        "Iseseisev arhiiviindekseerimise konveier PostgreSQL SKIP LOCKED järjekordade, deterministlike UUIDv5 võtmete ja kontrollpunktidega.",
+        "Avatud lähtekoodiga EntityLocker utiliit võtmepõhiseks lukustamiseks suure konkurentsuse all.",
+        "Suure koormusega Node.js mikroteenuste kogemus Taxifys (Bolt) ja hajutatud testitaristu automatiseerimine Oracle'is."
+      ]
+    },
+    {
+      "slug": "fintech-integrations",
+      "shortLabel": "Fintech ja integratsioonid",
+      "roleTitle": "Vanemtarkvarainsener — fintech ja integratsioonid",
+      "targetAudience": "Rahvusvahelised fintech- ja kõrge töökindlusega integratsioonitiimid",
+      "summary": "Vanemtarkvarainsener tugeva kogemusega Javas, Spring Bootis, SQL/PostgreSQL-is, ettevõtteintegratsioonides ja tootmistöökindluses ettevõtetes Kuehne+Nagel, Taxify (Bolt) ja Oracle.",
+      "focusHighlights": [
+        "Ettevõtte Java integratsioonilahendused Spring Booti, PostgreSQL/Oracle andmebaaside ja asünkroonse sõnumivahetusega.",
+        "Töökindlusele suunatud mustrid isiklikes projektides: idempotentsed UUIDv5 kirjutused, ohutud kontrollpunktid ja peeneteraline lukustus.",
+        "Suure koormusega API-de ja mikroteenuste arenduskogemus Taxifys (Bolt).",
+        "Range testimiskultuur Oracle JDK defektianalüüsist ja automatiseeritud CI kvaliteediväravatest."
+      ]
+    },
+    {
+      "slug": "wise",
+      "shortLabel": "Wise suunitlus (Java taust)",
+      "roleTitle": "Vanem Java taustaarendaja",
+      "targetAudience": "Loodud Wise vanema Java / hajussüsteemide inseneritiimide jaoks",
+      "summary": "Vanem Java taustaarendaja, kes keskendub Spring Bootile, SQL/PostgreSQL-ile, hajussüsteemidele, konkurentsusele ja tootmistöökindlusele. Kogemus ettevõtetes Kuehne+Nagel, Taxify (Bolt) ja Oracle koos Kafka teadmiste ning AI-automatiseerimisega.",
+      "focusHighlights": [
+        "Java ja Spring Boot arendus Kuehne+Nagelis: hajutatud integratsioonid, PostgreSQL/Oracle ja Docker/Kubernetes CI/CD.",
+        "Avalikult näidatud konkurentsus ja idempotentsus: Java EntityLocker ja deterministlikud UUIDv5 kontrollpunktid.",
+        "Asünkroonne sõnumivahetus: RabbitMQ tootmiskogemus, Apache Kafka tundmine ja koormuspiirangute disain.",
+        "Kvaliteediinseneeria ja automatiseerimine: Oracle JDK konkurentsuse analüüs, automaattestid ja AI töövood."
+      ]
+    },
+    {
+      "slug": "qa-automation",
+      "shortLabel": "QA automatiseerimine / SDET",
+      "roleTitle": "Vanem QA automatiseerimisinsener / SDET",
+      "targetAudience": "Java, Playwrighti ja Pythoni testautomaatika ning kvaliteeditiimid",
+      "summary": "Vanem QA automatiseerimisinsener / SDET sügava Java Core kvaliteeditöö kogemusega Oracle JDK tiimis, ettevõtte Java testimise ja CI/CD-ga Kuehne+Nagelis ning kaasaegsete E2E/BDD raamistikega.",
+      "focusHighlights": [
+        "Oracle JDK SQE ja Java Core kvaliteediinseneeria: testikomplektide stabiliseerimine, JMM/konkurentsuse vigade analüüs ja Pythoni testitaristu.",
+        "Ettevõtte Java testimine ja CI/CD Kuehne+Nagelis: JUnit, Mockito, JMockit, EasyMock, Maven, Jenkins, GitLab CI, Docker ja Kubernetes.",
+        "Kaasaegne E2E, BDD ja ligipääsetavuse kontroll: Playwright, Selenide, pytest, Gherkin BDD, Axe auditid ja range CSP valideerimine.",
+        "Avalikud kvaliteeditööriistad: SonarQubeChecker CLI, EntityLocker konkurentsustestid ja BDD testid Rusti/Pythoni projektides."
+      ]
+    },
+    {
+      "slug": "ai-mcp",
+      "shortLabel": "AI integratsioon / MCP",
+      "roleTitle": "AI integratsiooni / MCP insener",
+      "targetAudience": "AI platvormide, semantilise otsingu ja Model Context Protocoli tiimid",
+      "summary": "Vanemtarkvarainsener, kes ühendab Java/Pythoni tootmiskindluse iseseisvate süsteemiprojektidega Rustis, semantilises otsingus (Qdrant), Whisper kõnetuvastuses, kohalikes LLM-ides (Ollama) ja MCP serverites.",
+      "focusHighlights": [
+        "Iseseisev semantiline arhiiviplatvorm: Rust MTProto, PostgreSQL SKIP LOCKED, Python Whisper, Qdrant UUIDv5 ja HTTP MCP server OAuth 2.1 / PKCE toega.",
+        "Rusti-põhine Telegrami ja AI automatiseerimiskomplekt (pythorust_tg) koos LightRAG indekseerimise ja Pythoni MCP moodulitega.",
+        "Tugev tootmisbaas ettevõtetest Kuehne+Nagel, Taxify (Bolt) ja Oracle töökindlate teenuste ja CI/CD loomisel.",
+        "Praktilised igapäevatöövood Claude Code, OpenAI Codex, GitHub Copilot ja Gemini CLI/API tööriistadega."
+      ]
+    },
+    {
+      "slug": "full",
+      "shortLabel": "Täielik CV",
+      "roleTitle": "Vanemtarkvarainsener | Java, hajussüsteemid ja AI-inseneeria",
+      "targetAudience": "Täielik karjääriajalugu, iseseisvad projektid ja avatud lähtekood",
+      "summary": "Vanemtarkvarainsener, kes on spetsialiseerunud Java taustasüsteemidele, hajussüsteemidele, sündmuspõhisele arhitektuurile ja tootmiskindlusele. Täielik karjääriajalugu ettevõtetes Kuehne+Nagel, Taxify (Bolt), Oracle ja varasemates rollides alates 2001.",
+      "focusHighlights": [
+        "Karjääriajalugu Java taustarakenduste, suure koormusega Node.js teenuste, JDK kvaliteediinseneeria, C/C++ ja kaasaegsete Rust/AI projektide vallas.",
+        "Täielik kronoloogiline ülevaade koos iseseisvate projektide ja kontrollitud avalike GitHubi repositooriumitega."
+      ]
+    }
+  ]
+}

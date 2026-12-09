@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { ROOT_DIR, escapeHtml, escapeXml, loadCvData, relPrefix } = require('./lib/utils');
 const { renderDocument } = require('./lib/layout');
+const { SUPPORTED_LANGS, getLangMeta, getUiStrings, loadLocalizedCvData } = require('./lib/i18n');
 const { renderInteractiveSvg } = require('./build-project-diagrams');
 
 function copyFonts(
@@ -11,6 +12,13 @@ function copyFonts(
     const dstDir = path.join(rootDir, 'assets', 'fonts');
     fs.mkdirSync(dstDir, { recursive: true });
     fs.copyFileSync(fontSrc, path.join(dstDir, 'inter-latin-wght-normal.woff2'));
+    const fontDir = path.dirname(fontSrc);
+    for (const extraFont of ['inter-latin-ext-wght-normal.woff2', 'inter-cyrillic-wght-normal.woff2']) {
+        const extraPath = path.join(fontDir, extraFont);
+        if (fs.existsSync(extraPath)) {
+            fs.copyFileSync(extraPath, path.join(dstDir, extraFont));
+        }
+    }
 }
 
 function buildTechSlugLookup(data) {
@@ -64,8 +72,10 @@ function renderTechChips(items, techLookup, depth = 0) {
     }).join('');
 }
 
-function renderHero(data) {
+function renderHero(data, { lang = 'en', depth = 0 } = {}) {
     const { profile } = data;
+    const ui = getUiStrings(lang);
+    const assetPrefix = relPrefix(depth);
     const avail = profile.availability || {};
     const availabilityHtml = avail.showOpenToWork && avail.statusText
         ? `\n      <p class="hero-availability">${escapeHtml(avail.statusText)}${avail.workAuthorisation ? ` &middot; ${escapeHtml(avail.workAuthorisation)}` : ''}${avail.relocation ? ` &middot; ${escapeHtml(avail.relocation)}` : ''}</p>`
@@ -83,24 +93,25 @@ function renderHero(data) {
       <p class="hero-role">${escapeHtml(profile.title)}</p>${availabilityHtml}
       <p class="hero-summary">${escapeHtml(profile.summary)}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="assets/pdf/Denis-Stepulenok-Senior-Java-Engineer.pdf" download>Download CV (PDF)</a>
-        <a class="btn btn-secondary" href="#contact">Contact</a>
+        <a class="btn btn-primary" href="${assetPrefix}assets/pdf/Denis-Stepulenok-Senior-Java-Engineer.pdf" download>${escapeHtml(ui.heroDownloadPdf)}</a>
+        <a class="btn btn-secondary" href="#contact">${escapeHtml(ui.heroContact)}</a>
         <a class="btn btn-ghost" href="${escapeHtml(profile.contact.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="btn btn-ghost" href="${escapeHtml(profile.contact.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn btn-ghost" href="cv/index.html">Targeted CVs</a>
+        <a class="btn btn-ghost" href="cv/index.html">${escapeHtml(ui.heroTargetedCvs)}</a>
       </div>
-      <ul class="badge-list" aria-label="Core technologies">
+      <ul class="badge-list" aria-label="${escapeHtml(ui.coreTechAria)}">
         ${badges}
       </ul>
     </div>
     <div class="hero-photo-wrap">
-      <img class="hero-photo" src="${escapeHtml(profile.photo)}" alt="${escapeHtml(profile.photoAlt)}" width="${profile.photoWidth}" height="${profile.photoHeight}" decoding="async">
+      <img class="hero-photo" src="${assetPrefix}${escapeHtml(profile.photo)}" alt="${escapeHtml(profile.photoAlt)}" width="${profile.photoWidth}" height="${profile.photoHeight}" decoding="async">
     </div>
   </div>
 </section>`;
 }
 
-function renderExpertise(data) {
+function renderExpertise(data, { lang = 'en' } = {}) {
+    const ui = getUiStrings(lang);
     const cards = data.expertise.map((card) => `      <article class="card">
         <h3 class="card-title">${escapeHtml(card.title)}</h3>
         <p class="card-body">${escapeHtml(card.description)}</p>
@@ -109,9 +120,9 @@ function renderExpertise(data) {
     return `<section class="section section-alt" aria-labelledby="expertise-heading">
   <div class="container">
     <div class="section-header">
-      <p class="section-eyebrow">Core Capabilities</p>
-      <h2 id="expertise-heading" class="section-title">Key Engineering Expertise</h2>
-      <p class="section-lead">Backend systems, asynchronous integration, and production reliability built on enterprise Java and polyglot tooling.</p>
+      <p class="section-eyebrow">${escapeHtml(ui.expertiseEyebrow)}</p>
+      <h2 id="expertise-heading" class="section-title">${escapeHtml(ui.expertiseTitle)}</h2>
+      <p class="section-lead">${escapeHtml(ui.expertiseLead)}</p>
     </div>
     <div class="expertise-grid">
 ${cards}
@@ -120,7 +131,8 @@ ${cards}
 </section>`;
 }
 
-function renderExperience(data, techLookup) {
+function renderExperience(data, techLookup, { lang = 'en', depth = 0 } = {}) {
+    const ui = getUiStrings(lang);
     const primary = data.experience.filter((r) => !r.compact);
     const earlier = data.experience.filter((r) => r.compact);
 
@@ -132,8 +144,8 @@ function renderExperience(data, techLookup) {
         const bullets = role.responsibilities.map((r) => `          <li>${escapeHtml(r)}</li>`).join('\n');
         const additionalBlock = role.additionalTechnologies?.length
             ? `<div class="tech-group">
-            <span class="tech-group-label">Additional role technologies</span>
-            <ul class="badge-list">${renderTechChips(role.additionalTechnologies, techLookup, 0)}</ul>
+            <span class="tech-group-label">${escapeHtml(ui.additionalTechLabel)}</span>
+            <ul class="badge-list">${renderTechChips(role.additionalTechnologies, techLookup, depth)}</ul>
           </div>`
             : '';
 
@@ -148,8 +160,8 @@ function renderExperience(data, techLookup) {
 ${bullets}
         </ul>
         <div class="tech-group">
-          <span class="tech-group-label">Primary technologies in role</span>
-          <ul class="badge-list">${renderTechChips(role.projectTechnologies, techLookup, 0)}</ul>
+          <span class="tech-group-label">${escapeHtml(ui.primaryTechLabel)}</span>
+          <ul class="badge-list">${renderTechChips(role.projectTechnologies, techLookup, depth)}</ul>
         </div>
         ${additionalBlock}
       </article>`;
@@ -174,7 +186,7 @@ ${bullets}
             <ul class="bullet-list">
 ${bullets}
             </ul>
-            <ul class="badge-list">${renderTechChips(role.projectTechnologies, techLookup, 0)}</ul>
+            <ul class="badge-list">${renderTechChips(role.projectTechnologies, techLookup, depth)}</ul>
           </div>
         </details>`;
     }).join('\n');
@@ -182,15 +194,15 @@ ${bullets}
     return `<section id="experience" class="section" aria-labelledby="experience-heading">
   <div class="container">
     <div class="section-header">
-      <p class="section-eyebrow">Career Timeline</p>
-      <h2 id="experience-heading" class="section-title">Professional Experience</h2>
-      <p class="section-lead">Chronological engineering record across enterprise Java backend platforms, high-load microservices, and JDK quality infrastructure.</p>
+      <p class="section-eyebrow">${escapeHtml(ui.experienceEyebrow)}</p>
+      <h2 id="experience-heading" class="section-title">${escapeHtml(ui.experienceTitle)}</h2>
+      <p class="section-lead">${escapeHtml(ui.experienceLead)}</p>
     </div>
     <div class="timeline">
 ${primaryHtml}
     </div>
     <div class="earlier-roles">
-      <h3 class="earlier-roles-heading">Earlier Engineering Roles (2001 – 2014)</h3>
+      <h3 class="earlier-roles-heading">${escapeHtml(ui.earlierRolesHeading)}</h3>
       <div class="earlier-list">
 ${earlierHtml}
       </div>
@@ -199,7 +211,9 @@ ${earlierHtml}
 </section>`;
 }
 
-function renderProjects(data) {
+function renderProjects(data, { lang = 'en', depth = 0 } = {}) {
+    const ui = getUiStrings(lang);
+    const assetPrefix = relPrefix(depth);
     const casesHtml = data.caseStudies.map((cs) => {
         const scopeClass = cs.scopeType === 'personal' ? 'case-scope case-scope-personal' : 'case-scope';
         const stackBadges = cs.stack.map((s) => `<li><span class="badge">${escapeHtml(s)}</span></li>`).join('');
@@ -214,22 +228,22 @@ function renderProjects(data) {
         <div class="case-columns">
           <div>
             <dl class="case-dl">
-              <div><dt>Problem Statement</dt><dd>${escapeHtml(cs.problem)}</dd></div>
-              <div><dt>Engineering Context</dt><dd>${escapeHtml(cs.context)}</dd></div>
-              <div><dt>Architecture</dt><dd>${escapeHtml(cs.architecture)}</dd></div>
-              <div><dt>Technical Challenges</dt><dd><ul class="bullet-list">${challenges}</ul></dd></div>
-              <div><dt>Design Decisions</dt><dd><ul class="bullet-list">${decisions}</ul></dd></div>
-              <div><dt>Reliability Considerations</dt><dd><ul class="bullet-list">${reliability}</ul></dd></div>
-              <div><dt>Verified Outcomes</dt><dd><ul class="bullet-list">${results}</ul></dd></div>
+              <div><dt>${escapeHtml(ui.problemLabel)}</dt><dd>${escapeHtml(cs.problem)}</dd></div>
+              <div><dt>${escapeHtml(ui.contextLabel)}</dt><dd>${escapeHtml(cs.context)}</dd></div>
+              <div><dt>${escapeHtml(ui.architectureLabel)}</dt><dd>${escapeHtml(cs.architecture)}</dd></div>
+              <div><dt>${escapeHtml(ui.challengesLabel)}</dt><dd><ul class="bullet-list">${challenges}</ul></dd></div>
+              <div><dt>${escapeHtml(ui.decisionsLabel)}</dt><dd><ul class="bullet-list">${decisions}</ul></dd></div>
+              <div><dt>${escapeHtml(ui.reliabilityLabel)}</dt><dd><ul class="bullet-list">${reliability}</ul></dd></div>
+              <div><dt>${escapeHtml(ui.outcomesLabel)}</dt><dd><ul class="bullet-list">${results}</ul></dd></div>
             </dl>
             <div class="tech-group">
-              <span class="tech-group-label">Technology stack</span>
+              <span class="tech-group-label">${escapeHtml(ui.techStackLabel)}</span>
               <ul class="badge-list">${stackBadges}</ul>
             </div>
           </div>
           <div class="case-diagram-box">
-            <img src="assets/images/projects/${escapeHtml(cs.diagramSlug)}.svg" alt="${escapeHtml(cs.title)} architecture flow diagram" loading="lazy" width="420" height="580">
-            <p class="case-diagram-caption"><a href="#architecture">Inspect interactive component breakdown &rarr;</a></p>
+            <img src="${assetPrefix}assets/images/projects/${escapeHtml(cs.diagramSlug)}.svg" alt="${escapeHtml(cs.title)} ${escapeHtml(ui.diagramAltSuffix)}" loading="lazy" width="420" height="580">
+            <p class="case-diagram-caption"><a href="#architecture">${escapeHtml(ui.inspectBreakdown)} &rarr;</a></p>
           </div>
         </div>
       </article>`;
@@ -247,13 +261,13 @@ function renderProjects(data) {
         </div>
         <div>
           <div class="repo-meta">
-            <span>Stack: ${escapeHtml(allLangs)}</span>
-            <span>CI: ${escapeHtml(repo.ciStatus)}</span>
-            <span>Updated: ${escapeHtml(repo.latestActivity)}</span>
+            <span>${escapeHtml(ui.stackLabel)}: ${escapeHtml(allLangs)}</span>
+            <span>${escapeHtml(ui.ciLabel)}: ${escapeHtml(repo.ciStatus)}</span>
+            <span>${escapeHtml(ui.updatedLabel)}: ${escapeHtml(repo.latestActivity)}</span>
           </div>
           <div class="repo-links">
-            <a href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer">Repository</a>
-            <a href="${escapeHtml(repo.docsUrl)}" target="_blank" rel="noopener noreferrer">Documentation</a>
+            <a href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.repositoryLink)}</a>
+            <a href="${escapeHtml(repo.docsUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.documentationLink)}</a>
           </div>
         </div>
       </article>`;
@@ -262,15 +276,15 @@ function renderProjects(data) {
     return `<section id="projects" class="section section-alt" aria-labelledby="projects-heading">
   <div class="container">
     <div class="section-header">
-      <p class="section-eyebrow">Engineering Case Studies</p>
-      <h2 id="projects-heading" class="section-title">Independent Projects &amp; Open Source</h2>
-      <p class="section-lead">Self-directed engineering case studies and verified public repositories spanning Java, Rust, Python, distributed concurrency, semantic search, and AI tooling.</p>
+      <p class="section-eyebrow">${escapeHtml(ui.projectsEyebrow)}</p>
+      <h2 id="projects-heading" class="section-title">${escapeHtml(ui.projectsTitle)}</h2>
+      <p class="section-lead">${escapeHtml(ui.projectsLead)}</p>
     </div>
     <div class="case-grid">
 ${casesHtml}
     </div>
-    <h3 class="repo-section-title">Selected Public GitHub Repositories</h3>
-    <p class="repo-section-lead">Verified public repositories from <a href="${escapeHtml(data.profile.contact.github)}" target="_blank" rel="noopener noreferrer">github.com/stden</a> highlighting Rust, Java concurrency, JPA, quality automation, and MCP/AI tooling.</p>
+    <h3 class="repo-section-title">${escapeHtml(ui.reposTitle)}</h3>
+    <p class="repo-section-lead">${escapeHtml(ui.reposLeadPrefix)}<a href="${escapeHtml(data.profile.contact.github)}" target="_blank" rel="noopener noreferrer">github.com/stden</a>${escapeHtml(ui.reposLeadSuffix)}</p>
     <div class="repo-grid">
 ${reposHtml}
     </div>
@@ -278,7 +292,8 @@ ${reposHtml}
 </section>`;
 }
 
-function renderArchitecture(data) {
+function renderArchitecture(data, { lang = 'en' } = {}) {
+    const ui = getUiStrings(lang);
     const tabsHtml = data.architectureDiagrams.map((d, idx) => `      <button type="button" class="arch-tab" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-controls="arch-panel-${escapeHtml(d.slug)}" id="arch-tab-${escapeHtml(d.slug)}" data-arch-tab="${escapeHtml(d.slug)}">${escapeHtml(d.tabTitle)}</button>`).join('\n');
 
     const panelsHtml = data.architectureDiagrams.map((d, idx) => {
@@ -310,16 +325,16 @@ function renderArchitecture(data) {
             <p class="section-lead">${escapeHtml(d.summary)}</p>
           </div>
           <div class="arch-inspector-box" data-inspector-detail>
-            <p class="section-eyebrow">Selected Component</p>
+            <p class="section-eyebrow">${escapeHtml(ui.selectedComponent)}</p>
             <h4 class="card-title" data-field="title">${escapeHtml(firstNode.title)}</h4>
             <p class="card-body" data-field="responsibility">${escapeHtml(firstNode.responsibility)}</p>
-            <p class="tech-group-label" style="margin-top:0.75rem">Engineering Concepts</p>
+            <p class="tech-group-label" style="margin-top:0.75rem">${escapeHtml(ui.engineeringConceptsLabel)}</p>
             <p class="card-body" data-field="concepts">${escapeHtml(firstNode.concepts.join(' · '))}</p>
-            <p class="tech-group-label" style="margin-top:0.75rem">Design Trade-off</p>
+            <p class="tech-group-label" style="margin-top:0.75rem">${escapeHtml(ui.designTradeoffLabel)}</p>
             <p class="card-body" data-field="tradeoffs">${escapeHtml(firstNode.tradeoffs)}</p>
           </div>
           <div>
-            <p class="tech-group-label" style="margin-bottom:0.45rem">Inspect Components (Click or Enter)</p>
+            <p class="tech-group-label" style="margin-bottom:0.45rem">${escapeHtml(ui.inspectComponentsLabel)}</p>
             <ul class="arch-component-list">
 ${componentButtons}
             </ul>
@@ -337,33 +352,35 @@ ${componentButtons}
     return `<section id="architecture" class="section" aria-labelledby="architecture-heading">
   <div class="container">
     <div class="section-header">
-      <p class="section-eyebrow">Systems Design</p>
-      <h2 id="architecture-heading" class="section-title">Architecture Portfolio</h2>
-      <p class="section-lead">Interactive component flows based exclusively on independent personal projects, open-source software, and educational reference architectures—unrelated to any employer systems.</p>
+      <p class="section-eyebrow">${escapeHtml(ui.archEyebrow)}</p>
+      <h2 id="architecture-heading" class="section-title">${escapeHtml(ui.archTitle)}</h2>
+      <p class="section-lead">${escapeHtml(ui.archLead)}</p>
     </div>
-    <div class="arch-tabs" role="tablist" aria-label="Architecture diagrams">
+    <div class="arch-tabs" role="tablist" aria-label="${escapeHtml(ui.archTabsAria)}">
 ${tabsHtml}
     </div>
 ${panelsHtml}
-    <div class="concepts-grid" aria-label="Engineering concepts">
+    <div class="concepts-grid" aria-label="${escapeHtml(ui.conceptsAria)}">
 ${conceptsHtml}
     </div>
   </div>
 </section>`;
 }
 
-function renderSkills(data) {
+function renderSkills(data, { lang = 'en', depth = 0 } = {}) {
+    const ui = getUiStrings(lang);
+    const assetPrefix = relPrefix(depth);
     const tierLabels = {
-        core: 'Core professional',
-        additional: 'Additional professional',
-        personal: 'Personal / independent',
+        core: ui.tierCore,
+        additional: ui.tierAdditional,
+        personal: ui.tierPersonal,
     };
 
     const cardsHtml = data.skills.map((cat) => {
         const itemsHtml = cat.items.map((item) => {
             const cls = `tier-pill tier-${escapeHtml(item.tier)}`;
             const inner = item.techSlug
-                ? `<a class="${cls}" href="tech/${escapeHtml(item.techSlug)}.html">${escapeHtml(item.name)}</a>`
+                ? `<a class="${cls}" href="${assetPrefix}tech/${escapeHtml(item.techSlug)}.html">${escapeHtml(item.name)}</a>`
                 : `<span class="${cls}">${escapeHtml(item.name)}</span>`;
             return `          <li data-tier="${escapeHtml(item.tier)}">${inner}</li>`;
         }).join('\n');
@@ -380,21 +397,21 @@ ${itemsHtml}
     return `<section id="skills" class="section section-alt" aria-labelledby="skills-heading">
   <div class="container">
     <div class="section-header">
-      <p class="section-eyebrow">Technical Matrix</p>
-      <h2 id="skills-heading" class="section-title">Technical Skills &amp; Evidence</h2>
-      <p class="section-lead">Categorised by engineering domain and backed by role or repository evidence—distinguishing core production skills from additional and personal project technologies.</p>
+      <p class="section-eyebrow">${escapeHtml(ui.skillsEyebrow)}</p>
+      <h2 id="skills-heading" class="section-title">${escapeHtml(ui.skillsTitle)}</h2>
+      <p class="section-lead">${escapeHtml(ui.skillsLead)}</p>
     </div>
     <div class="skills-toolbar">
-      <div class="tier-legend" aria-label="Experience context legend">
-        <span class="tier-pill tier-core">${tierLabels.core}</span>
-        <span class="tier-pill tier-additional">${tierLabels.additional}</span>
-        <span class="tier-pill tier-personal">${tierLabels.personal}</span>
+      <div class="tier-legend" aria-label="${escapeHtml(ui.legendAria)}">
+        <span class="tier-pill tier-core">${escapeHtml(tierLabels.core)}</span>
+        <span class="tier-pill tier-additional">${escapeHtml(tierLabels.additional)}</span>
+        <span class="tier-pill tier-personal">${escapeHtml(tierLabels.personal)}</span>
       </div>
-      <div class="skill-filter-group" role="group" aria-label="Filter skills by experience context">
-        <button type="button" class="filter-btn" data-skill-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter-btn" data-skill-filter="core" aria-pressed="false">Core</button>
-        <button type="button" class="filter-btn" data-skill-filter="additional" aria-pressed="false">Additional</button>
-        <button type="button" class="filter-btn" data-skill-filter="personal" aria-pressed="false">Personal</button>
+      <div class="skill-filter-group" role="group" aria-label="${escapeHtml(ui.skillsFilterAria)}">
+        <button type="button" class="filter-btn" data-skill-filter="all" aria-pressed="true">${escapeHtml(ui.filterAll)}</button>
+        <button type="button" class="filter-btn" data-skill-filter="core" aria-pressed="false">${escapeHtml(ui.filterCore)}</button>
+        <button type="button" class="filter-btn" data-skill-filter="additional" aria-pressed="false">${escapeHtml(ui.filterAdditional)}</button>
+        <button type="button" class="filter-btn" data-skill-filter="personal" aria-pressed="false">${escapeHtml(ui.filterPersonal)}</button>
       </div>
     </div>
     <div class="skills-grid">
@@ -404,7 +421,8 @@ ${cardsHtml}
 </section>`;
 }
 
-function renderEducation(data) {
+function renderEducation(data, { lang = 'en' } = {}) {
+    const ui = getUiStrings(lang);
     const eduCards = data.education.map((e) => `      <article class="card">
         <h3 class="card-title">${escapeHtml(e.degree)}</h3>
         <p class="card-body">${escapeHtml(e.institution)}</p>
@@ -417,17 +435,17 @@ function renderEducation(data) {
     return `<section id="education" class="section" aria-labelledby="education-heading">
   <div class="container">
     <div class="section-header">
-      <p class="section-eyebrow">Academic Background</p>
-      <h2 id="education-heading" class="section-title">Education, Languages &amp; Interests</h2>
+      <p class="section-eyebrow">${escapeHtml(ui.eduEyebrow)}</p>
+      <h2 id="education-heading" class="section-title">${escapeHtml(ui.eduTitle)}</h2>
     </div>
     <div class="edu-grid">
 ${eduCards}
       <article class="card">
-        <h3 class="card-title">Languages</h3>
+        <h3 class="card-title">${escapeHtml(ui.languagesHeading)}</h3>
         <ul class="bullet-list">${langItems}</ul>
       </article>
       <article class="card">
-        <h3 class="card-title">Interests</h3>
+        <h3 class="card-title">${escapeHtml(ui.interestsHeading)}</h3>
         <ul class="badge-list">${interestItems}</ul>
       </article>
     </div>
@@ -435,7 +453,9 @@ ${eduCards}
 </section>`;
 }
 
-function renderContact(data) {
+function renderContact(data, { lang = 'en', depth = 0 } = {}) {
+    const ui = getUiStrings(lang);
+    const assetPrefix = relPrefix(depth);
     const { contact } = data.profile;
     const variantCards = data.variants.map((v) => `      <article class="variant-card">
         <div>
@@ -443,44 +463,46 @@ function renderContact(data) {
           <p>${escapeHtml(v.targetAudience)}</p>
         </div>
         <div class="variant-actions">
-          <a class="btn btn-secondary btn-sm" href="cv/${escapeHtml(v.slug)}.html">View CV</a>
-          <a class="btn btn-primary btn-sm" href="assets/pdf/${escapeHtml(v.pdfFilename)}" download>PDF</a>
+          <a class="btn btn-secondary btn-sm" href="cv/${escapeHtml(v.slug)}.html">${escapeHtml(ui.viewCv)}</a>
+          <a class="btn btn-primary btn-sm" href="${assetPrefix}assets/pdf/${escapeHtml(v.pdfFilename)}" download>${escapeHtml(ui.pdfShort)}</a>
         </div>
       </article>`).join('\n');
 
     return `<section id="contact" class="section section-alt" aria-labelledby="contact-heading">
   <div class="container">
     <div class="contact-panel">
-      <p class="section-eyebrow">Recruiter &amp; Hiring Contact</p>
-      <h2 id="contact-heading" class="section-title">Get in Touch &amp; Download Targeted CVs</h2>
-      <p class="section-lead">Based in ${escapeHtml(data.profile.location)}. Direct contact channels and role-specific ATS-friendly PDF resumes generated from a single verified profile.</p>
+      <p class="section-eyebrow">${escapeHtml(ui.contactEyebrow)}</p>
+      <h2 id="contact-heading" class="section-title">${escapeHtml(ui.contactTitle)}</h2>
+      <p class="section-lead">${escapeHtml(ui.contactLeadPrefix)}${escapeHtml(data.profile.location)}${escapeHtml(ui.contactLeadSuffix)}</p>
       <div class="contact-actions">
-        <a class="btn btn-primary" href="assets/pdf/Denis-Stepulenok-Senior-Java-Engineer.pdf" download>Download Senior Java CV</a>
-        <a class="btn btn-secondary" href="mailto:${escapeHtml(contact.email)}">Send Email</a>
-        <button type="button" class="btn btn-secondary" data-copy-email="${escapeHtml(contact.email)}" data-status-target="copy-email-status">Copy Email Address</button>
-        <a class="btn btn-ghost" href="${escapeHtml(contact.linkedin)}" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
-        <a class="btn btn-ghost" href="${escapeHtml(contact.github)}" target="_blank" rel="noopener noreferrer">View GitHub</a>
+        <a class="btn btn-primary" href="${assetPrefix}assets/pdf/Denis-Stepulenok-Senior-Java-Engineer.pdf" download>${escapeHtml(ui.downloadSeniorJavaCv)}</a>
+        <a class="btn btn-secondary" href="mailto:${escapeHtml(contact.email)}">${escapeHtml(ui.sendEmail)}</a>
+        <button type="button" class="btn btn-secondary" data-copy-email="${escapeHtml(contact.email)}" data-status-target="copy-email-status" data-copied-template="${escapeHtml(ui.copiedTemplate)}" data-fallback-template="${escapeHtml(ui.copyFallbackTemplate)}">${escapeHtml(ui.copyEmailBtn)}</button>
+        <a class="btn btn-ghost" href="${escapeHtml(contact.linkedin)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.viewLinkedin)}</a>
+        <a class="btn btn-ghost" href="${escapeHtml(contact.github)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.viewGithub)}</a>
         <a class="btn btn-ghost" href="${escapeHtml(contact.telegram)}" target="_blank" rel="noopener noreferrer">Telegram (${escapeHtml(contact.telegramHandle)})</a>
       </div>
       <p id="copy-email-status" class="copy-status" aria-live="polite"></p>
     </div>
-    <div class="variants-grid" aria-label="Targeted CV versions">
+    <div class="variants-grid" aria-label="${escapeHtml(ui.targetedVersionsAria)}">
 ${variantCards}
     </div>
   </div>
 </section>`;
 }
 
-function renderHomePage(data, techLookup) {
+function renderHomePage(data, techLookup, { lang = 'en', depth = lang === 'en' ? 0 : 1 } = {}) {
+    const langMeta = getLangMeta(lang);
+    const assetPrefix = relPrefix(depth);
     const bodyHtml = [
-        renderHero(data),
-        renderExpertise(data),
-        renderExperience(data, techLookup),
-        renderProjects(data),
-        renderArchitecture(data),
-        renderSkills(data),
-        renderEducation(data),
-        renderContact(data),
+        renderHero(data, { lang, depth }),
+        renderExpertise(data, { lang }),
+        renderExperience(data, techLookup, { lang, depth }),
+        renderProjects(data, { lang, depth }),
+        renderArchitecture(data, { lang }),
+        renderSkills(data, { lang, depth }),
+        renderEducation(data, { lang }),
+        renderContact(data, { lang, depth }),
     ].join('\n');
 
     const jsonLd = {
@@ -488,11 +510,11 @@ function renderHomePage(data, techLookup) {
         '@graph': [
             {
                 '@type': 'Person',
-                '@id': `${data.site.baseUrl}/#person`,
+                '@id': `${data.site.baseUrl}/${langMeta.pathPrefix}#person`,
                 name: data.profile.name,
                 jobTitle: data.profile.title,
                 description: data.profile.summary,
-                url: `${data.site.baseUrl}/`,
+                url: `${data.site.baseUrl}/${langMeta.pathPrefix}`,
                 image: `${data.site.baseUrl}/${data.profile.photo}`,
                 email: `mailto:${data.profile.contact.email}`,
                 address: {
@@ -522,42 +544,49 @@ function renderHomePage(data, techLookup) {
             },
             {
                 '@type': 'ProfilePage',
-                '@id': `${data.site.baseUrl}/#profilepage`,
-                url: `${data.site.baseUrl}/`,
+                '@id': `${data.site.baseUrl}/${langMeta.pathPrefix}#profilepage`,
+                url: `${data.site.baseUrl}/${langMeta.pathPrefix}`,
+                inLanguage: langMeta.htmlLang,
                 name: data.site.title,
-                mainEntity: { '@id': `${data.site.baseUrl}/#person` },
+                mainEntity: { '@id': `${data.site.baseUrl}/${langMeta.pathPrefix}#person` },
             },
         ],
     };
 
     return renderDocument(data, {
-        depth: 0,
+        depth,
+        lang,
+        localeDepth: 0,
+        pagePath: 'index.html',
         title: data.site.title,
         description: data.site.description,
-        canonicalPath: '',
+        canonicalPath: langMeta.pathPrefix,
         ogType: 'profile',
         jsonLd,
-        downloadHref: 'assets/pdf/Denis-Stepulenok-Senior-Java-Engineer.pdf',
+        downloadHref: `${assetPrefix}assets/pdf/Denis-Stepulenok-Senior-Java-Engineer.pdf`,
         bodyHtml,
     });
 }
 
-function renderCvIndexPage(data) {
+function renderCvIndexPage(data, { lang = 'en', depth = lang === 'en' ? 1 : 2 } = {}) {
+    const ui = getUiStrings(lang);
+    const langMeta = getLangMeta(lang);
+    const assetPrefix = relPrefix(depth);
     const cards = data.variants.map((v) => `      <article class="card">
         <p class="section-eyebrow">${escapeHtml(v.shortLabel)}</p>
         <h2 class="card-title">${escapeHtml(v.roleTitle)}</h2>
         <p class="card-body">${escapeHtml(v.summary)}</p>
         <div class="hero-actions" style="margin-top:1rem;margin-bottom:0">
-          <a class="btn btn-secondary btn-sm" href="${escapeHtml(v.slug)}.html">Open Web CV</a>
-          <a class="btn btn-primary btn-sm" href="../assets/pdf/${escapeHtml(v.pdfFilename)}" download>Download PDF</a>
+          <a class="btn btn-secondary btn-sm" href="${escapeHtml(v.slug)}.html">${escapeHtml(ui.openWebCv)}</a>
+          <a class="btn btn-primary btn-sm" href="${assetPrefix}assets/pdf/${escapeHtml(v.pdfFilename)}" download>${escapeHtml(ui.downloadPdf)}</a>
         </div>
       </article>`).join('\n');
 
     const bodyHtml = `<section class="subpage-hero">
   <div class="container">
-    <p class="breadcrumb"><a href="../index.html">&larr; Back to Main Portfolio</a></p>
-    <h1>Targeted CV Versions</h1>
-    <p class="section-lead">Role-specific web and ATS-friendly A4 PDF resumes generated from a single verified source of truth (${escapeHtml(data.profile.name)}).</p>
+    <p class="breadcrumb"><a href="../index.html">&larr; ${escapeHtml(ui.backToPortfolio)}</a></p>
+    <h1>${escapeHtml(ui.targetedCvsTitle)}</h1>
+    <p class="section-lead">${escapeHtml(ui.targetedCvsLeadPrefix)}${escapeHtml(data.profile.name)}${escapeHtml(ui.targetedCvsLeadSuffix)}</p>
   </div>
 </section>
 <section class="section">
@@ -569,16 +598,22 @@ ${cards}
 </section>`;
 
     return renderDocument(data, {
-        depth: 1,
-        title: `Targeted CV Versions — ${data.profile.name}`,
-        description: 'Role-specific Senior Java, Distributed Systems, Fintech, Wise, AI/MCP, and Full CV web and PDF versions for Denis Stepulenok.',
-        canonicalPath: 'cv/index.html',
-        downloadHref: '../assets/pdf/Denis-Stepulenok-Full-CV.pdf',
+        depth,
+        lang,
+        localeDepth: 1,
+        pagePath: 'cv/index.html',
+        title: `${ui.targetedCvsTitle} — ${data.profile.name}`,
+        description: ui.targetedCvsDesc,
+        canonicalPath: `${langMeta.pathPrefix}cv/index.html`,
+        downloadHref: `${assetPrefix}assets/pdf/Denis-Stepulenok-Full-CV.pdf`,
         bodyHtml,
     });
 }
 
-function renderVariantPage(data, variant, techLookup) {
+function renderVariantPage(data, variant, techLookup, { lang = 'en', depth = lang === 'en' ? 1 : 2 } = {}) {
+    const ui = getUiStrings(lang);
+    const langMeta = getLangMeta(lang);
+    const assetPrefix = relPrefix(depth);
     const skillById = new Map(data.skills.map((s) => [s.id, s]));
     const caseById = new Map(data.caseStudies.map((c) => [c.id, c]));
     const repoByName = new Map(data.githubProjects.map((r) => [r.name, r]));
@@ -596,7 +631,7 @@ function renderVariantPage(data, variant, techLookup) {
             const pills = cat.items.map((item) => {
                 const cls = `tier-pill tier-${escapeHtml(item.tier)}`;
                 return item.techSlug
-                    ? `<li><a class="${cls}" href="../tech/${escapeHtml(item.techSlug)}.html">${escapeHtml(item.name)}</a></li>`
+                    ? `<li><a class="${cls}" href="${assetPrefix}tech/${escapeHtml(item.techSlug)}.html">${escapeHtml(item.name)}</a></li>`
                     : `<li><span class="${cls}">${escapeHtml(item.name)}</span></li>`;
             }).join('');
             return `      <article class="skill-card">
@@ -615,7 +650,7 @@ function renderVariantPage(data, variant, techLookup) {
         <p class="role-company">${escapeHtml(role.location)}${role.companyNote ? ` · ${escapeHtml(role.companyNote)}` : ''}</p>
         <p class="role-summary">${escapeHtml(role.summary)}</p>
         <ul class="bullet-list">${bullets}</ul>
-        <ul class="badge-list">${renderTechChips(role.projectTechnologies, techLookup, 1)}</ul>
+        <ul class="badge-list">${renderTechChips(role.projectTechnologies, techLookup, depth)}</ul>
       </article>`;
     }).join('\n');
 
@@ -625,9 +660,9 @@ function renderVariantPage(data, variant, techLookup) {
         .map((cs) => `      <article class="card">
         <span class="${cs.scopeType === 'personal' ? 'case-scope case-scope-personal' : 'case-scope'}">${escapeHtml(cs.scope)}</span>
         <h3 class="card-title">${escapeHtml(cs.title)}</h3>
-        <p class="card-body"><strong>Problem:</strong> ${escapeHtml(cs.problem)}</p>
-        <p class="card-body" style="margin-top:0.5rem"><strong>Architecture:</strong> ${escapeHtml(cs.architecture)}</p>
-        <p class="card-body" style="margin-top:0.5rem"><strong>Stack:</strong> ${escapeHtml(cs.stack.join(', '))}</p>
+        <p class="card-body"><strong>${escapeHtml(ui.problemShort)}:</strong> ${escapeHtml(cs.problem)}</p>
+        <p class="card-body" style="margin-top:0.5rem"><strong>${escapeHtml(ui.architectureLabel)}:</strong> ${escapeHtml(cs.architecture)}</p>
+        <p class="card-body" style="margin-top:0.5rem"><strong>${escapeHtml(ui.stackShort)}:</strong> ${escapeHtml(cs.stack.join(', '))}</p>
       </article>`).join('\n');
 
     const reposHtml = variant.githubProjectNames
@@ -643,18 +678,18 @@ function renderVariantPage(data, variant, techLookup) {
         .map((v) => `<li><a class="badge" href="${escapeHtml(v.slug)}.html">${escapeHtml(v.shortLabel)}</a></li>`)
         .join('');
 
-    const pdfPath = `../assets/pdf/${variant.pdfFilename}`;
+    const pdfPath = `${assetPrefix}assets/pdf/${variant.pdfFilename}`;
 
     const bodyHtml = `<section class="subpage-hero">
   <div class="container">
-    <p class="breadcrumb"><a href="../index.html">&larr; Back to Portfolio</a> &middot; <a href="index.html">All CV Versions</a></p>
+    <p class="breadcrumb"><a href="../index.html">&larr; ${escapeHtml(ui.backToPortfolioShort)}</a> &middot; <a href="index.html">${escapeHtml(ui.allCvVersions)}</a></p>
     <p class="section-eyebrow">${escapeHtml(variant.shortLabel)} &middot; ${escapeHtml(data.profile.location)}</p>
     <h1>${escapeHtml(data.profile.name)} — ${escapeHtml(variant.roleTitle)}</h1>
     <p class="section-lead">${escapeHtml(variant.summary)}</p>
     <div class="hero-actions" style="margin-top:1.25rem">
-      <a class="btn btn-primary" href="${escapeHtml(pdfPath)}" download>Download ATS PDF (${escapeHtml(variant.pdfFilename)})</a>
-      <a class="btn btn-secondary" href="mailto:${escapeHtml(data.profile.contact.email)}">Send Email</a>
-      <button type="button" class="btn btn-secondary" data-copy-email="${escapeHtml(data.profile.contact.email)}" data-status-target="variant-copy-status">Copy Email Address</button>
+      <a class="btn btn-primary" href="${escapeHtml(pdfPath)}" download>${escapeHtml(ui.downloadAtsPdf)} (${escapeHtml(variant.pdfFilename)})</a>
+      <a class="btn btn-secondary" href="mailto:${escapeHtml(data.profile.contact.email)}">${escapeHtml(ui.sendEmail)}</a>
+      <button type="button" class="btn btn-secondary" data-copy-email="${escapeHtml(data.profile.contact.email)}" data-status-target="variant-copy-status" data-copied-template="${escapeHtml(ui.copiedTemplate)}" data-fallback-template="${escapeHtml(ui.copyFallbackTemplate)}">${escapeHtml(ui.copyEmailBtn)}</button>
     </div>
     <p id="variant-copy-status" class="copy-status" aria-live="polite"></p>
     <ul class="bullet-list" style="margin-top:1rem">${highlights}</ul>
@@ -662,7 +697,7 @@ function renderVariantPage(data, variant, techLookup) {
 </section>
 <section class="section section-alt">
   <div class="container">
-    <h2>Prioritised Skills</h2>
+    <h2>${escapeHtml(ui.prioritisedSkills)}</h2>
     <div class="skills-grid">
 ${skillsHtml}
     </div>
@@ -670,7 +705,7 @@ ${skillsHtml}
 </section>
 <section class="section">
   <div class="container">
-    <h2>Professional Experience</h2>
+    <h2>${escapeHtml(ui.professionalExperience)}</h2>
     <div class="timeline">
 ${rolesHtml}
     </div>
@@ -678,11 +713,11 @@ ${rolesHtml}
 </section>
 <section class="section section-alt">
   <div class="container">
-    <h2>Selected Projects</h2>
+    <h2>${escapeHtml(ui.selectedProjects)}</h2>
     <div class="case-grid">
 ${casesHtml}
     </div>
-    <h3 style="margin-top:1.75rem">Selected Public Repositories</h3>
+    <h3 style="margin-top:1.75rem">${escapeHtml(ui.selectedRepos)}</h3>
     <div class="repo-grid">
 ${reposHtml}
     </div>
@@ -690,16 +725,19 @@ ${reposHtml}
 </section>
 <section class="section">
   <div class="container">
-    <h2>Other Targeted CV Versions</h2>
+    <h2>${escapeHtml(ui.otherTargetedCvs)}</h2>
     <ul class="badge-list">${otherVariants}</ul>
   </div>
 </section>`;
 
     return renderDocument(data, {
-        depth: 1,
+        depth,
+        lang,
+        localeDepth: 1,
+        pagePath: `cv/${variant.slug}.html`,
         title: `${data.profile.name} — ${variant.roleTitle}`,
         description: variant.summary,
-        canonicalPath: `cv/${variant.slug}.html`,
+        canonicalPath: `${langMeta.pathPrefix}cv/${variant.slug}.html`,
         downloadHref: pdfPath,
         bodyHtml,
     });
@@ -722,12 +760,16 @@ function renderOgSvg(data) {
 
 function writeDiscoveryFiles(data, rootDir = ROOT_DIR) {
     const base = data.site.baseUrl;
-    const urls = [
-        `${base}/`,
-        `${base}/cv/index.html`,
-        ...data.variants.map((v) => `${base}/cv/${v.slug}.html`),
-        ...data.technologies.map((t) => `${base}/tech/${t.slug}.html`),
-    ];
+    const urls = [];
+    for (const lang of SUPPORTED_LANGS) {
+        const meta = getLangMeta(lang);
+        urls.push(
+            `${base}/${meta.pathPrefix}`,
+            `${base}/${meta.pathPrefix}cv/index.html`,
+            ...data.variants.map((v) => `${base}/${meta.pathPrefix}cv/${v.slug}.html`)
+        );
+    }
+    urls.push(...data.technologies.map((t) => `${base}/tech/${t.slug}.html`));
 
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -750,20 +792,32 @@ function main({
     fontSrc,
     logger = console,
 } = {}) {
-    const techLookup = buildTechSlugLookup(data);
-
     copyFonts(rootDir, fontSrc);
 
-    fs.writeFileSync(path.join(rootDir, 'index.html'), renderHomePage(data, techLookup));
+    for (const lang of SUPPORTED_LANGS) {
+        const meta = getLangMeta(lang);
+        const overlayDir = path.join(rootDir, 'data', 'i18n');
+        const localized = lang === 'en'
+            ? data
+            : loadLocalizedCvData(lang, fs.existsSync(overlayDir) ? rootDir : ROOT_DIR, data);
+        const techLookup = buildTechSlugLookup(localized);
 
-    const cvDir = path.join(rootDir, 'cv');
-    fs.mkdirSync(cvDir, { recursive: true });
-    fs.writeFileSync(path.join(cvDir, 'index.html'), renderCvIndexPage(data));
-    for (const variant of data.variants) {
+        const langOutDir = meta.pathPrefix ? path.join(rootDir, meta.code) : rootDir;
+        fs.mkdirSync(langOutDir, { recursive: true });
         fs.writeFileSync(
-            path.join(cvDir, `${variant.slug}.html`),
-            renderVariantPage(data, variant, techLookup)
+            path.join(langOutDir, 'index.html'),
+            renderHomePage(localized, techLookup, { lang })
         );
+
+        const cvDir = path.join(langOutDir, 'cv');
+        fs.mkdirSync(cvDir, { recursive: true });
+        fs.writeFileSync(path.join(cvDir, 'index.html'), renderCvIndexPage(localized, { lang }));
+        for (const variant of localized.variants) {
+            fs.writeFileSync(
+                path.join(cvDir, `${variant.slug}.html`),
+                renderVariantPage(localized, variant, techLookup, { lang })
+            );
+        }
     }
 
     const imagesDir = path.join(rootDir, 'assets', 'images');
@@ -774,7 +828,7 @@ function main({
     );
 
     writeDiscoveryFiles(data, rootDir);
-    logger.log(`Built index.html, cv/index.html, ${data.variants.length} CV variant pages, sitemap.xml, robots.txt`);
+    logger.log(`Built EN/EE/RU index.html, cv/index.html, ${data.variants.length * SUPPORTED_LANGS.length} CV variant pages, sitemap.xml, robots.txt`);
 }
 
 if (require.main === module) {

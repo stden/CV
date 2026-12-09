@@ -97,7 +97,14 @@ function createMainDomEnv({
     const body = makeElement({}, 'body');
 
     const themeLabel = includeOptional ? makeElement() : null;
-    const themeToggle = includeOptional ? makeElement({}, 'theme-toggle') : null;
+    const themeToggle = includeOptional
+        ? makeElement({
+            'data-label-dark': 'Tume',
+            'data-label-light': 'Hele',
+            'data-aria-dark': 'Dark ARIA',
+            'data-aria-light': 'Light ARIA',
+        }, 'theme-toggle')
+        : null;
     if (themeToggle) {
         themeToggle._setQueryOne((sel) => (sel === '.theme-label' ? themeLabel : null));
     }
@@ -114,6 +121,15 @@ function createMainDomEnv({
     const copyNoStatus = makeElement({
         'data-copy-email': 'fallback@example.com',
     });
+    const langLinkHash = makeElement({
+        'data-lang-link': 'ru',
+        href: 'ru/index.html',
+    });
+    const langLinkNoHash = makeElement({
+        'data-lang-link': 'ee',
+        href: '../ee/index.html#skills',
+    });
+    const langLinkEmpty = makeElement({});
 
     const tab1 = makeElement({ 'data-arch-tab': 'one' });
     const tab2 = makeElement({ 'data-arch-tab': 'two' });
@@ -167,6 +183,7 @@ function createMainDomEnv({
             return ids.get(id) || null;
         },
         querySelectorAll(sel) {
+            if (sel === '[data-lang-link]') return includeOptional ? [langLinkHash, langLinkNoHash, langLinkEmpty] : [];
             if (sel === '[data-copy-email]') return includeOptional ? [copyWithStatus, copyNoStatus] : [];
             if (sel === '.arch-tab') return [tab1, tab2];
             if (sel === '.arch-panel') return [panel1, panel2];
@@ -188,7 +205,7 @@ function createMainDomEnv({
         },
     };
 
-    const windowObj = { isSecureContext };
+    const windowObj = { isSecureContext, location: { hash: '#experience' } };
     const localStorageObj = {
         setItem(k, v) {
             if (throwStorage) throw new Error('storage disabled');
@@ -214,6 +231,9 @@ function createMainDomEnv({
         statusEl,
         copyWithStatus,
         copyNoStatus,
+        langLinkHash,
+        langLinkNoHash,
+        langLinkEmpty,
         tab1,
         tab2,
         panel1,
@@ -249,10 +269,18 @@ test('assets/js/main.js toggles theme, mobile drawer, copy email, architecture i
     assert.equal(env1.root.dataset.theme, 'light');
     await env1.themeToggle.dispatch('click');
     assert.equal(env1.root.dataset.theme, 'dark');
-    assert.equal(env1.themeLabel.textContent, 'Light');
+    assert.equal(env1.themeLabel.textContent, 'Hele');
     await env1.themeToggle.dispatch('click');
     assert.equal(env1.root.dataset.theme, 'light');
     assert.equal(env1.storage.get('cv-theme'), 'light');
+
+    // Language switcher preserves hash without duplicating and saves cv-lang
+    await env1.langLinkHash.dispatch('click');
+    assert.equal(env1.storage.get('cv-lang'), 'ru');
+    assert.equal(env1.langLinkHash.getAttribute('href'), 'ru/index.html#experience');
+    await env1.langLinkNoHash.dispatch('click');
+    assert.equal(env1.langLinkNoHash.getAttribute('href'), '../ee/index.html#skills');
+    await env1.langLinkEmpty.dispatch('click');
 
     // Mobile drawer: open, click non-link, click link, re-open & Escape, non-Escape key
     await env1.navToggle.dispatch('click');
@@ -315,6 +343,7 @@ test('assets/js/main.js handles clipboard rejection, execCommand fallback/error,
     vm.runInNewContext(MAIN_JS_CODE, envReject.sandbox, { filename: MAIN_JS_PATH });
     await envReject.themeToggle.dispatch('click');
     assert.equal(envReject.root.dataset.theme, 'light');
+    await envReject.langLinkHash.dispatch('click');
     await envReject.copyWithStatus.dispatch('click');
     assert.equal(envReject.statusEl.textContent, 'Copied fallback'.replace('fallback', 'test@example.com') + ' to clipboard.');
 
@@ -323,7 +352,15 @@ test('assets/js/main.js handles clipboard rejection, execCommand fallback/error,
         isSecureContext: false,
         throwExecCommand: true,
     });
+    envFallbackThrow.sandbox.window.location = {};
+    envFallbackThrow.themeToggle.setAttribute('data-label-dark', '');
+    envFallbackThrow.themeToggle.setAttribute('data-label-light', '');
+    envFallbackThrow.themeToggle.setAttribute('data-aria-dark', '');
+    envFallbackThrow.themeToggle.setAttribute('data-aria-light', '');
     vm.runInNewContext(MAIN_JS_CODE, envFallbackThrow.sandbox, { filename: MAIN_JS_PATH });
+    await envFallbackThrow.themeToggle.dispatch('click');
+    await envFallbackThrow.themeToggle.dispatch('click');
+    await envFallbackThrow.langLinkHash.dispatch('click');
     await envFallbackThrow.copyWithStatus.dispatch('click');
     assert.equal(envFallbackThrow.statusEl.textContent, 'Email address: test@example.com');
 

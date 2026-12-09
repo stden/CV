@@ -255,3 +255,78 @@ for (const theme of ['light', 'dark']) {
         expect(results.violations).toEqual([]);
     });
 }
+
+test('language switcher EN / EE / RU updates content, preserves section hash, and works across subpages and no-JS', async ({ page, baseURL, browser }) => {
+    const issues = attachIssueTracker(page, baseURL);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${HOME}#experience`);
+
+    // EN active by default
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('[data-lang-link="en"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#experience-heading')).toHaveText('Professional Experience');
+
+    // Switch EN -> EE preserving #experience hash
+    await page.locator('[data-lang-link="ee"]').click();
+    await expect(page).toHaveURL(/\/CV\/ee\/(?:index\.html)?#experience$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'et');
+    await expect(page.locator('[data-lang-link="ee"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#experience-heading')).toHaveText('Töökogemus');
+    await expect(page.locator('#overview')).toContainText('Tallinn, Eesti');
+    expect(await page.evaluate(() => localStorage.getItem('cv-lang'))).toBe('ee');
+
+    // Switch EE -> RU preserving #experience hash
+    await page.locator('[data-lang-link="ru"]').click();
+    await expect(page).toHaveURL(/\/CV\/ru\/(?:index\.html)?#experience$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+    await expect(page.locator('[data-lang-link="ru"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Денис Степуленок');
+    await expect(page.locator('#experience-heading')).toHaveText('Опыт работы');
+    expect(await page.evaluate(() => localStorage.getItem('cv-lang'))).toBe('ru');
+
+    // Switch RU -> EN
+    await page.locator('[data-lang-link="en"]').click();
+    await expect(page).toHaveURL(/\/CV\/(?:index\.html)?#experience$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    // Variant subpage switching (/CV/cv/wise.html -> EE -> RU)
+    await page.goto(`${HOME}cv/wise.html`);
+    await page.locator('[data-lang-link="ee"]').click();
+    await expect(page).toHaveURL(/\/CV\/ee\/cv\/wise\.html$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'et');
+    await page.locator('[data-lang-link="ru"]').click();
+    await expect(page).toHaveURL(/\/CV\/ru\/cv\/wise\.html$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+
+    // Verify no overflow and zero accessibility violations on EE & RU at mobile and desktop widths
+    for (const locPath of [`${HOME}ee/`, `${HOME}ru/`]) {
+        for (const width of [375, 1440]) {
+            await page.setViewportSize({ width, height: 844 });
+            await page.goto(locPath);
+            const overflow = await page.evaluate(() => ({
+                scrollWidth: document.documentElement.scrollWidth,
+                clientWidth: document.documentElement.clientWidth,
+            }));
+            expect(overflow.scrollWidth, `${locPath} at ${width}px`).toBeLessThanOrEqual(overflow.clientWidth);
+        }
+        const axeRes = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+            .analyze();
+        expect(axeRes.violations, `${locPath} axe`).toEqual([]);
+    }
+
+    // Works with JavaScript disabled
+    const noJsCtx = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const noJsPage = await noJsCtx.newPage();
+    try {
+        await noJsPage.goto(HOME);
+        await noJsPage.locator('[data-lang-link="ee"]').click();
+        await expect(noJsPage.locator('html')).toHaveAttribute('lang', 'et');
+        await noJsPage.locator('[data-lang-link="ru"]').click();
+        await expect(noJsPage.locator('html')).toHaveAttribute('lang', 'ru');
+    } finally {
+        await noJsCtx.close();
+    }
+
+    expect(issues).toEqual([]);
+});

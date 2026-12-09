@@ -7,6 +7,10 @@
   <meta name="description" content="Senior Software Engineer in Tallinn, Estonia specialising in Java, Spring Boot, distributed systems, enterprise integration, production reliability, and AI engineering tooling. Experience at Kuehne+Nagel, Bolt (Taxify), and Oracle.">
   <meta name="author" content="Denis Stepulenok">
   <link rel="canonical" href="https://stden.github.io/CV/">
+  <link rel="alternate" hreflang="en" href="https://stden.github.io/CV/">
+  <link rel="alternate" hreflang="et" href="https://stden.github.io/CV/ee/">
+  <link rel="alternate" hreflang="ru" href="https://stden.github.io/CV/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://stden.github.io/CV/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Denis Stepulenok — Senior Software Engineer | Java &amp; Distributed Systems">
   <meta property="og:description" content="Senior Software Engineer in Tallinn, Estonia specialising in Java, Spring Boot, distributed systems, enterprise integration, production reliability, and AI engineering tooling. Experience at Kuehne+Nagel, Bolt (Taxify), and Oracle.">
@@ -20,7 +24,7 @@
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script>(function(){try{var t=localStorage.getItem('cv-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){t='dark';}if(t==='dark'){document.documentElement.dataset.theme='dark';}}catch(_){}})();</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://stden.github.io/CV/#person","name":"Denis Stepulenok","jobTitle":"Senior Software Engineer | Java, Distributed Systems & AI Engineering","description":"Senior Software Engineer specialising in Java backend development, distributed systems, event-driven architecture, enterprise integration, and production reliability. Professional experience at Kuehne+Nagel, Oracle, and Taxify (Bolt), complemented by independent open-source work in Python, Rust, semantic search, and AI engineering tools.","url":"https://stden.github.io/CV/","image":"https://stden.github.io/CV/assets/images/photo.jpg","email":"mailto:super.denis@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Tallinn","addressCountry":"EE"},"sameAs":["https://github.com/stden","https://www.linkedin.com/in/denis-stepulenok-2149b514/","https://t.me/stdenx"],"knowsAbout":["Java","Spring Boot","Distributed Systems","RabbitMQ","Apache Kafka","PostgreSQL","Oracle Database","Docker","Kubernetes","Python","Rust","Model Context Protocol"]},{"@type":"ProfilePage","@id":"https://stden.github.io/CV/#profilepage","url":"https://stden.github.io/CV/","name":"Denis Stepulenok — Senior Software Engineer | Java & Distributed Systems","mainEntity":{"@id":"https://stden.github.io/CV/#person"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://stden.github.io/CV/#person","name":"Denis Stepulenok","jobTitle":"Senior Software Engineer | Java, Distributed Systems & AI Engineering","description":"Senior Software Engineer specialising in Java backend development, distributed systems, event-driven architecture, enterprise integration, and production reliability. Professional experience at Kuehne+Nagel, Oracle, and Taxify (Bolt), complemented by independent open-source work in Python, Rust, semantic search, and AI engineering tools.","url":"https://stden.github.io/CV/","image":"https://stden.github.io/CV/assets/images/photo.jpg","email":"mailto:super.denis@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Tallinn","addressCountry":"EE"},"sameAs":["https://github.com/stden","https://www.linkedin.com/in/denis-stepulenok-2149b514/","https://t.me/stdenx"],"knowsAbout":["Java","Spring Boot","Distributed Systems","RabbitMQ","Apache Kafka","PostgreSQL","Oracle Database","Docker","Kubernetes","Python","Rust","Model Context Protocol"]},{"@type":"ProfilePage","@id":"https://stden.github.io/CV/#profilepage","url":"https://stden.github.io/CV/","inLanguage":"en","name":"Denis Stepulenok — Senior Software Engineer | Java & Distributed Systems","mainEntity":{"@id":"https://stden.github.io/CV/#person"}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -42,7 +46,12 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <a class="lang-btn" href="index.html" hreflang="en" data-lang-link="en" aria-label="EN — English" aria-current="true">EN</a>
+        <a class="lang-btn" href="ee/index.html" hreflang="et" data-lang-link="ee" aria-label="EE — Eesti">EE</a>
+        <a class="lang-btn" href="ru/index.html" hreflang="ru" data-lang-link="ru" aria-label="RU — Русский">RU</a>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme" data-label-dark="Dark" data-label-light="Light" data-aria-dark="Switch to dark theme" data-aria-light="Switch to light theme">
         <span class="theme-label">Dark</span>
       </button>
       <a class="btn btn-primary btn-sm header-cv-btn" href="assets/pdf/Denis-Stepulenok-Senior-Java-Engineer.pdf" download>Download CV</a>
@@ -1106,7 +1115,7 @@
       <div class="contact-actions">
         <a class="btn btn-primary" href="assets/pdf/Denis-Stepulenok-Senior-Java-Engineer.pdf" download>Download Senior Java CV</a>
         <a class="btn btn-secondary" href="mailto:super.denis@gmail.com">Send Email</a>
-        <button type="button" class="btn btn-secondary" data-copy-email="super.denis@gmail.com" data-status-target="copy-email-status">Copy Email Address</button>
+        <button type="button" class="btn btn-secondary" data-copy-email="super.denis@gmail.com" data-status-target="copy-email-status" data-copied-template="Copied {email} to clipboard." data-fallback-template="Email address: {email}">Copy Email Address</button>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/denis-stepulenok-2149b514/" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
         <a class="btn btn-ghost" href="https://github.com/stden" target="_blank" rel="noopener noreferrer">View GitHub</a>
         <a class="btn btn-ghost" href="https://t.me/stdenx" target="_blank" rel="noopener noreferrer">Telegram (@stdenx)</a>

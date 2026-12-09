@@ -2,6 +2,7 @@
     'use strict';
 
     const THEME_KEY = 'cv-theme';
+    const LANG_KEY = 'cv-lang';
     const root = document.documentElement;
 
     function getTheme() {
@@ -13,11 +14,15 @@
         const btn = document.getElementById('theme-toggle');
         if (btn) {
             const isDark = theme === 'dark';
+            const darkAria = btn.getAttribute('data-aria-dark') || 'Switch to dark theme';
+            const lightAria = btn.getAttribute('data-aria-light') || 'Switch to light theme';
+            const darkLabel = btn.getAttribute('data-label-dark') || 'Dark';
+            const lightLabel = btn.getAttribute('data-label-light') || 'Light';
             btn.setAttribute('aria-pressed', String(isDark));
-            btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+            btn.setAttribute('aria-label', isDark ? lightAria : darkAria);
             const label = btn.querySelector('.theme-label');
             if (label) {
-                label.textContent = isDark ? 'Light' : 'Dark';
+                label.textContent = isDark ? lightLabel : darkLabel;
             }
         }
     }
@@ -60,6 +65,25 @@
         });
     }
 
+    // Language switcher: persist choice and preserve current section hash
+    document.querySelectorAll('[data-lang-link]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            const lang = link.getAttribute('data-lang-link');
+            try {
+                if (lang) {
+                    localStorage.setItem(LANG_KEY, lang);
+                }
+            } catch (_) {
+                // Ignore storage errors in restricted browser contexts.
+            }
+            const href = link.getAttribute('href') || '';
+            const hash = window.location && window.location.hash ? window.location.hash : '';
+            if (hash && href && !href.includes('#')) {
+                link.setAttribute('href', href + hash);
+            }
+        });
+    });
+
     // Copy email action
     document.querySelectorAll('[data-copy-email]').forEach(function (button) {
         button.addEventListener('click', async function () {
@@ -94,9 +118,9 @@
             }
 
             if (status) {
-                status.textContent = copied
-                    ? 'Copied ' + email + ' to clipboard.'
-                    : 'Email address: ' + email;
+                const copiedTpl = button.getAttribute('data-copied-template') || 'Copied {email} to clipboard.';
+                const fallbackTpl = button.getAttribute('data-fallback-template') || 'Email address: {email}';
+                status.textContent = (copied ? copiedTpl : fallbackTpl).replace('{email}', email);
             }
         });
     });

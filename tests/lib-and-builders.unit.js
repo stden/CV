@@ -6,6 +6,7 @@ const test = require('node:test');
 
 const { ROOT_DIR, escapeHtml, escapeXml, loadCvData, relPrefix } = require('../scripts/lib/utils');
 const { NAV_ITEMS, renderHeader, renderFooter, renderDocument } = require('../scripts/lib/layout');
+const i18n = require('../scripts/lib/i18n');
 const { resolveChromeExecutable, launchChromium } = require('../scripts/lib/browser');
 const diagrams = require('../scripts/build-project-diagrams');
 const techPages = require('../scripts/build-tech-pages');
@@ -66,6 +67,70 @@ test('scripts/lib/layout renders header, footer, and complete HTML document with
     });
     assert.match(docFull, /application\/ld\+json/);
     assert.match(docFull, /cv\/test\.html/);
+
+    // Localized Estonian and Russian rendering + i18n helper checks
+    assert.equal(i18n.getLangMeta().code, 'en');
+    assert.equal(i18n.getLangMeta('fr').code, 'en');
+    assert.equal(i18n.getUiStrings().menu, 'Menu');
+    assert.equal(i18n.getUiStrings('fr').menu, 'Menu');
+    assert.equal(i18n.buildLanguageLinks()[0].href, 'index.html');
+    assert.deepEqual(i18n.buildAlternateUrls('', 'index.html'), []);
+    assert.deepEqual(i18n.buildAlternateUrls(data.site.baseUrl, 'tech/java.html'), []);
+    assert.equal(i18n.buildAlternateUrls(data.site.baseUrl).length, 4);
+    assert.equal(i18n.buildLanguageLinks({ depth: 1, lang: 'en', pagePath: 'tech/java.html' })[1].href, '../ee/index.html#skills');
+
+    const eeData = i18n.loadLocalizedCvData('ee');
+    const ruData = i18n.loadLocalizedCvData('ru');
+    assert.equal(i18n.loadLocalizedCvData().profile.name, data.profile.name);
+    assert.equal(i18n.loadLocalizedCvData('fr').profile.name, data.profile.name);
+    assert.equal(eeData.profile.location, 'Tallinn, Eesti');
+    assert.equal(ruData.profile.name, 'Денис Степуленок');
+    assert.equal(i18n.mergeLocalizedData(data, null), data);
+    const partialMerge = i18n.mergeLocalizedData(data, {
+        profile: { location: 'CustomLoc' },
+        expertise: [{ id: 'unknown', title: 'X' }],
+        architectureDiagrams: [{ slug: 'messenger-archive-search', tabTitle: 'AltTab' }],
+        engineeringConcepts: [null],
+        interests: ['OnlyOne'],
+    });
+    assert.equal(partialMerge.profile.location, 'CustomLoc');
+    assert.equal(partialMerge.interests[0], 'OnlyOne');
+
+    const tmpI18n = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-i18n-'));
+    try {
+        fs.mkdirSync(path.join(tmpI18n, 'data'), { recursive: true });
+        fs.writeFileSync(path.join(tmpI18n, 'data', 'cv.json'), JSON.stringify(data));
+        assert.equal(i18n.loadLocalizedCvData('ee', tmpI18n).profile.location, 'Tallinn, Estonia');
+    } finally {
+        fs.rmSync(tmpI18n, { recursive: true, force: true });
+    }
+
+    const docEe = renderDocument(eeData, {
+        depth: 1,
+        lang: 'ee',
+        localeDepth: 0,
+        pagePath: 'index.html',
+        title: eeData.site.title,
+        description: eeData.site.description,
+        canonicalPath: 'ee/',
+        bodyHtml: '<p>Sisu</p>',
+    });
+    assert.match(docEe, /<html lang="et">/);
+    assert.match(docEe, /class="lang-switcher"/);
+    assert.match(docEe, /data-lang-link="ee"[^>]*aria-current="true"/);
+
+    const docRu = renderDocument(ruData, {
+        depth: 2,
+        lang: 'ru',
+        localeDepth: 1,
+        pagePath: 'cv/wise.html',
+        title: ruData.site.title,
+        description: ruData.site.description,
+        canonicalPath: 'ru/cv/wise.html',
+        bodyHtml: '<p>Контент</p>',
+    });
+    assert.match(docRu, /<html lang="ru">/);
+    assert.match(docRu, /data-lang-link="ru"[^>]*aria-current="true"/);
 });
 
 test('scripts/lib/browser resolves Chrome executables across priority branches and launches Chromium', async () => {
@@ -173,10 +238,34 @@ test('scripts/build-site renders full static site into temp dir and covers optio
     assert.equal(logs.length, 1);
     assert.ok(fs.existsSync(path.join(tmpRoot, 'index.html')));
     assert.ok(fs.existsSync(path.join(tmpRoot, 'cv', 'index.html')));
+    assert.ok(fs.existsSync(path.join(tmpRoot, 'ee', 'index.html')));
+    assert.ok(fs.existsSync(path.join(tmpRoot, 'ee', 'cv', 'wise.html')));
+    assert.ok(fs.existsSync(path.join(tmpRoot, 'ru', 'index.html')));
+    assert.ok(fs.existsSync(path.join(tmpRoot, 'ru', 'cv', 'wise.html')));
     assert.ok(fs.existsSync(path.join(tmpRoot, 'assets', 'images', 'og-preview.svg')));
     assert.ok(fs.existsSync(path.join(tmpRoot, 'assets', 'fonts', 'inter-latin-wght-normal.woff2')));
+    assert.ok(fs.existsSync(path.join(tmpRoot, 'assets', 'fonts', 'inter-latin-ext-wght-normal.woff2')));
+    assert.ok(fs.existsSync(path.join(tmpRoot, 'assets', 'fonts', 'inter-cyrillic-wght-normal.woff2')));
     assert.ok(fs.existsSync(path.join(tmpRoot, 'sitemap.xml')));
     assert.ok(fs.existsSync(path.join(tmpRoot, 'robots.txt')));
+
+    // Also run buildSite with data/i18n directory present in tmpRoot and missing extra fonts
+    const tmpLocalizedRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-site-loc-'));
+    try {
+        fs.mkdirSync(path.join(tmpLocalizedRoot, 'data', 'i18n'), { recursive: true });
+        fs.writeFileSync(path.join(tmpLocalizedRoot, 'data', 'cv.json'), JSON.stringify(data));
+        fs.copyFileSync(path.join(ROOT_DIR, 'data', 'i18n', 'ee.json'), path.join(tmpLocalizedRoot, 'data', 'i18n', 'ee.json'));
+        fs.copyFileSync(path.join(ROOT_DIR, 'data', 'i18n', 'ru.json'), path.join(tmpLocalizedRoot, 'data', 'i18n', 'ru.json'));
+        const singleFontDir = path.join(tmpLocalizedRoot, 'font-src');
+        fs.mkdirSync(singleFontDir, { recursive: true });
+        const singleFont = path.join(singleFontDir, 'inter.woff2');
+        fs.writeFileSync(singleFont, 'font');
+        buildSite.main({ rootDir: tmpLocalizedRoot, fontSrc: singleFont, logger: { log: () => {} } });
+        assert.ok(fs.existsSync(path.join(tmpLocalizedRoot, 'ee', 'index.html')));
+        assert.ok(fs.existsSync(path.join(tmpLocalizedRoot, 'ru', 'index.html')));
+    } finally {
+        fs.rmSync(tmpLocalizedRoot, { recursive: true, force: true });
+    }
 
     // Exercise conditional branches on cloned synthetic data
     const altData = JSON.parse(JSON.stringify(data));

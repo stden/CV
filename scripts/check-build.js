@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { ROOT_DIR, loadCvData } = require('./lib/utils');
+const { SUPPORTED_LANGS, getLangMeta } = require('./lib/i18n');
 const { runConfidentialityCheck } = require('./check-confidentiality');
 
 function runBuild({ rootDir = ROOT_DIR, exec = execFileSync } = {}) {
@@ -23,12 +24,17 @@ function checkDataIntegrity(data) {
 }
 
 function collectHtmlPages(data) {
-    return [
-        'index.html',
-        'cv/index.html',
-        ...data.variants.map((v) => `cv/${v.slug}.html`),
-        ...data.technologies.map((t) => `tech/${t.slug}.html`),
-    ];
+    const pages = [];
+    for (const lang of SUPPORTED_LANGS) {
+        const prefix = getLangMeta(lang).pathPrefix;
+        pages.push(
+            `${prefix}index.html`,
+            `${prefix}cv/index.html`,
+            ...data.variants.map((v) => `${prefix}cv/${v.slug}.html`)
+        );
+    }
+    pages.push(...data.technologies.map((t) => `tech/${t.slug}.html`));
+    return pages;
 }
 
 function checkHtmlPages(data, pages, { rootDir = ROOT_DIR } = {}) {
@@ -38,6 +44,8 @@ function checkHtmlPages(data, pages, { rootDir = ROOT_DIR } = {}) {
         const html = fs.readFileSync(fullPath, 'utf8');
         const pageDir = path.dirname(fullPath);
 
+        assert.match(html, /<html lang="(?:en|et|ru)">/, `${page} must declare valid html lang`);
+        assert.match(html, /class="lang-switcher"/, `${page} must include EN/EE/RU language switcher`);
         assert.match(html, /<title>[^<]+<\/title>/, `${page} must have a <title>`);
         assert.match(html, /<meta name="description" content="[^"]+">/, `${page} must have a meta description`);
         assert.match(
@@ -59,21 +67,32 @@ function checkHtmlPages(data, pages, { rootDir = ROOT_DIR } = {}) {
         }
     }
 
-    const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-    const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-    assert.ok(ldMatch, 'index.html must include JSON-LD structured data');
-    const jsonLd = JSON.parse(ldMatch[1]);
-    const types = (jsonLd['@graph'] || []).map((n) => n['@type']);
-    assert.ok(types.includes('Person') && types.includes('ProfilePage'), 'JSON-LD must include Person and ProfilePage');
+    const indexPages = pages.filter((p) => p === 'index.html' || p === 'ee/index.html' || p === 'ru/index.html');
+    for (const idxPage of (indexPages.length ? indexPages : ['index.html'])) {
+        const indexHtml = fs.readFileSync(path.join(rootDir, idxPage), 'utf8');
+        const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+        assert.ok(ldMatch, `${idxPage} must include JSON-LD structured data`);
+        const jsonLd = JSON.parse(ldMatch[1]);
+        const types = (jsonLd['@graph'] || []).map((n) => n['@type']);
+        assert.ok(types.includes('Person') && types.includes('ProfilePage'), `${idxPage} JSON-LD must include Person and ProfilePage`);
+    }
 }
 
 function checkAssetsAndDiscovery(data, { rootDir = ROOT_DIR } = {}) {
-    assert.ok(fs.existsSync(path.join(rootDir, 'assets', 'fonts', 'inter-latin-wght-normal.woff2')), 'Self-hosted Inter font missing');
+    for (const fontFile of [
+        'inter-latin-wght-normal.woff2',
+        'inter-latin-ext-wght-normal.woff2',
+        'inter-cyrillic-wght-normal.woff2',
+    ]) {
+        assert.ok(fs.existsSync(path.join(rootDir, 'assets', 'fonts', fontFile)), `Self-hosted Inter font missing: ${fontFile}`);
+    }
     assert.ok(fs.existsSync(path.join(rootDir, 'assets', 'images', 'og-preview.png')), 'OG preview PNG missing');
     assert.ok(fs.existsSync(path.join(rootDir, 'sitemap.xml')), 'sitemap.xml missing');
     assert.ok(fs.existsSync(path.join(rootDir, 'robots.txt')), 'robots.txt missing');
     const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
     assert.ok(sitemap.includes(`${data.site.baseUrl}/cv/wise.html`), 'sitemap.xml must include wise CV URL');
+    assert.ok(sitemap.includes(`${data.site.baseUrl}/ee/`), 'sitemap.xml must include Estonian home URL');
+    assert.ok(sitemap.includes(`${data.site.baseUrl}/ru/`), 'sitemap.xml must include Russian home URL');
     for (const d of data.architectureDiagrams) {
         const svgPath = path.join(rootDir, 'assets', 'images', 'projects', `${d.slug}.svg`);
         assert.ok(fs.existsSync(svgPath), `Missing SVG diagram: ${d.slug}.svg`);

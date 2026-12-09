@@ -78,28 +78,27 @@ test('scripts/check-build validates repo artifacts and catches malformed HTML, d
     // Missing HTML page
     assert.throws(() => checkBuild.checkHtmlPages(data, ['index.html'], { rootDir: tmpRoot }), /Missing generated HTML/);
 
-    // Invalid local asset reference & missing JSON-LD
     fs.writeFileSync(
         path.join(tmpRoot, 'index.html'),
-        `<!DOCTYPE html><html><head><title>T</title><meta name="description" content="D"><link rel="canonical" href="${data.site.baseUrl}/"></head><body><h1>One</h1><img src="missing.png"><a href="https://example.com">ext</a></body></html>`
+        `<!DOCTYPE html><html lang="en"><head><title>T</title><meta name="description" content="D"><link rel="canonical" href="${data.site.baseUrl}/"></head><body class="lang-switcher"><h1>One</h1><img src="missing.png"><a href="https://example.com">ext</a></body></html>`
     );
     assert.throws(() => checkBuild.checkHtmlPages(data, ['index.html'], { rootDir: tmpRoot }), /missing local asset/);
 
     fs.writeFileSync(
         path.join(tmpRoot, 'index.html'),
-        `<!DOCTYPE html><html><head><title>T</title><meta name="description" content="D"><link rel="canonical" href="${data.site.baseUrl}/"></head><body>No heading here</body></html>`
+        `<!DOCTYPE html><html lang="en"><head><title>T</title><meta name="description" content="D"><link rel="canonical" href="${data.site.baseUrl}/"></head><body class="lang-switcher">No heading here</body></html>`
     );
     assert.throws(() => checkBuild.checkHtmlPages(data, ['index.html'], { rootDir: tmpRoot }), /exactly one <h1>/);
 
     fs.writeFileSync(
         path.join(tmpRoot, 'index.html'),
-        `<!DOCTYPE html><html><head><title>T</title><meta name="description" content="D"><link rel="canonical" href="${data.site.baseUrl}/"></head><body><h1>One</h1><img src="index.html"></body></html>`
+        `<!DOCTYPE html><html lang="en"><head><title>T</title><meta name="description" content="D"><link rel="canonical" href="${data.site.baseUrl}/"></head><body class="lang-switcher"><h1>One</h1><img src="index.html"></body></html>`
     );
     assert.throws(() => checkBuild.checkHtmlPages(data, ['index.html'], { rootDir: tmpRoot }), /JSON-LD/);
 
     fs.writeFileSync(
         path.join(tmpRoot, 'index.html'),
-        `<!DOCTYPE html><html><head><title>T</title><meta name="description" content="D"><link rel="canonical" href="${data.site.baseUrl}/"><script type="application/ld+json">{}</script></head><body><h1>One</h1></body></html>`
+        `<!DOCTYPE html><html lang="en"><head><title>T</title><meta name="description" content="D"><link rel="canonical" href="${data.site.baseUrl}/"><script type="application/ld+json">{}</script></head><body class="lang-switcher"><h1>One</h1></body></html>`
     );
     assert.throws(() => checkBuild.checkHtmlPages(data, ['index.html'], { rootDir: tmpRoot }), /Person and ProfilePage/);
 
@@ -109,8 +108,10 @@ test('scripts/check-build validates repo artifacts and catches malformed HTML, d
     fs.mkdirSync(path.join(tmpRoot, 'assets', 'images', 'projects'), { recursive: true });
     fs.mkdirSync(path.join(tmpRoot, 'assets', 'pdf'), { recursive: true });
     fs.writeFileSync(path.join(tmpRoot, 'assets', 'fonts', 'inter-latin-wght-normal.woff2'), 'woff2');
+    fs.writeFileSync(path.join(tmpRoot, 'assets', 'fonts', 'inter-latin-ext-wght-normal.woff2'), 'woff2');
+    fs.writeFileSync(path.join(tmpRoot, 'assets', 'fonts', 'inter-cyrillic-wght-normal.woff2'), 'woff2');
     fs.writeFileSync(path.join(tmpRoot, 'assets', 'images', 'og-preview.png'), 'png');
-    fs.writeFileSync(path.join(tmpRoot, 'sitemap.xml'), `<urlset>${data.site.baseUrl}/cv/wise.html</urlset>`);
+    fs.writeFileSync(path.join(tmpRoot, 'sitemap.xml'), `<urlset>${data.site.baseUrl}/cv/wise.html ${data.site.baseUrl}/ee/ ${data.site.baseUrl}/ru/</urlset>`);
     fs.writeFileSync(path.join(tmpRoot, 'robots.txt'), 'User-agent: *\n');
     for (const d of data.architectureDiagrams) {
         fs.writeFileSync(path.join(tmpRoot, 'assets', 'images', 'projects', `${d.slug}.svg`), '<svg><title>x</title></svg>');

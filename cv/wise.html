@@ -7,6 +7,10 @@
   <meta name="description" content="Senior Java Backend Engineer specialising in Spring Boot, SQL/PostgreSQL, distributed systems, concurrency, and production reliability. Experience across Kuehne+Nagel, Taxify (Bolt), and Oracle JDK quality engineering, complemented by Kafka familiarity and AI engineering automation.">
   <meta name="author" content="Denis Stepulenok">
   <link rel="canonical" href="https://stden.github.io/CV/cv/wise.html">
+  <link rel="alternate" hreflang="en" href="https://stden.github.io/CV/cv/wise.html">
+  <link rel="alternate" hreflang="et" href="https://stden.github.io/CV/ee/cv/wise.html">
+  <link rel="alternate" hreflang="ru" href="https://stden.github.io/CV/ru/cv/wise.html">
+  <link rel="alternate" hreflang="x-default" href="https://stden.github.io/CV/cv/wise.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Denis Stepulenok — Senior Java Backend Engineer">
   <meta property="og:description" content="Senior Java Backend Engineer specialising in Spring Boot, SQL/PostgreSQL, distributed systems, concurrency, and production reliability. Experience across Kuehne+Nagel, Taxify (Bolt), and Oracle JDK quality engineering, complemented by Kafka familiarity and AI engineering automation.">
@@ -41,7 +45,12 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <a class="lang-btn" href="../cv/wise.html" hreflang="en" data-lang-link="en" aria-label="EN — English" aria-current="true">EN</a>
+        <a class="lang-btn" href="../ee/cv/wise.html" hreflang="et" data-lang-link="ee" aria-label="EE — Eesti">EE</a>
+        <a class="lang-btn" href="../ru/cv/wise.html" hreflang="ru" data-lang-link="ru" aria-label="RU — Русский">RU</a>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme" data-label-dark="Dark" data-label-light="Light" data-aria-dark="Switch to dark theme" data-aria-light="Switch to light theme">
         <span class="theme-label">Dark</span>
       </button>
       <a class="btn btn-primary btn-sm header-cv-btn" href="../assets/pdf/Denis-Stepulenok-Wise-Senior-Java-Engineer.pdf" download>Download CV</a>
@@ -73,7 +82,7 @@
     <div class="hero-actions" style="margin-top:1.25rem">
       <a class="btn btn-primary" href="../assets/pdf/Denis-Stepulenok-Wise-Senior-Java-Engineer.pdf" download>Download ATS PDF (Denis-Stepulenok-Wise-Senior-Java-Engineer.pdf)</a>
       <a class="btn btn-secondary" href="mailto:super.denis@gmail.com">Send Email</a>
-      <button type="button" class="btn btn-secondary" data-copy-email="super.denis@gmail.com" data-status-target="variant-copy-status">Copy Email Address</button>
+      <button type="button" class="btn btn-secondary" data-copy-email="super.denis@gmail.com" data-status-target="variant-copy-status" data-copied-template="Copied {email} to clipboard." data-fallback-template="Email address: {email}">Copy Email Address</button>
     </div>
     <p id="variant-copy-status" class="copy-status" aria-live="polite"></p>
     <ul class="bullet-list" style="margin-top:1rem"><li>Enterprise Java &amp; Spring Boot development at Kuehne+Nagel: distributed integration workloads, SQL/PostgreSQL &amp; Oracle persistence, Docker &amp; Kubernetes CI/CD.</li><li>Concurrency &amp; idempotency demonstrated publicly: Java EntityLocker row-level locking utility and deterministic UUIDv5 upsert checkpoints.</li><li>Asynchronous messaging &amp; reliability: RabbitMQ production experience, Apache Kafka familiarity, and bounded retry/backpressure design.</li><li>Quality engineering &amp; automation: Oracle JDK concurrency/JMM debugging, automated testing, and AI-assisted development workflows.</li></ul>
