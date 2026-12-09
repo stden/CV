@@ -63,9 +63,13 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp index.html robots.txt sitemap.xml favicon.ico _site/
-          cp -r assets cv tech _site/
+          cp -r assets cv ee ru tech _site/
           test -f _site/index.html
           test -f _site/cv/wise.html
+          test -f _site/ee/index.html
+          test -f _site/ee/cv/wise.html
+          test -f _site/ru/index.html
+          test -f _site/ru/cv/wise.html
           test -f _site/assets/pdf/Denis-Stepulenok-Senior-Java-Engineer.pdf
           test -f _site/assets/pdf/Denis-Stepulenok-Wise-Senior-Java-Engineer.pdf
 

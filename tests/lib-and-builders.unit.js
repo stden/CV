@@ -249,6 +249,26 @@ test('scripts/build-site renders full static site into temp dir and covers optio
     assert.ok(fs.existsSync(path.join(tmpRoot, 'sitemap.xml')));
     assert.ok(fs.existsSync(path.join(tmpRoot, 'robots.txt')));
 
+    // Icon resolution & SVG asset coverage checks
+    assert.deepEqual(buildSite.resolveTechIcons('Java (6–25)'), ['java']);
+    assert.deepEqual(buildSite.resolveTechIcons('Spring Boot'), ['spring-boot']);
+    assert.deepEqual(buildSite.resolveTechIcons('RabbitMQ & Kafka'), ['rabbitmq', 'kafka']);
+    assert.deepEqual(buildSite.resolveTechIcons('PostgreSQL & Oracle'), ['postgresql', 'oracle']);
+    assert.deepEqual(buildSite.resolveTechIcons('Docker & Kubernetes'), ['docker', 'kubernetes']);
+    assert.deepEqual(buildSite.resolveTechIcons('Python & Rust'), ['python', 'rust']);
+    assert.deepEqual(buildSite.resolveTechIcons('AI / MCP'), ['ai-mcp']);
+    assert.deepEqual(buildSite.resolveTechIcons('Java Spring Docker Kubernetes'), ['spring', 'java']);
+    assert.deepEqual(buildSite.resolveTechIcons(''), []);
+    assert.deepEqual(buildSite.resolveTechIcons('Custom Tool Unmapped'), []);
+    assert.equal(buildSite.renderTechIcons('Custom Tool Unmapped'), '');
+    assert.match(buildSite.renderTechIcons('Java (6–25)', 0, { eager: true }), /assets\/images\/tech\/java\.svg/);
+    assert.match(buildSite.renderTechIcons('Java (6–25)', 1), /\.\.\/assets\/images\/tech\/java\.svg"[^>]*loading="lazy"/);
+    for (const [, slug] of buildSite.TECH_ICON_RULES) {
+        assert.ok(fs.existsSync(path.join(ROOT_DIR, 'assets', 'images', 'tech', `${slug}.svg`)), `Missing SVG file for ${slug}`);
+    }
+    const homeHtml = fs.readFileSync(path.join(tmpRoot, 'index.html'), 'utf8');
+    assert.match(homeHtml, /class="tech-icon"/);
+
     // Also run buildSite with data/i18n directory present in tmpRoot and missing extra fonts
     const tmpLocalizedRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-site-loc-'));
     try {

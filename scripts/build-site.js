@@ -60,15 +60,78 @@ function buildTechSlugLookup(data) {
     return map;
 }
 
+const TECH_ICON_RULES = [
+    [/\bspring\s*boot\b/i, 'spring-boot'],
+    [/\bspring\b(?!\s*boot)/i, 'spring'],
+    [/\b(?:java|jdk|jvm|jakarta)\b/i, 'java'],
+    [/\bhibernate\b/i, 'hibernate'],
+    [/\bpostgresql\b/i, 'postgresql'],
+    [/\boracle\b/i, 'oracle'],
+    [/\bmysql\b/i, 'mysql'],
+    [/\bsql\b/i, 'sql'],
+    [/\bdistributed\b|\bmicroservices\b/i, 'distributed-systems'],
+    [/\brabbitmq\b/i, 'rabbitmq'],
+    [/\bkafka\b/i, 'kafka'],
+    [/\bredis\b|\bvalkey\b/i, 'redis'],
+    [/\bqdrant\b|\bvector\b|\bpgvector\b/i, 'qdrant'],
+    [/\bdocker\b/i, 'docker'],
+    [/\bkubernetes\b/i, 'kubernetes'],
+    [/\bpython\b/i, 'python'],
+    [/\brust\b/i, 'rust'],
+    [/\btypescript\b/i, 'typescript'],
+    [/\bjavascript\b/i, 'javascript'],
+    [/\bnode\.js\b/i, 'nodejs'],
+    [/\bgo\b/i, 'go'],
+    [/\breact\b/i, 'react'],
+    [/\bangular(?:js)?\b/i, 'angular'],
+    [/\bsvelte(?:kit)?\b/i, 'svelte'],
+    [/\bmaven\b/i, 'maven'],
+    [/\bjenkins\b/i, 'jenkins'],
+    [/\bgitlab\b/i, 'gitlab'],
+    [/\bgithub\s*actions\b/i, 'github-actions'],
+    [/\bgit\b(?!\s*lab|\s*hub)/i, 'git'],
+    [/\baws\b/i, 'aws'],
+    [/\bterraform\b/i, 'terraform'],
+    [/\blinux\b|\bbash\b|\bsystemd\b/i, 'linux'],
+    [/\bnginx\b/i, 'nginx'],
+    [/\bprometheus\b|\bgrafana\b/i, 'prometheus'],
+    [/\bplaywright\b/i, 'playwright'],
+    [/\bjunit\b/i, 'junit'],
+    [/\b(?:ai\b|mcp\b|llm|embeddings|rag\b|ollama|whisper|model context)/i, 'ai-mcp'],
+];
+
+function resolveTechIcons(label, maxIcons = 2) {
+    const text = String(label || '');
+    const slugs = [];
+    for (const [pattern, slug] of TECH_ICON_RULES) {
+        if (pattern.test(text) && !slugs.includes(slug)) {
+            slugs.push(slug);
+            if (slugs.length >= maxIcons) break;
+        }
+    }
+    return slugs;
+}
+
+function renderTechIcons(label, depth = 0, { eager = false } = {}) {
+    const slugs = resolveTechIcons(label);
+    if (!slugs.length) return '';
+    const prefix = relPrefix(depth);
+    const loadingAttr = eager ? '' : ' loading="lazy"';
+    return slugs
+        .map((slug) => `<img class="tech-icon" src="${prefix}assets/images/tech/${slug}.svg" alt="" width="16" height="16" aria-hidden="true"${loadingAttr} decoding="async">`)
+        .join('');
+}
+
 function renderTechChips(items, techLookup, depth = 0) {
     const prefix = relPrefix(depth);
     return items.map((item) => {
         const key = item.toLowerCase();
         const slug = techLookup.get(key);
+        const icons = renderTechIcons(item, depth);
         if (slug) {
-            return `<li><a class="badge" href="${prefix}tech/${escapeHtml(slug)}.html">${escapeHtml(item)}</a></li>`;
+            return `<li><a class="badge" href="${prefix}tech/${escapeHtml(slug)}.html">${icons}${escapeHtml(item)}</a></li>`;
         }
-        return `<li><span class="badge">${escapeHtml(item)}</span></li>`;
+        return `<li><span class="badge">${icons}${escapeHtml(item)}</span></li>`;
     }).join('');
 }
 
@@ -82,7 +145,7 @@ function renderHero(data, { lang = 'en', depth = 0 } = {}) {
         : '';
 
     const badges = profile.coreBadges
-        .map((b) => `<li><span class="badge">${escapeHtml(b)}</span></li>`)
+        .map((b) => `<li><span class="badge">${renderTechIcons(b, depth, { eager: true })}${escapeHtml(b)}</span></li>`)
         .join('');
 
     return `<section id="overview" class="hero">
@@ -216,7 +279,7 @@ function renderProjects(data, { lang = 'en', depth = 0 } = {}) {
     const assetPrefix = relPrefix(depth);
     const casesHtml = data.caseStudies.map((cs) => {
         const scopeClass = cs.scopeType === 'personal' ? 'case-scope case-scope-personal' : 'case-scope';
-        const stackBadges = cs.stack.map((s) => `<li><span class="badge">${escapeHtml(s)}</span></li>`).join('');
+        const stackBadges = cs.stack.map((s) => `<li><span class="badge">${renderTechIcons(s, depth)}${escapeHtml(s)}</span></li>`).join('');
         const challenges = cs.challenges.map((c) => `<li>${escapeHtml(c)}</li>`).join('');
         const decisions = cs.decisions.map((d) => `<li>${escapeHtml(d)}</li>`).join('');
         const reliability = cs.reliability.map((r) => `<li>${escapeHtml(r)}</li>`).join('');
@@ -379,9 +442,10 @@ function renderSkills(data, { lang = 'en', depth = 0 } = {}) {
     const cardsHtml = data.skills.map((cat) => {
         const itemsHtml = cat.items.map((item) => {
             const cls = `tier-pill tier-${escapeHtml(item.tier)}`;
+            const icons = renderTechIcons(item.name, depth);
             const inner = item.techSlug
-                ? `<a class="${cls}" href="${assetPrefix}tech/${escapeHtml(item.techSlug)}.html">${escapeHtml(item.name)}</a>`
-                : `<span class="${cls}">${escapeHtml(item.name)}</span>`;
+                ? `<a class="${cls}" href="${assetPrefix}tech/${escapeHtml(item.techSlug)}.html">${icons}${escapeHtml(item.name)}</a>`
+                : `<span class="${cls}">${icons}${escapeHtml(item.name)}</span>`;
             return `          <li data-tier="${escapeHtml(item.tier)}">${inner}</li>`;
         }).join('\n');
 
@@ -630,9 +694,10 @@ function renderVariantPage(data, variant, techLookup, { lang = 'en', depth = lan
         .map((cat) => {
             const pills = cat.items.map((item) => {
                 const cls = `tier-pill tier-${escapeHtml(item.tier)}`;
+                const icons = renderTechIcons(item.name, depth);
                 return item.techSlug
-                    ? `<li><a class="${cls}" href="${assetPrefix}tech/${escapeHtml(item.techSlug)}.html">${escapeHtml(item.name)}</a></li>`
-                    : `<li><span class="${cls}">${escapeHtml(item.name)}</span></li>`;
+                    ? `<li><a class="${cls}" href="${assetPrefix}tech/${escapeHtml(item.techSlug)}.html">${icons}${escapeHtml(item.name)}</a></li>`
+                    : `<li><span class="${cls}">${icons}${escapeHtml(item.name)}</span></li>`;
             }).join('');
             return `      <article class="skill-card">
         <h3>${escapeHtml(cat.title)}</h3>
@@ -838,6 +903,9 @@ if (require.main === module) {
 module.exports = {
     copyFonts,
     buildTechSlugLookup,
+    TECH_ICON_RULES,
+    resolveTechIcons,
+    renderTechIcons,
     renderTechChips,
     renderHero,
     renderExpertise,

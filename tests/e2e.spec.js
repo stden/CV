@@ -58,6 +58,8 @@ for (const width of VIEWPORTS) {
         await expect(overview).toContainText('Oracle');
         await expect(overview).toContainText('Bolt');
         await expect(overview.getByRole('link', { name: /Download CV/i })).toBeVisible();
+        expect(await overview.locator('.badge-list .tech-icon').count()).toBeGreaterThanOrEqual(12);
+        expect(await page.locator('#skills .tech-icon').count()).toBeGreaterThan(20);
 
         await page.evaluate(async () => {
             await document.fonts.ready;

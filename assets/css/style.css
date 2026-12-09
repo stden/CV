@@ -1328,6 +1328,14 @@ details.compact-role:not([open]) .compact-chevron::after {
   object-fit: contain;
 }
 
+.tech-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  object-fit: contain;
+  display: inline-block;
+}
+
 .flow-steps {
   display: flex;
   flex-wrap: wrap;
