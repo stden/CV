@@ -23,6 +23,19 @@ const TECH_SLUGS = [
     'kubernetes', 'git', 'gitlab', 'python', 'mockito', 'jmockit', 'easymock',
 ];
 
+// Theme colors animate over the 150 ms .btn color transition. Wait for those
+// animations to finish so axe reads the settled dark-theme colors, not a mid-transition sample.
+async function waitForThemeTransitions(page) {
+    await page.waitForFunction(() => document.getAnimations().length === 0);
+}
+
+// A language link navigates away while tech logo requests may still be in flight;
+// the navigation then aborts them and the issue tracker reports ERR_ABORTED. Wait for idle first.
+async function clickLanguageLink(page, lang) {
+    await page.waitForLoadState('networkidle');
+    await page.locator(`[data-lang-link="${lang}"]`).click();
+}
+
 function attachIssueTracker(page, baseURL) {
     const origin = new URL(baseURL).origin;
     const issues = [];
@@ -250,6 +263,7 @@ for (const theme of ['light', 'dark']) {
         if (theme === 'dark') {
             await page.locator('#theme-toggle').click();
             await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+            await waitForThemeTransitions(page);
         }
         const results = await new AxeBuilder({ page })
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -271,7 +285,7 @@ test('language switcher EN / EE / RU updates content, preserves section hash, an
     await expect(page.locator('#experience-heading')).toHaveText('Professional Experience');
 
     // Switch EN -> EE preserving #experience hash
-    await page.locator('[data-lang-link="ee"]').click();
+    await clickLanguageLink(page, 'ee');
     await expect(page).toHaveURL(/\/CV\/ee\/(?:index\.html)?#experience$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'et');
     await expect(page.locator('[data-lang-link="ee"]')).toHaveAttribute('aria-current', 'true');
@@ -281,7 +295,7 @@ test('language switcher EN / EE / RU updates content, preserves section hash, an
     expect(await page.evaluate(() => localStorage.getItem('cv-lang'))).toBe('ee');
 
     // Switch EE -> RU preserving #experience hash
-    await page.locator('[data-lang-link="ru"]').click();
+    await clickLanguageLink(page, 'ru');
     await expect(page).toHaveURL(/\/CV\/ru\/(?:index\.html)?#experience$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await expect(page.locator('[data-lang-link="ru"]')).toHaveAttribute('aria-current', 'true');
@@ -291,16 +305,16 @@ test('language switcher EN / EE / RU updates content, preserves section hash, an
     expect(await page.evaluate(() => localStorage.getItem('cv-lang'))).toBe('ru');
 
     // Switch RU -> EN
-    await page.locator('[data-lang-link="en"]').click();
+    await clickLanguageLink(page, 'en');
     await expect(page).toHaveURL(/\/CV\/(?:index\.html)?#experience$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
     // Variant subpage switching (/CV/cv/wise.html -> EE -> RU)
     await page.goto(`${HOME}cv/wise.html`);
-    await page.locator('[data-lang-link="ee"]').click();
+    await clickLanguageLink(page, 'ee');
     await expect(page).toHaveURL(/\/CV\/ee\/cv\/wise\.html$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'et');
-    await page.locator('[data-lang-link="ru"]').click();
+    await clickLanguageLink(page, 'ru');
     await expect(page).toHaveURL(/\/CV\/ru\/cv\/wise\.html$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
 
@@ -358,6 +372,7 @@ test('localized interactive controls (theme, skills filter, copy email, architec
         await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
         await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-pressed', 'true');
         await expect(page.locator('#theme-toggle .theme-label')).toHaveText(loc.themeLight);
+        await waitForThemeTransitions(page);
 
         const axeDark = await new AxeBuilder({ page })
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -559,6 +574,7 @@ test('technology detail page navigation, assets, language links, and WCAG 2.1 AA
 
     await page.locator('#theme-toggle').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await waitForThemeTransitions(page);
     const axeDark = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();
