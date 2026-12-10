@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
+const Module = require('node:module');
 const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
@@ -697,6 +698,35 @@ test('academy server handles 400, 403, 404 directory/missing, unknown MIME type,
     });
     assert.equal(defaultCliPort, 4180);
     assert.equal(logs.length, 3);
+
+    // Execute require.main === module entrypoint cleanly with --port 0
+    const origArgv = process.argv;
+    const origCreateServer = http.createServer;
+    let mainSrv = null;
+    const srvPath = require.resolve('../academy/server.js');
+    const cached = require.cache[srvPath];
+    try {
+        process.argv = ['node', 'server.js', '--port', '0'];
+        t.mock.method(console, 'log', () => {});
+        http.createServer = (...args) => {
+            mainSrv = origCreateServer.apply(http, args);
+            return mainSrv;
+        };
+        delete require.cache[srvPath];
+        Module._load(srvPath, null, true);
+        if (mainSrv && !mainSrv.listening) {
+            await new Promise((resolve) => mainSrv.once('listening', resolve));
+        }
+        assert.ok(mainSrv && mainSrv.address().port > 0);
+    } finally {
+        if (mainSrv) {
+            await new Promise((resolve) => mainSrv.close(resolve));
+        }
+        http.createServer = origCreateServer;
+        process.argv = origArgv;
+        if (cached) require.cache[srvPath] = cached;
+        else delete require.cache[srvPath];
+    }
 });
 
 test('academy app UI controller handles tabs, textbook, quizzes, Leitner errors, mock interviews, timer, import/export, and reset', async () => {

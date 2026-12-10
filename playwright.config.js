@@ -6,7 +6,7 @@ const executablePath = resolveChromeExecutable();
 
 module.exports = defineConfig({
     testDir: 'tests',
-    testMatch: 'e2e.spec.js',
+    testMatch: '*.spec.js',
     fullyParallel: true,
     forbidOnly: Boolean(process.env.CI),
     workers: process.env.CI ? 2 : 3,

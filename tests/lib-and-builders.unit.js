@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const Module = require('node:module');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
@@ -326,6 +327,15 @@ test('scripts/build-site renders full static site into temp dir and covers optio
     assert.doesNotMatch(firstArticle, /Additional role technologies/);
     assert.match(expHtml, /Additional role technologies/);
 
+    if (compactRole) {
+        compactRole.url = 'https://example.com';
+        assert.match(buildSite.renderExperience(altData, techLookup), /href="https:\/\/example\.com"/);
+    }
+
+    const cvIndexHtml = buildSite.renderCvIndexPage(data);
+    assert.doesNotMatch(cvIndexHtml, /href="wise\.html"/);
+    assert.match(cvIndexHtml, /href="senior-java\.html"/);
+
     const projHtml = buildSite.renderProjects(altData);
     assert.match(projHtml, /class="case-scope"/);
 
@@ -348,12 +358,17 @@ test('scripts/build-pdfs renders variant PDF HTML and drives Playwright lifecycl
 
     const htmlFull = buildPdfs.renderPdfHtml(data, fullVariant, 'AAAA');
     assert.match(htmlFull, /@font-face/);
+    assert.match(htmlFull, /Estonian residence permit/);
+    assert.match(htmlFull, /github\.com\/stden/);
+    assert.ok(htmlFull.indexOf('Professional Experience') < htmlFull.indexOf('Technical Skills'));
     const altData = JSON.parse(JSON.stringify(data));
+    altData.profile.availability = undefined;
     altData.experience[0].companyNote = '';
     altData.experience[0].additionalTechnologies = [];
     altData.experience[1].projectTechnologies = [];
     const htmlNoFont = buildPdfs.renderPdfHtml(altData, shortVariant, '');
     assert.doesNotMatch(htmlNoFont, /@font-face/);
+    assert.doesNotMatch(htmlNoFont, /Estonian residence permit/);
 
     const tmpWithAssets = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-pdfs-yes-'));
     t.after(() => fs.rmSync(tmpWithAssets, { recursive: true, force: true }));
@@ -445,4 +460,68 @@ test('scripts/build-pdfs renders variant PDF HTML and drives Playwright lifecycl
     });
     assert.equal(cliErrors.length, 1);
     assert.deepEqual(cliExits, [1]);
+});
+
+test('builder CLI entrypoints run cleanly when executed as main without mutating repo files', async (t) => {
+    function runAsMain(modulePath) {
+        const orig = require.cache[modulePath];
+        delete require.cache[modulePath];
+        try {
+            return Module._load(modulePath, null, true);
+        } finally {
+            if (orig) require.cache[modulePath] = orig;
+            else delete require.cache[modulePath];
+        }
+    }
+
+    const writeMock = t.mock.method(fs, 'writeFileSync', () => {});
+    const copyMock = t.mock.method(fs, 'copyFileSync', () => {});
+    const mkdirMock = t.mock.method(fs, 'mkdirSync', () => {});
+    const logMock = t.mock.method(console, 'log', () => {});
+    try {
+        runAsMain(require.resolve('../scripts/build-project-diagrams.js'));
+        runAsMain(require.resolve('../scripts/build-tech-pages.js'));
+        runAsMain(require.resolve('../scripts/build-site.js'));
+        assert.ok(writeMock.mock.callCount() > 10);
+    } finally {
+        writeMock.mock.restore();
+        copyMock.mock.restore();
+        mkdirMock.mock.restore();
+        logMock.mock.restore();
+    }
+
+    // build-pdfs.js async main entrypoint
+    const browserMod = require('../scripts/lib/browser');
+    let resolveDone;
+    const donePromise = new Promise((resolve) => {
+        resolveDone = resolve;
+    });
+    const launchMock = t.mock.method(browserMod, 'launchChromium', async () => ({
+        async newContext() {
+            return {
+                async newPage() {
+                    return {
+                        async setContent() {},
+                        async pdf() {},
+                        async setViewportSize() {},
+                        async screenshot() {},
+                    };
+                },
+            };
+        },
+        async close() {
+            resolveDone();
+        },
+    }));
+    const pdfMkdirMock = t.mock.method(fs, 'mkdirSync', () => {});
+    const pdfLogMock = t.mock.method(console, 'log', () => {});
+    try {
+        runAsMain(require.resolve('../scripts/build-pdfs.js'));
+        await donePromise;
+        assert.equal(launchMock.mock.callCount(), 1);
+    } finally {
+        launchMock.mock.restore();
+        pdfMkdirMock.mock.restore();
+        pdfLogMock.mock.restore();
+    }
 });

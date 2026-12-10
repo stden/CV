@@ -140,8 +140,9 @@ function renderHero(data, { lang = 'en', depth = 0 } = {}) {
     const ui = getUiStrings(lang);
     const assetPrefix = relPrefix(depth);
     const avail = profile.availability || {};
+    const workAuthSuffix = avail.workAuthorisation ? ` &middot; ${escapeHtml(avail.workAuthorisation)}` : '';
     const availabilityHtml = avail.showOpenToWork && avail.statusText
-        ? `\n      <p class="hero-availability">${escapeHtml(avail.statusText)}${avail.workAuthorisation ? ` &middot; ${escapeHtml(avail.workAuthorisation)}` : ''}${avail.relocation ? ` &middot; ${escapeHtml(avail.relocation)}` : ''}</p>`
+        ? `\n      <p class="hero-availability">${escapeHtml(avail.statusText)}${avail.relocation ? ` &middot; ${escapeHtml(avail.relocation)}` : ''}</p>`
         : '';
 
     const badges = profile.coreBadges
@@ -151,7 +152,7 @@ function renderHero(data, { lang = 'en', depth = 0 } = {}) {
     return `<section id="overview" class="hero">
   <div class="container hero-grid">
     <div>
-      <p class="hero-location">${escapeHtml(profile.location)}</p>
+      <p class="hero-location">${escapeHtml(profile.location)}${workAuthSuffix}</p>
       <h1 class="hero-name">${escapeHtml(profile.name)}</h1>
       <p class="hero-role">${escapeHtml(profile.title)}</p>${availabilityHtml}
       <p class="hero-summary">${escapeHtml(profile.summary)}</p>
@@ -636,7 +637,7 @@ function renderCvIndexPage(data, { lang = 'en', depth = lang === 'en' ? 1 : 2 } 
     const ui = getUiStrings(lang);
     const langMeta = getLangMeta(lang);
     const assetPrefix = relPrefix(depth);
-    const cards = data.variants.map((v) => `      <article class="card">
+    const cards = data.variants.filter((v) => !v.unlisted).map((v) => `      <article class="card">
         <p class="section-eyebrow">${escapeHtml(v.shortLabel)}</p>
         <h2 class="card-title">${escapeHtml(v.roleTitle)}</h2>
         <p class="card-body">${escapeHtml(v.summary)}</p>
@@ -739,16 +740,18 @@ function renderVariantPage(data, variant, techLookup, { lang = 'en', depth = lan
       </article>`).join('\n');
 
     const otherVariants = data.variants
-        .filter((v) => v.slug !== variant.slug)
+        .filter((v) => v.slug !== variant.slug && !v.unlisted)
         .map((v) => `<li><a class="badge" href="${escapeHtml(v.slug)}.html">${escapeHtml(v.shortLabel)}</a></li>`)
         .join('');
 
     const pdfPath = `${assetPrefix}assets/pdf/${variant.pdfFilename}`;
+    const workAuth = data.profile.availability?.workAuthorisation;
+    const workAuthSuffix = workAuth ? ` &middot; ${escapeHtml(workAuth)}` : '';
 
     const bodyHtml = `<section class="subpage-hero">
   <div class="container">
     <p class="breadcrumb"><a href="../index.html">&larr; ${escapeHtml(ui.backToPortfolioShort)}</a> &middot; <a href="index.html">${escapeHtml(ui.allCvVersions)}</a></p>
-    <p class="section-eyebrow">${escapeHtml(variant.shortLabel)} &middot; ${escapeHtml(data.profile.location)}</p>
+    <p class="section-eyebrow">${escapeHtml(variant.shortLabel)} &middot; ${escapeHtml(data.profile.location)}${workAuthSuffix}</p>
     <h1>${escapeHtml(data.profile.name)} — ${escapeHtml(variant.roleTitle)}</h1>
     <p class="section-lead">${escapeHtml(variant.summary)}</p>
     <div class="hero-actions" style="margin-top:1.25rem">

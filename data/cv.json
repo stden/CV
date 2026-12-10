@@ -15,10 +15,10 @@
     "photoAlt": "Portrait of Denis Stepulenok, Senior Software Engineer",
     "summary": "Senior Software Engineer specialising in Java backend development, distributed systems, event-driven architecture, enterprise integration, and production reliability. Professional experience at Kuehne+Nagel, Oracle, and Taxify (Bolt), complemented by independent open-source work in Python, Rust, semantic search, and AI engineering tools.",
     "coreBadges": [
-      "Java (6–25)",
+      "Java (LTS 17–25)",
       "Spring Boot",
       "Distributed Systems",
-      "RabbitMQ & Kafka",
+      "RabbitMQ & Messaging",
       "PostgreSQL & Oracle",
       "Docker & Kubernetes",
       "Python & Rust",
@@ -28,7 +28,7 @@
       "showOpenToWork": false,
       "statusText": "Open to Senior Backend & Distributed Systems opportunities",
       "relocation": "",
-      "workAuthorisation": ""
+      "workAuthorisation": "Estonian residence permit (employer transfer only)"
     },
     "contact": {
       "email": "super.denis@gmail.com",
@@ -42,7 +42,7 @@
     {
       "id": "java-jvm",
       "title": "Java & JVM Engineering",
-      "description": "Enterprise backend services across Java versions from Java 6 to Java 25 using Spring Framework, Spring Boot, JPA/Hibernate, and JVM internals spanning concurrency, class loading, and the Java Memory Model."
+      "description": "Enterprise backend services on modern Java LTS releases (Java 17–25, with legacy migration experience) using Spring Framework, Spring Boot, JPA/Hibernate, and JVM internals spanning concurrency, class loading, and the Java Memory Model."
     },
     {
       "id": "distributed-systems",
@@ -85,17 +85,17 @@
       "location": "Tallinn, Estonia",
       "url": "https://www.kuehne-nagel.com/",
       "compact": false,
-      "summary": "Senior backend engineer who developed and maintained enterprise Java backend applications, distributed integration workloads, and automated deployment pipelines.",
+      "summary": "Senior Java backend engineer owning feature delivery, maintenance, profiling, performance optimisation, and production reliability across 4 enterprise Java projects.",
       "responsibilities": [
-        "Developed and maintained enterprise Java backend applications across multiple Java LTS releases using Spring Framework and Spring Boot.",
-        "Worked with distributed, asynchronous, and event-driven systems to support reliable enterprise integration solutions.",
-        "Integrated relational databases (PostgreSQL and Oracle Database) using SQL, JPA, and Hibernate.",
-        "Implemented automated unit and integration tests with JUnit, Mockito, JMockit, and EasyMock.",
-        "Contributed to CI/CD automation, containerised deployments, and application modernisation using Maven, Jenkins, GitLab, Docker, and Kubernetes.",
-        "Supported production reliability, troubleshooting, and operational scripting with Python."
+        "Owned ongoing development, bug fixing, and Java LTS modernisation across 4 enterprise Java backend projects using Spring Framework and Spring Boot.",
+        "Profiled production services and eliminated JVM, SQL, and application performance bottlenecks across PostgreSQL and Oracle Database persistence layers (JPA, Hibernate).",
+        "Designed and maintained distributed, asynchronous, and event-driven integration workflows (RabbitMQ, REST APIs) with explicit retry, idempotency, and failure-isolation practices.",
+        "Collaborated directly with end users and stakeholders to gather requirements, identify workflow pain points, and improve UI usability and error message clarity.",
+        "Built automated unit and integration test suites (JUnit, Mockito) and maintained CI/CD quality gates across Maven, Jenkins, GitLab CI, Docker, and Kubernetes.",
+        "Led code reviews and technical design discussions, owned production root-cause troubleshooting, and automated operational tasks in Python."
       ],
       "projectTechnologies": [
-        "Java (6–25)",
+        "Java (LTS 17–25)",
         "Spring Framework",
         "Spring Boot",
         "RabbitMQ",
@@ -128,11 +128,11 @@
       "location": "Tallinn, Estonia",
       "url": "https://bolt.eu/",
       "compact": false,
-      "summary": "Senior backend engineer building high-load backend services and REST APIs at Bolt (then operating as Taxify).",
+      "summary": "Senior backend engineer building and operating high-load backend microservices, REST APIs, and internal operational tooling during rapid platform growth.",
       "responsibilities": [
-        "Developed and maintained high-load Node.js microservices and REST APIs in TypeScript and JavaScript.",
-        "Built supporting administrative web tools with PHP, MySQL, Nginx, HTML, and CSS.",
-        "Worked with containerised deployments, caching, relational and graph data stores, and cloud infrastructure."
+        "Built and scaled high-load Node.js backend microservices and REST APIs in TypeScript and JavaScript.",
+        "Engineered internal operational and administrative backend tooling using PHP, MySQL, and Nginx.",
+        "Operated containerised services, caching layers, relational and graph data stores, and cloud infrastructure for reliable high-concurrency workloads."
       ],
       "projectTechnologies": [
         "Node.js",
@@ -158,17 +158,17 @@
       "id": "oracle",
       "company": "Oracle (Oracle Russia & CIS)",
       "companyNote": "",
-      "role": "SQE / Java Developer",
+      "role": "Java Developer / JDK Core Quality Engineer",
       "period": "January 2014 – May 2017",
       "location": "Saint Petersburg",
       "url": "https://www.oracle.com/",
       "compact": false,
-      "summary": "Java Core quality engineering, defect investigation, automated test suite stabilisation, and distributed test environment maintenance.",
+      "summary": "Java developer and JDK Core quality engineer focused on JVM/concurrency defect analysis, automated test frameworks, and distributed test infrastructure.",
       "responsibilities": [
-        "Worked on Java Core quality engineering, test development, bug investigation, and automated suite stabilisation using Java, JUnit, and Mockito.",
-        "Applied deep Java Core fundamentals across the Java Memory Model, concurrency, collections, generics, class loading, JDBC, Swing, and JavaFX.",
-        "Analysed regular and nightly test execution results and verified defect fixes across JDK components and automated suites.",
-        "Maintained and automated distributed testing infrastructure using Python and automated configuration tooling."
+        "Engineered automated test suites, diagnosed complex JVM and Java Core defects, and stabilised regression coverage using Java, JUnit, and Mockito.",
+        "Investigated low-level concurrency, Java Memory Model (JMM), collections, generics, class loading, and JDBC edge cases across JDK builds.",
+        "Triaged nightly regression executions and verified upstream defect fixes across JDK Core components.",
+        "Automated and maintained distributed test execution environments and configuration tooling using Python."
       ],
       "projectTechnologies": [
         "Java Core",
@@ -189,127 +189,28 @@
       ]
     },
     {
-      "id": "sds",
-      "company": "Software Development & Solutions",
+      "id": "earlier-engineering-roles",
+      "company": "Earlier Software Engineering Roles",
       "companyNote": "",
-      "role": "Senior Java Developer",
-      "period": "August 2013 – January 2014",
+      "role": "Software Developer & Java Engineer",
+      "period": "2001 – 2014",
       "location": "Saint Petersburg",
       "url": "",
       "compact": true,
-      "summary": "End-to-end delivery on an enterprise data aggregation web application covering requirements, design, implementation, testing, and release.",
+      "summary": "Earlier backend, systems, and full-stack software engineering roles across enterprise and product teams prior to joining Oracle.",
       "responsibilities": [
-        "Designed and implemented Java web modules with Spring, Play, GWT, Hibernate, and JUnit backed by MySQL and Oracle Database.",
-        "Built supporting utilities and UI components with Tomcat, Python, C# .NET WPF, jQuery, Bootstrap, LESS, and SASS."
+        "Built Java server-side applications and web modules using Spring, Hibernate, Tomcat, Oracle Database, and MySQL.",
+        "Developed core C/C++ libraries, C# .NET operational tools, SQL data pipelines, and automated update services."
       ],
       "projectTechnologies": [
         "Java",
-        "JUnit",
-        "Spring",
-        "Play",
-        "GWT",
-        "Hibernate",
-        "MySQL",
-        "Oracle Database",
-        "Tomcat"
-      ],
-      "additionalTechnologies": [
-        "Python",
-        "C# .NET WPF",
-        "jQuery",
-        "Bootstrap"
-      ]
-    },
-    {
-      "id": "bonus-club",
-      "company": "Bonus Club",
-      "companyNote": "",
-      "role": "C/C++ / Java / Android Developer",
-      "period": "September 2012 – August 2013",
-      "location": "Saint Petersburg",
-      "url": "",
-      "compact": true,
-      "summary": "Backend core library development, service utilities, transaction processing software, and Android client integrations.",
-      "responsibilities": [
-        "Developed core libraries, operational utilities, and automated software update services.",
-        "Maintained server-side processing applications using Java, Spring, Hibernate, Oracle Database, and Tomcat.",
-        "Implemented Android mobile UI screens and REST API client integrations."
-      ],
-      "projectTechnologies": [
-        "Java",
-        "C/C++",
-        "Android",
         "Spring",
         "Hibernate",
-        "Oracle Database",
-        "REST",
-        "Tomcat"
-      ],
-      "additionalTechnologies": [
-        "JUnit",
-        "SVN",
-        "jQuery"
-      ]
-    },
-    {
-      "id": "early-engineering-2005",
-      "company": "OAO INRUSKOM",
-      "companyNote": "",
-      "role": "Software Developer",
-      "period": "November 2005 – February 2007",
-      "location": "Saint Petersburg",
-      "url": "",
-      "compact": true,
-      "summary": "Relational database development and desktop user interface engineering.",
-      "responsibilities": [
-        "Designed and implemented MS SQL schemas and C# .NET desktop interfaces for operational data management."
-      ],
-      "projectTechnologies": [
-        "C# .NET",
-        "MS SQL Server"
-      ],
-      "additionalTechnologies": []
-    },
-    {
-      "id": "i-free",
-      "company": "i-Free",
-      "companyNote": "",
-      "role": "Software Developer",
-      "period": "March 2005 – October 2005",
-      "location": "Saint Petersburg",
-      "url": "https://www.i-free.com",
-      "compact": true,
-      "summary": "Internal content management tooling and automated external data ingestion.",
-      "responsibilities": [
-        "Built internal CMS modules, user interfaces, and automated data ingestion pipelines into MS SQL using Java/JUnit and C# .NET."
-      ],
-      "projectTechnologies": [
-        "Java",
-        "JUnit",
-        "C# .NET",
-        "MS SQL Server"
-      ],
-      "additionalTechnologies": []
-    },
-    {
-      "id": "spb-etu-research",
-      "company": "Research & Engineering Center of SPb ETU",
-      "companyNote": "",
-      "role": "Software Engineer Intern",
-      "period": "September 2001 – March 2005",
-      "location": "Saint Petersburg",
-      "url": "",
-      "compact": true,
-      "summary": "Scientific data processing, numerical analysis, and visualisation tools.",
-      "responsibilities": [
-        "Implemented data processing and visualisation tools using Java, Delphi, C++ Builder, Matlab, and SQL."
-      ],
-      "projectTechnologies": [
-        "Java",
         "SQL",
-        "Delphi",
-        "C++ Builder",
-        "Matlab"
+        "Oracle Database",
+        "MySQL",
+        "C/C++",
+        "Python"
       ],
       "additionalTechnologies": []
     }
@@ -753,7 +654,7 @@
       "title": "Core Expertise",
       "description": "Primary enterprise backend engineering stack across production roles.",
       "items": [
-        { "name": "Java (6–25)", "tier": "core", "techSlug": "java" },
+        { "name": "Java (17–25, LTS)", "tier": "core", "techSlug": "java" },
         { "name": "JVM & Concurrency", "tier": "core", "techSlug": "java" },
         { "name": "Spring Framework", "tier": "core", "techSlug": "spring" },
         { "name": "Spring Boot", "tier": "core", "techSlug": "spring-boot" },
@@ -831,7 +732,7 @@
       "description": "Automated verification, mocking frameworks, BDD/E2E testing, and CI gates.",
       "items": [
         { "name": "JUnit", "tier": "core" },
-        { "name": "Mockito / JMockit / EasyMock", "tier": "core", "techSlug": "mockito" },
+        { "name": "Mockito", "tier": "core", "techSlug": "mockito" },
         { "name": "Test-Driven Development (TDD)", "tier": "core" },
         { "name": "Integration & E2E Testing", "tier": "core" },
         { "name": "Cucumber / Gherkin (BDD)", "tier": "additional" },
@@ -849,7 +750,7 @@
   ],
   "languages": [
     { "name": "Russian", "level": "Native" },
-    { "name": "English", "level": "Intermediate" },
+    { "name": "English", "level": "Upper Intermediate (B2)" },
     { "name": "Estonian", "level": "Basic" }
   ],
   "interests": [
@@ -1226,9 +1127,9 @@
       "roleTitle": "Senior Java Backend Engineer",
       "targetAudience": "International Java / Spring Boot backend engineering teams",
       "pdfFilename": "Denis-Stepulenok-Senior-Java-Engineer.pdf",
-      "summary": "Senior Java Backend Engineer with production experience across Java 6–25, Spring Framework, Spring Boot, relational persistence (PostgreSQL, Oracle Database), and asynchronous messaging. Career record across Kuehne+Nagel, Taxify (Bolt), and Oracle JDK quality engineering.",
+      "summary": "Senior Java Backend Engineer with production experience across Java LTS releases (17–25, plus legacy migration), Spring Framework, Spring Boot, relational persistence (PostgreSQL, Oracle Database), and asynchronous messaging. Career record across Kuehne+Nagel, Taxify (Bolt), and Oracle JDK quality engineering.",
       "focusHighlights": [
-        "Enterprise Java backend development (Java 6–25), Spring Boot, JPA/Hibernate, and SQL across PostgreSQL and Oracle Database.",
+        "Enterprise Java backend development (Java LTS 17–25), Spring Boot, JPA/Hibernate, and SQL across PostgreSQL and Oracle Database.",
         "JVM internals grounded in Oracle JDK quality work: Java Memory Model, concurrency, collections, generics, and class loading.",
         "Open-source Java libraries and test suites including EntityLocker (fine-grained entity concurrency) and JPA2 (Spring 6 / Hibernate 6).",
         "Containerised CI/CD delivery with Maven, Jenkins, GitLab, Docker, and Kubernetes."
@@ -1279,6 +1180,7 @@
     },
     {
       "slug": "wise",
+      "unlisted": true,
       "shortLabel": "Wise-Targeted (Java Backend)",
       "roleTitle": "Senior Java Backend Engineer",
       "targetAudience": "Tailored for Wise Senior Java / Distributed Backend engineering teams",

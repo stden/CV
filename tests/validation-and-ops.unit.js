@@ -1,8 +1,10 @@
 const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
-const { execFileSync } = require('node:child_process');
+const childProcess = require('node:child_process');
+const { execFileSync } = childProcess;
 const fs = require('node:fs');
 const http = require('node:http');
+const Module = require('node:module');
 const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
@@ -74,6 +76,9 @@ test('scripts/check-build validates repo artifacts and catches malformed HTML, d
     // Temp dir negative checks for checkHtmlPages, checkAssetsAndDiscovery, and checkPdfs
     const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-chk-build-'));
     t.after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));
+
+    // Non-home page list triggers fallback ['index.html'] JSON-LD verification
+    checkBuild.checkHtmlPages(data, ['cv/index.html'], { rootDir: ROOT_DIR });
 
     // Missing HTML page
     assert.throws(() => checkBuild.checkHtmlPages(data, ['index.html'], { rootDir: tmpRoot }), /Missing generated HTML/);
@@ -310,7 +315,22 @@ test('scripts/serve-subpath serves mounted /CV/ routes, redirects, traversal gua
         process.env.PORT = String(probePort);
         const envSrv = await serveSubpath.startServer(undefined, { rootDir: tmpRoot });
         assert.equal(envSrv.address().port, probePort);
-        envSrv.close();
+        await new Promise((resolve) => envSrv.close(resolve));
+        delete process.env.PORT;
+        const origCreateSrv = http.createServer;
+        let requestedDefaultPort = null;
+        t.mock.method(http, 'createServer', (...args) => {
+            const s = origCreateSrv.apply(http, args);
+            const origListen = s.listen.bind(s);
+            s.listen = (p, host, cb) => {
+                requestedDefaultPort = p;
+                return origListen(0, host, cb);
+            };
+            return s;
+        });
+        const defaultSrv = await serveSubpath.startServer(undefined, { rootDir: tmpRoot });
+        assert.equal(requestedDefaultPort, 4174);
+        await new Promise((resolve) => defaultSrv.close(resolve));
     } finally {
         if (prevPort === undefined) delete process.env.PORT;
         else process.env.PORT = prevPort;
@@ -461,7 +481,35 @@ test('scripts/run-lighthouse runs commands, parses mobile/desktop reports, enfor
 });
 
 test('scripts/scan-history.mjs scans repos, commit history, PDFs, range-list exclusions, and CLI paths', async (t) => {
-    const scanMod = await import('../scripts/scan-history.mjs');
+    const cleanRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-scan-clean-'));
+    t.after(() => fs.rmSync(cleanRepo, { recursive: true, force: true }));
+    execFileSync('git', ['init'], { cwd: cleanRepo });
+    execFileSync('git', ['config', 'user.name', 'Test User'], { cwd: cleanRepo });
+    execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: cleanRepo });
+    fs.writeFileSync(path.join(cleanRepo, 'ok.md'), 'Clean text\n');
+    execFileSync('git', ['add', '.'], { cwd: cleanRepo });
+    execFileSync('git', ['commit', '-m', 'Clean'], { cwd: cleanRepo });
+
+    // Import first while argv[1] points at scan-history.mjs so its ESM entrypoint guard executes cleanly
+    const origArgv1 = process.argv[1];
+    const origScanRootInit = process.env.CV_SCAN_REPO_ROOT;
+    const origTermsInit = process.env.CONFIDENTIAL_TERMS;
+    const logMockInit = t.mock.method(console, 'log', () => {});
+    let scanMod;
+    try {
+        process.argv[1] = path.resolve(ROOT_DIR, 'scripts', 'scan-history.mjs');
+        process.env.CV_SCAN_REPO_ROOT = cleanRepo;
+        process.env.CONFIDENTIAL_TERMS = 'unmatchedterm';
+        scanMod = await import('../scripts/scan-history.mjs');
+    } finally {
+        logMockInit.mock.restore();
+        process.argv[1] = origArgv1;
+        if (origScanRootInit === undefined) delete process.env.CV_SCAN_REPO_ROOT;
+        else process.env.CV_SCAN_REPO_ROOT = origScanRootInit;
+        if (origTermsInit === undefined) delete process.env.CONFIDENTIAL_TERMS;
+        else process.env.CONFIDENTIAL_TERMS = origTermsInit;
+    }
+
     const tmpRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-scan-'));
     t.after(() => fs.rmSync(tmpRepo, { recursive: true, force: true }));
 
@@ -544,16 +592,7 @@ test('scripts/scan-history.mjs scans repos, commit history, PDFs, range-list exc
     assert.deepEqual(exitCodes, [1, 1]);
     assert.ok(logs.some((l) => l.includes('No confidential terms list found')));
 
-    // Clean repo for repo & --history mode
-    const cleanRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-scan-clean-'));
-    t.after(() => fs.rmSync(cleanRepo, { recursive: true, force: true }));
-    execFileSync('git', ['init'], { cwd: cleanRepo });
-    execFileSync('git', ['config', 'user.name', 'Test User'], { cwd: cleanRepo });
-    execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: cleanRepo });
-    fs.writeFileSync(path.join(cleanRepo, 'ok.md'), 'Clean text\n');
-    execFileSync('git', ['add', '.'], { cwd: cleanRepo });
-    execFileSync('git', ['commit', '-m', 'Clean'], { cwd: cleanRepo });
-
+    // Clean repo CLI main branches
     scanMod.main({
         argv: ['node', 'scan-history.mjs'],
         env: { CONFIDENTIAL_TERMS: 'unmatchedterm' },
@@ -579,8 +618,121 @@ test('scripts/scan-history.mjs scans repos, commit history, PDFs, range-list exc
         assert.deepEqual(scanMod.scanHistory(scanMod.GENERIC_RULES), []);
         delete process.env.CV_SCAN_REPO_ROOT;
         assert.deepEqual(scanMod.scanRepository({ rules: scanMod.GENERIC_RULES, checkPdfs: false }), []);
+        assert.deepEqual(scanMod.scanHistory([]), []);
     } finally {
         if (prevScanRoot === undefined) delete process.env.CV_SCAN_REPO_ROOT;
         else process.env.CV_SCAN_REPO_ROOT = prevScanRoot;
+    }
+});
+
+test('ops and validation CLI entrypoints execute cleanly as main in-process', async (t) => {
+    function runAsMain(modulePath) {
+        const orig = require.cache[modulePath];
+        delete require.cache[modulePath];
+        try {
+            return Module._load(modulePath, null, true);
+        } finally {
+            if (orig) require.cache[modulePath] = orig;
+            else delete require.cache[modulePath];
+        }
+    }
+
+    // 1. check-confidentiality.js
+    const confLog = t.mock.method(console, 'log', () => {});
+    try {
+        runAsMain(require.resolve('../scripts/check-confidentiality.js'));
+        assert.equal(confLog.mock.callCount(), 1);
+    } finally {
+        confLog.mock.restore();
+    }
+
+    // 2. check-build.js
+    const origExec = childProcess.execFileSync;
+    const execMock = t.mock.method(childProcess, 'execFileSync', (cmd, args, opts) => {
+        if (cmd === process.execPath) return '';
+        return origExec(cmd, args, opts);
+    });
+    const cbLog = t.mock.method(console, 'log', () => {});
+    try {
+        runAsMain(require.resolve('../scripts/check-build.js'));
+        assert.equal(execMock.mock.calls.filter((c) => c.arguments[0] === process.execPath).length, 3);
+    } finally {
+        execMock.mock.restore();
+        cbLog.mock.restore();
+    }
+
+    // 3. serve-subpath.js
+    const origArgv = process.argv;
+    const origCreateServer = http.createServer;
+    let subSrv = null;
+    const subLog = t.mock.method(console, 'log', () => {});
+    try {
+        process.argv = ['node', 'serve-subpath.js', '--port', '0'];
+        http.createServer = (...args) => {
+            subSrv = origCreateServer.apply(http, args);
+            return subSrv;
+        };
+        runAsMain(require.resolve('../scripts/serve-subpath.js'));
+        if (subSrv && !subSrv.listening) {
+            await new Promise((resolve) => subSrv.once('listening', resolve));
+        }
+        assert.ok(subSrv && subSrv.address().port > 0);
+    } finally {
+        if (subSrv) {
+            await new Promise((resolve) => subSrv.close(resolve));
+        }
+        http.createServer = origCreateServer;
+        process.argv = origArgv;
+        subLog.mock.restore();
+    }
+
+    // 4. run-lighthouse.js async main entrypoint
+    const browserMod = require('../scripts/lib/browser');
+    const origReadFile = fs.readFileSync;
+    let resolveLh;
+    const lhDone = new Promise((resolve) => {
+        resolveLh = resolve;
+    });
+    const chromeMock = t.mock.method(browserMod, 'resolveChromeExecutable', () => '/usr/bin/chrome');
+    const srvMock = t.mock.method(serveSubpath, 'startServer', async () => ({
+        close() {
+            resolveLh();
+        },
+    }));
+    const spawnMock = t.mock.method(childProcess, 'spawn', () => {
+        const ee = new EventEmitter();
+        process.nextTick(() => ee.emit('exit', 0));
+        return ee;
+    });
+    const mkdirMock = t.mock.method(fs, 'mkdirSync', () => {});
+    const readMock = t.mock.method(fs, 'readFileSync', (filePath, opts) => {
+        if (String(filePath).includes('lighthouse-')) {
+            return JSON.stringify({
+                categories: {
+                    performance: { score: 1 },
+                    accessibility: { score: 1 },
+                    'best-practices': { score: 1 },
+                    seo: { score: 1 },
+                },
+                audits: {
+                    'largest-contentful-paint': { numericValue: 700 },
+                    'cumulative-layout-shift': { numericValue: 0 },
+                },
+            });
+        }
+        return origReadFile(filePath, opts);
+    });
+    const lhLog = t.mock.method(console, 'log', () => {});
+    try {
+        runAsMain(require.resolve('../scripts/run-lighthouse.js'));
+        await lhDone;
+        assert.equal(spawnMock.mock.callCount(), 2);
+    } finally {
+        chromeMock.mock.restore();
+        srvMock.mock.restore();
+        spawnMock.mock.restore();
+        mkdirMock.mock.restore();
+        readMock.mock.restore();
+        lhLog.mock.restore();
     }
 });

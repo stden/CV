@@ -5,8 +5,14 @@ const { launchChromium } = require('./lib/browser');
 
 const PDF_DIR = path.join(ROOT_DIR, 'assets', 'pdf');
 
+function shortUrl(url) {
+    return String(url).replace(/^https?:\/\/(?:www\.)?/, '').replace(/\/+$/, '');
+}
+
 function renderPdfHtml(data, variant, fontBase64) {
     const { profile } = data;
+    const workAuth = profile.availability?.workAuthorisation;
+    const workAuthPart = workAuth ? ` | ${escapeHtml(workAuth)}` : '';
     const skillById = new Map(data.skills.map((s) => [s.id, s]));
     const caseById = new Map(data.caseStudies.map((c) => [c.id, c]));
     const repoByName = new Map(data.githubProjects.map((r) => [r.name, r]));
@@ -61,14 +67,13 @@ function renderPdfHtml(data, variant, fontBase64) {
     const reposHtml = variant.githubProjectNames
         .map((name) => repoByName.get(name))
         .filter(Boolean)
-        .map((r) => `<li><a href="${escapeHtml(r.url)}">${escapeHtml(r.name)}</a> (${escapeHtml(r.language)}): ${escapeHtml(r.description)} [${escapeHtml(r.ciStatus)}, updated ${escapeHtml(r.latestActivity)}]</li>`)
+        .map((r) => `<li><a href="${escapeHtml(r.url)}">${escapeHtml(r.name)}</a> (${escapeHtml(r.language)}): ${escapeHtml(r.description)}</li>`)
         .join('\n');
 
     const eduLine = data.education
         .map((e) => `${escapeHtml(e.degree)} — ${escapeHtml(e.institution)} (${escapeHtml(e.period)})`)
         .join('; ');
     const langLine = data.languages.map((l) => `${escapeHtml(l.name)} (${escapeHtml(l.level)})`).join(', ');
-    const highlightsList = variant.focusHighlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
 
     return `<!DOCTYPE html>
 <html lang="en">
@@ -84,14 +89,14 @@ function renderPdfHtml(data, variant, fontBase64) {
     color: #0f172a;
     background: #ffffff;
     font-family: "Inter", Arial, Helvetica, sans-serif;
-    font-size: ${isFull ? '8.7pt' : '8.85pt'};
-    line-height: 1.34;
+    font-size: ${isFull ? '9.0pt' : '9.3pt'};
+    line-height: 1.37;
   }
   a { color: #0f5257; text-decoration: none; }
   header { border-bottom: 1.5pt solid #0f766e; padding-bottom: 5pt; margin-bottom: 6.5pt; }
   h1 { margin: 0 0 1.5pt; font-size: 16.5pt; font-weight: 800; letter-spacing: -0.02em; }
   .role-line { margin: 0 0 3pt; font-size: 10.2pt; font-weight: 700; color: #0f766e; }
-  .contact-line { margin: 0; font-size: 8.4pt; color: #334155; }
+  .contact-line { margin: 0; font-size: 8.6pt; color: #334155; }
   section { margin-bottom: 6.5pt; }
   h2 {
     margin: 0 0 3.5pt;
@@ -108,10 +113,10 @@ function renderPdfHtml(data, variant, fontBase64) {
   .entry { margin-bottom: 5.5pt; break-inside: avoid; }
   .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
   h3 { margin: 0; font-size: 9.2pt; font-weight: 700; color: #0f172a; }
-  .period { font-size: 8.2pt; font-weight: 600; color: #334155; white-space: nowrap; }
-  .meta { font-size: 8.2pt; color: #475569; margin-bottom: 2pt; }
+  .period { font-size: 8.5pt; font-weight: 600; color: #334155; white-space: nowrap; }
+  .meta { font-size: 8.5pt; color: #475569; margin-bottom: 2pt; }
   .summary-line { color: #1e293b; }
-  .tech-line, .skill-row { font-size: 8.4pt; color: #1e293b; margin-bottom: 2pt; }
+  .tech-line, .skill-row { font-size: 8.6pt; color: #1e293b; margin-bottom: 2pt; }
   .bullets { margin: 1.5pt 0 2.5pt; padding-left: 12pt; }
   .bullets li { margin-bottom: 1.4pt; color: #1e293b; }
 </style>
@@ -121,28 +126,27 @@ function renderPdfHtml(data, variant, fontBase64) {
   <h1>${escapeHtml(profile.name)}</h1>
   <p class="role-line">${escapeHtml(variant.roleTitle)}</p>
   <p class="contact-line">
-    ${escapeHtml(profile.location)} |
+    ${escapeHtml(profile.location)}${workAuthPart} |
     <a href="mailto:${escapeHtml(profile.contact.email)}">${escapeHtml(profile.contact.email)}</a> |
-    <a href="${escapeHtml(profile.contact.linkedin)}">LinkedIn</a> |
-    <a href="${escapeHtml(profile.contact.github)}">GitHub</a> |
-    <a href="${escapeHtml(data.site.baseUrl)}/">Portfolio</a>
+    <a href="${escapeHtml(profile.contact.github)}">${escapeHtml(shortUrl(profile.contact.github))}</a> |
+    <a href="${escapeHtml(data.site.baseUrl)}/">${escapeHtml(shortUrl(data.site.baseUrl))}</a> |
+    <a href="${escapeHtml(profile.contact.linkedin)}">${escapeHtml(shortUrl(profile.contact.linkedin))}</a>
   </p>
 </header>
 
 <section>
   <h2>Summary</h2>
   <p class="summary-line">${escapeHtml(variant.summary)}</p>
-  <ul class="bullets">${highlightsList}</ul>
-</section>
-
-<section>
-  <h2>Technical Skills</h2>
-  ${skillsRows}
 </section>
 
 <section>
   <h2>Professional Experience</h2>
   ${rolesHtml}
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  ${skillsRows}
 </section>
 
 <section>

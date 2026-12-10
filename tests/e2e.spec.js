@@ -58,7 +58,7 @@ for (const width of VIEWPORTS) {
         await expect(overview).toContainText('Oracle');
         await expect(overview).toContainText('Bolt');
         await expect(overview.getByRole('link', { name: /Download CV/i })).toBeVisible();
-        expect(await overview.locator('.badge-list .tech-icon').count()).toBeGreaterThanOrEqual(12);
+        expect(await overview.locator('.badge-list .tech-icon').count()).toBeGreaterThanOrEqual(11);
         expect(await page.locator('#skills .tech-icon').count()).toBeGreaterThan(20);
 
         await page.evaluate(async () => {
@@ -266,6 +266,8 @@ test('language switcher EN / EE / RU updates content, preserves section hash, an
     // EN active by default
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('[data-lang-link="en"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#overview')).toContainText('Estonian residence permit (employer transfer only)');
+    await expect(page.locator('#education')).toContainText('Upper Intermediate (B2)');
     await expect(page.locator('#experience-heading')).toHaveText('Professional Experience');
 
     // Switch EN -> EE preserving #experience hash
@@ -275,6 +277,7 @@ test('language switcher EN / EE / RU updates content, preserves section hash, an
     await expect(page.locator('[data-lang-link="ee"]')).toHaveAttribute('aria-current', 'true');
     await expect(page.locator('#experience-heading')).toHaveText('Töökogemus');
     await expect(page.locator('#overview')).toContainText('Tallinn, Eesti');
+    await expect(page.locator('#overview')).toContainText('Eesti elamisluba');
     expect(await page.evaluate(() => localStorage.getItem('cv-lang'))).toBe('ee');
 
     // Switch EE -> RU preserving #experience hash
@@ -283,6 +286,7 @@ test('language switcher EN / EE / RU updates content, preserves section hash, an
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await expect(page.locator('[data-lang-link="ru"]')).toHaveAttribute('aria-current', 'true');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Денис Степуленок');
+    await expect(page.locator('#overview')).toContainText('ВНЖ Эстонии');
     await expect(page.locator('#experience-heading')).toHaveText('Опыт работы');
     expect(await page.evaluate(() => localStorage.getItem('cv-lang'))).toBe('ru');
 
@@ -331,4 +335,272 @@ test('language switcher EN / EE / RU updates content, preserves section hash, an
     }
 
     expect(issues).toEqual([]);
+});
+
+test('localized interactive controls (theme, skills filter, copy email, architecture) and dark-mode accessibility work in EE and RU', async ({ page, baseURL }) => {
+    const issues = attachIssueTracker(page, baseURL);
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    const locales = [
+        { path: `${HOME}ee/`, lang: 'et', themeDark: 'Tume', themeLight: 'Hele' },
+        { path: `${HOME}ru/`, lang: 'ru', themeDark: 'Тёмная', themeLight: 'Светлая' },
+    ];
+
+    for (const loc of locales) {
+        await page.goto(loc.path, { waitUntil: 'networkidle' });
+        await page.evaluate(() => localStorage.removeItem('cv-theme'));
+        await page.reload({ waitUntil: 'networkidle' });
+
+        await expect(page.locator('html')).toHaveAttribute('lang', loc.lang);
+        await expect(page.locator('#theme-toggle .theme-label')).toHaveText(loc.themeDark);
+
+        await page.locator('#theme-toggle').click();
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+        await expect(page.locator('#theme-toggle')).toHaveAttribute('aria-pressed', 'true');
+        await expect(page.locator('#theme-toggle .theme-label')).toHaveText(loc.themeLight);
+
+        const axeDark = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+            .analyze();
+        expect(axeDark.violations, `${loc.path} dark axe`).toEqual([]);
+
+        // Skill filters
+        const totalCards = await page.locator('.skill-card').count();
+        await page.locator('[data-skill-filter="core"]').click();
+        await expect(page.locator('[data-skill-filter="core"]')).toHaveAttribute('aria-pressed', 'true');
+        expect(await page.locator('.skill-items li[data-tier="additional"]:visible').count()).toBe(0);
+        expect(await page.locator('.skill-items li[data-tier="core"]:visible').count()).toBeGreaterThan(0);
+
+        await page.locator('[data-skill-filter="personal"]').click();
+        await expect(page.locator('.skill-card:not([hidden])')).not.toHaveCount(totalCards);
+        expect(await page.locator('.skill-items li[data-tier="personal"]:visible').count()).toBeGreaterThan(0);
+
+        await page.locator('[data-skill-filter="all"]').click();
+        await expect(page.locator('.skill-card:not([hidden])')).toHaveCount(totalCards);
+
+        // Localized copy email status
+        await page.locator('#contact [data-copy-email]').click();
+        await expect(page.locator('#copy-email-status')).toContainText(/super\.denis@gmail\.com/);
+
+        // Architecture tabs + inspector
+        const secondTab = page.locator('.arch-tab').nth(1);
+        await secondTab.click();
+        await expect(secondTab).toHaveAttribute('aria-selected', 'true');
+        const visiblePanel = page.locator('.arch-panel:not([hidden])');
+        await expect(visiblePanel).toBeVisible();
+        const titleField = visiblePanel.locator('[data-inspector-detail] [data-field="title"]');
+        const beforeTitle = await titleField.textContent();
+        await visiblePanel.locator('.arch-component-btn[data-node-id]').nth(1).click();
+        await expect(titleField).not.toHaveText(beforeTitle || '');
+    }
+
+    // Dark theme persists when switching EE -> RU
+    await page.goto(`${HOME}ee/`, { waitUntil: 'networkidle' });
+    if ((await page.locator('html').getAttribute('data-theme')) !== 'dark') {
+        await page.locator('#theme-toggle').click();
+    }
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.waitForLoadState('networkidle');
+    await page.locator('[data-lang-link="ru"]').click();
+    await expect(page).toHaveURL(/\/CV\/ru\/(?:index\.html)?$/);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('#theme-toggle .theme-label')).toHaveText('Светлая');
+
+    expect(issues).toEqual([]);
+});
+
+test('all localized EE and RU CV index and targeted variant pages have valid hreflang, PDFs, copy-email, and locale links', async ({ page, request, baseURL }) => {
+    const issues = attachIssueTracker(page, baseURL);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const checkedPdfs = new Set();
+
+    const locales = [
+        { prefix: 'ee/', htmlLang: 'et', canonicalPrefix: `${CANONICAL}ee/` },
+        { prefix: 'ru/', htmlLang: 'ru', canonicalPrefix: `${CANONICAL}ru/` },
+    ];
+
+    for (const loc of locales) {
+        const indexRes = await page.goto(`${HOME}${loc.prefix}cv/index.html`, { waitUntil: 'networkidle' });
+        expect(indexRes?.status()).toBe(200);
+        await expect(page.locator('html')).toHaveAttribute('lang', loc.htmlLang);
+        for (const variant of VARIANTS) {
+            if (variant.slug === 'wise') {
+                await expect(page.locator(`a[href="${variant.slug}.html"]`)).toHaveCount(0);
+            } else {
+                await expect(page.locator(`a[href="${variant.slug}.html"]`).first()).toBeVisible();
+            }
+        }
+
+        for (const variant of VARIANTS) {
+            const res = await page.goto(`${HOME}${loc.prefix}cv/${variant.slug}.html`, { waitUntil: 'networkidle' });
+            expect(res?.status()).toBe(200);
+            await expect(page.locator('html')).toHaveAttribute('lang', loc.htmlLang);
+            await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+                'href',
+                `${loc.canonicalPrefix}cv/${variant.slug}.html`
+            );
+            for (const hl of ['en', 'et', 'ru', 'x-default']) {
+                await expect(page.locator(`link[rel="alternate"][hreflang="${hl}"]`)).toHaveCount(1);
+            }
+            const pdfHref = await page.locator(`a[href$="${variant.pdf}"]`).first().getAttribute('href');
+            expect(pdfHref).toBeTruthy();
+            if (!checkedPdfs.has(variant.pdf)) {
+                const resolvedPdfUrl = new URL(pdfHref, page.url()).href;
+                const pdfRes = await request.get(resolvedPdfUrl);
+                expect(pdfRes.status()).toBe(200);
+                const bytes = await pdfRes.body();
+                expect(bytes.subarray(0, 5).toString('ascii')).toBe('%PDF-');
+                checkedPdfs.add(variant.pdf);
+            }
+        }
+
+        // Localized copy-email and same-locale sibling variant link on wise.html
+        await page.goto(`${HOME}${loc.prefix}cv/wise.html`, { waitUntil: 'networkidle' });
+        await page.locator('[data-copy-email]').click();
+        await expect(page.locator('#variant-copy-status')).toContainText(/super\.denis@gmail\.com/);
+        const siblingLink = page.locator('a[href="senior-java.html"]').first();
+        await siblingLink.scrollIntoViewIfNeeded();
+        await page.waitForLoadState('networkidle');
+        await siblingLink.click();
+        await expect(page).toHaveURL(new RegExp(`/CV/${loc.prefix}cv/senior-java\\.html$`));
+        await expect(page.locator('html')).toHaveAttribute('lang', loc.htmlLang);
+    }
+
+    expect(issues).toEqual([]);
+});
+
+test('keyboard navigation, focus management, and prefers-color-scheme dark init work cleanly', async ({ page, baseURL, browser }) => {
+    const issues = attachIssueTracker(page, baseURL);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(HOME, { waitUntil: 'networkidle' });
+
+    // Skip link activates #main-content
+    const skipLink = page.locator('a.skip-link');
+    await skipLink.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#main-content$/);
+
+    // Keyboard Enter and Space activate architecture diagram nodes
+    const firstPanel = page.locator('.arch-panel').first();
+    const titleField = firstPanel.locator('[data-inspector-detail] [data-field="title"]');
+    const svgNodes = firstPanel.locator('g.arch-node[data-node-id]');
+    const secondNode = svgNodes.nth(1);
+    const thirdNode = svgNodes.nth(2);
+
+    await secondNode.focus();
+    await page.keyboard.press('Enter');
+    await expect(secondNode).toHaveAttribute('aria-pressed', 'true');
+    const titleAfterEnter = await titleField.textContent();
+    expect(titleAfterEnter).toBeTruthy();
+
+    await thirdNode.focus();
+    await page.keyboard.press(' ');
+    await expect(thirdNode).toHaveAttribute('aria-pressed', 'true');
+    await expect(titleField).not.toHaveText(titleAfterEnter || '');
+
+    // Mobile drawer closes on link click and restores focus to #nav-toggle on Escape
+    await page.setViewportSize({ width: 390, height: 844 });
+    const navToggle = page.locator('#nav-toggle');
+    const drawer = page.locator('#mobile-drawer');
+
+    await navToggle.click();
+    await expect(drawer).toBeVisible();
+    await expect(navToggle).toHaveAttribute('aria-expanded', 'true');
+    await drawer.locator('a[href="index.html#skills"]').click();
+    await expect(drawer).toBeHidden();
+    await expect(navToggle).toHaveAttribute('aria-expanded', 'false');
+
+    await navToggle.click();
+    await expect(drawer).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe('nav-toggle');
+
+    // System prefers-color-scheme: dark initializes dark theme before explicit user toggle
+    const darkCtx = await browser.newContext({ baseURL, colorScheme: 'dark' });
+    const darkPage = await darkCtx.newPage();
+    try {
+        await darkPage.goto(HOME, { waitUntil: 'networkidle' });
+        await expect(darkPage.locator('html')).toHaveAttribute('data-theme', 'dark');
+        await expect(darkPage.locator('#theme-toggle')).toHaveAttribute('aria-pressed', 'true');
+        await expect(darkPage.locator('#theme-toggle .theme-label')).toHaveText('Light');
+    } finally {
+        await darkCtx.close();
+    }
+
+    expect(issues).toEqual([]);
+});
+
+test('technology detail page navigation, assets, language links, and WCAG 2.1 AA pass', async ({ page, baseURL }) => {
+    const issues = attachIssueTracker(page, baseURL);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(HOME, { waitUntil: 'networkidle' });
+
+    const javaLink = page.locator('#skills a[href$="tech/java.html"]').first();
+    await javaLink.scrollIntoViewIfNeeded();
+    await page.waitForLoadState('networkidle');
+    await javaLink.click();
+    await expect(page).toHaveURL(/\/CV\/tech\/java\.html$/);
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('h1')).toHaveText('Java');
+
+    const logoState = await page.locator('.tech-logo').evaluate((img) => ({
+        visible: img.offsetWidth > 0 && img.offsetHeight > 0,
+        complete: img.complete,
+        naturalWidth: img.naturalWidth,
+    }));
+    expect(logoState.visible && logoState.complete && logoState.naturalWidth > 0).toBe(true);
+    expect(await page.locator('.flow-steps li').count()).toBeGreaterThan(0);
+
+    const axeLight = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+    expect(axeLight.violations).toEqual([]);
+
+    await page.locator('#theme-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    const axeDark = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+    expect(axeDark.violations).toEqual([]);
+
+    const breadcrumbLink = page.locator('.breadcrumb a');
+    await breadcrumbLink.scrollIntoViewIfNeeded();
+    await page.waitForLoadState('networkidle');
+    await breadcrumbLink.click();
+    await expect(page).toHaveURL(/\/CV\/(?:index\.html)?#skills$/);
+    await page.waitForLoadState('networkidle');
+
+    await page.goto(`${HOME}tech/java.html`, { waitUntil: 'networkidle' });
+    const eeLink = page.locator('[data-lang-link="ee"]');
+    await eeLink.scrollIntoViewIfNeeded();
+    await page.waitForLoadState('networkidle');
+    await eeLink.click();
+    await expect(page).toHaveURL(/\/CV\/ee\/index\.html#skills$/);
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'et');
+
+    await page.goto(`${HOME}tech/java.html`, { waitUntil: 'networkidle' });
+    const ruLink = page.locator('[data-lang-link="ru"]');
+    await ruLink.scrollIntoViewIfNeeded();
+    await page.waitForLoadState('networkidle');
+    await ruLink.click();
+    await expect(page).toHaveURL(/\/CV\/ru\/index\.html#skills$/);
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+
+    expect(issues).toEqual([]);
+});
+
+test('subpath server handles /CV redirect and 404 responses', async ({ page, request }) => {
+    const redir = await request.get('/CV', { maxRedirects: 0 });
+    expect(redir.status()).toBe(301);
+    expect(redir.headers()['location']).toBe('/CV/');
+
+    await page.goto('/CV');
+    await expect(page).toHaveURL(/\/CV\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Denis Stepulenok');
+
+    const missing = await request.get('/CV/nonexistent-page-404.html');
+    expect(missing.status()).toBe(404);
 });

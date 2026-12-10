@@ -10,14 +10,15 @@
     "photoAlt": "Denis Stepulenoki portreefoto, vanemtarkvarainsener",
     "summary": "Vanemtarkvarainsener, kes on spetsialiseerunud Java taustasüsteemidele, hajussüsteemidele, sündmuspõhisele arhitektuurile, ettevõttesüsteemide integratsioonile ja tootmiskeskkonna töökindlusele. Töökogemus ettevõtetes Kuehne+Nagel, Oracle ja Taxify (Bolt), mida täiendavad iseseisvad avatud lähtekoodiga projektid Pythonis, Rustis, semantilises otsingus ja AI-tööriistades.",
     "availability": {
-      "statusText": "Avatud vanem taustainseneri ja hajussüsteemide rollidele"
+      "statusText": "Avatud vanem taustainseneri ja hajussüsteemide rollidele",
+      "workAuthorisation": "Eesti elamisluba (vajalik vaid tööandja ümbervormistamine)"
     }
   },
   "expertise": [
     {
       "id": "java-jvm",
       "title": "Java ja JVM inseneeria",
-      "description": "Ettevõtte taustateenused Java versioonides Java 6 kuni Java 25, kasutades Spring Frameworki, Spring Booti, JPA/Hibernate'i ning JVM-i sisemust alates konkurentsusest ja klasside laadimisest kuni Java mälumudelini."
+      "description": "Ettevõtte taustateenused kaasaegsetes Java LTS versioonides (Java 17–25 koos varasema versiooniuuenduse kogemusega), kasutades Spring Frameworki, Spring Booti, JPA/Hibernate'i ning JVM-i sisemust alates konkurentsusest ja klasside laadimisest kuni Java mälumudelini."
     },
     {
       "id": "distributed-systems",
@@ -58,14 +59,14 @@
       "role": "Vanem Java arendaja",
       "period": "Mai 2018 – november 2026",
       "location": "Tallinn, Eesti",
-      "summary": "Vanem taustainsener, kes arendas ja hooldas ettevõtte Java taustarakendusi, hajutatud integratsioonilahendusi ning automatiseeritud tarnekonveiereid.",
+      "summary": "Vanem Java taustaarendaja, kes vastutas 4 ettevõtte Java projekti arenduse, hoolduse, profileerimise, jõudluse optimeerimise ja tootmistöökindluse eest.",
       "responsibilities": [
-        "Arendas ja hooldas ettevõtte Java taustarakendusi mitmel Java LTS versioonil, kasutades Spring Frameworki ja Spring Booti.",
-        "Töötas hajutatud, asünkroonsete ja sündmuspõhiste süsteemidega töökindlate ettevõtte integratsioonide tagamiseks.",
-        "Integreeris relatsiooniandmebaase (PostgreSQL ja Oracle Database), kasutades SQL-i, JPA-d ja Hibernate'i.",
-        "Lõi automatiseeritud ühik- ja integratsiooniteste raamistikega JUnit, Mockito, JMockit ja EasyMock.",
-        "Panustas CI/CD automatiseerimisse, konteinerdatud juurutustesse ja rakenduste moderniseerimisse Maveni, Jenkinsi, GitLabi, Dockeri ja Kubernetese abil.",
-        "Toetas tootmiskeskkonna töökindlust, tõrkeotsingut ja operatsiooniskriptide loomist Pythonis."
+        "Vastas 4 ettevõtte Java taustaprojekti järjepideva edasiarenduse, vigade parandamise ja Java LTS versiooniuuenduste eest Spring Frameworki ning Spring Bootiga.",
+        "Profileeris tootmisteenuseid ning kõrvaldas JVM-i, SQL-i ja rakenduse jõudluse pudelikaelu PostgreSQL-i ja Oracle andmebaasikihtides (JPA, Hibernate).",
+        "Kavandas ja haldas hajutatud, asünkroonseid ning sündmuspõhiseid integratsioonivooge (RabbitMQ, REST API-d) koos korduskatsete, idempotentsuse ja tõrkeisolatsiooniga.",
+        "Suhtles otse lõppkasutajate ja äripoolega vajaduste väljaselgitamiseks ning parandas kasutajaliidese mugavust ja veateadete selgust.",
+        "Lõi automaatseid ühik- ja integratsiooniteste (JUnit, Mockito) ning hoidis CI/CD kvaliteediväravaid Mavenis, Jenkinsis, GitLab CI-s, Dockeris ja Kubernetesis.",
+        "Juhtis koodi- ja disainiülevaatusi, lahendas tootmisintsidente (RCA) ning automatiseeris operatiivseid ülesandeid Pythonis."
       ]
     },
     {
@@ -75,89 +76,39 @@
       "role": "Vanem taustaarendaja",
       "period": "Mai 2017 – mai 2018",
       "location": "Tallinn, Eesti",
-      "summary": "Vanem taustainsener suure koormusega taustateenuste ja REST API-de ehitamisel Boltis (tol ajal Taxify).",
+      "summary": "Vanem taustainsener suure koormusega mikroteenuste, REST API-de ja sisemiste operatsioonitööriistade arendamisel ja käitamisel platvormi kiire kasvu ajal.",
       "responsibilities": [
-        "Arendas ja hooldas suure koormusega Node.js mikroteenuseid ja REST API-sid TypeScriptis ning JavaScriptis.",
-        "Lõi haldus- ja tugirakendusi PHP, MySQL, Nginx, HTML ja CSS tehnoloogiatega.",
-        "Töötas konteinerdatud paigalduste, vahemälude, relatsioon- ja graafandmebaaside ning pilvetaristuga."
+        "Arendas ja skaleeris suure koormusega Node.js taustamikroteenuseid ja REST API-sid TypeScriptis ning JavaScriptis.",
+        "Ehitas sisemisi haldus- ja operatsioonirakendusi PHP, MySQL-i ja Nginxiga.",
+        "Käitas konteinerdatud teenuseid, vahemälukihte, relatsioon- ja graafandmebaase ning pilvetaristut töökindlate paralleelkoormuste jaoks."
       ]
     },
     {
       "id": "oracle",
       "company": "Oracle (Oracle Russia & CIS)",
       "companyNote": "",
-      "role": "SQE / Java arendaja",
+      "role": "Java arendaja / JDK Core kvaliteediinsener",
       "period": "Jaanuar 2014 – mai 2017",
       "location": "Peterburi",
-      "summary": "Java Core kvaliteediinseneeria, defektide uurimine, automaattestide stabiliseerimine ja hajutatud testkeskkondade haldus.",
+      "summary": "Java arendaja ja JDK Core kvaliteediinsener fookusega JVM-i ja konkurentsuse defektide analüüsil, automaattestimisel ning hajutatud testitaristul.",
       "responsibilities": [
-        "Tegeles Java Core kvaliteediinseneeria, testide arendamise, vigade analüüsi ja testikomplektide stabiliseerimisega Java, JUnit ja Mockito abil.",
-        "Rakendas sügavaid Java Core teadmisi Java mälumudelist, konkurentsusest, kollektsioonidest, geneerikutest, klasside laadimisest, JDBC-st, Swingist ja JavaFX-ist.",
-        "Analüüsis regulaarsete ja öiste testkäivituste tulemusi ning kinnitas veaparandusi JDK komponentides.",
-        "Hooldas ja automatiseeris hajutatud testimistaristut Pythoni ja automatiseeritud konfiguratsioonitööriistadega."
+        "Lõi automaatteste, diagnoosis keerukaid JVM-i ja Java Core defekte ning stabiliseeris regressioonikatvust Java, JUnit'i ja Mockito abil.",
+        "Uuris madala taseme konkurentsust, Java mälumudelit (JMM), kollektsioone, geneerikuid, klasside laadimist ja JDBC piirjuhtumeid JDK versioonides.",
+        "Analüüsis öiseid regressioonikäivitusi ja kinnitas veaparandusi JDK Core komponentides.",
+        "Automatiseeris ja hooldas hajutatud testikeskkondi ning seadistustööriistu Pythonis."
       ]
     },
     {
-      "id": "sds",
-      "company": "Software Development & Solutions",
+      "id": "earlier-engineering-roles",
+      "company": "Varasemad tarkvarainseneri rollid",
       "companyNote": "",
-      "role": "Vanem Java arendaja",
-      "period": "August 2013 – jaanuar 2014",
+      "role": "Tarkvaraarendaja ja Java insener",
+      "period": "2001 – 2014",
       "location": "Peterburi",
-      "summary": "Ettevõtte andmete koondamise veebirakenduse terviktarne nõuetest ja disainist kuni teostuse, testimise ja avaldamiseni.",
+      "summary": "Varasemad taustasüsteemide, süsteemitarkvara ja täispinu arendaja rollid ettevõtte- ning tootetiimides enne Oracle'iga liitumist.",
       "responsibilities": [
-        "Kavandas ja arendas Java veebimooduleid Springi, Play, GWT, Hibernate'i ja JUnitiga MySQL-i ja Oracle andmebaaside peal.",
-        "Lõi tugitööriistu ja kasutajaliidese komponente Tomcati, Pythoni, C# .NET WPF, jQuery, Bootstrapi, LESS-i ja SASS-iga."
-      ]
-    },
-    {
-      "id": "bonus-club",
-      "company": "Bonus Club",
-      "companyNote": "",
-      "role": "C/C++ / Java / Android arendaja",
-      "period": "September 2012 – august 2013",
-      "location": "Peterburi",
-      "summary": "Tuumikraamatukogude, teenusutiliitide, tehingutöötlustarkvara ja Androidi klientrakenduste integratsioonide arendamine.",
-      "responsibilities": [
-        "Arendas tuumikraamatukogusid, operatsioonitööriistu ja tarkvara automaatse uuendamise teenuseid.",
-        "Hooldas serveripoolseid töötlusrakendusi Java, Springi, Hibernate'i, Oracle andmebaasi ja Tomcatiga.",
-        "Töötas välja Androidi mobiiliekraane ja REST API kliendiintegratsioone."
-      ]
-    },
-    {
-      "id": "early-engineering-2005",
-      "company": "OAO INRUSKOM",
-      "companyNote": "",
-      "role": "Tarkvaraarendaja",
-      "period": "November 2005 – veebruar 2007",
-      "location": "Peterburi",
-      "summary": "Relatsiooniandmebaaside arendamine ja töölauarakenduste kasutajaliideste loomine.",
-      "responsibilities": [
-        "Kavandas ja teostas MS SQL andmebaasiskeeme ning C# .NET töölauarakendusi operatiivandmete haldamiseks."
-      ]
-    },
-    {
-      "id": "i-free",
-      "company": "i-Free",
-      "companyNote": "",
-      "role": "Tarkvaraarendaja",
-      "period": "Märts 2005 – oktoober 2005",
-      "location": "Peterburi",
-      "summary": "Sisemised sisuhaldustööriistad ja väliste andmevoogude automaatne laadimine.",
-      "responsibilities": [
-        "Ehitas sisemisi CMS-mooduleid, kasutajaliideseid ja automaatseid andmelaadimise konveiereid MS SQL-i Java/JUnit ja C# .NET abil."
-      ]
-    },
-    {
-      "id": "spb-etu-research",
-      "company": "Peterburi Riikliku Elektrotehnikaülikooli (ETU) teadus- ja insenerikeskus",
-      "companyNote": "",
-      "role": "Tarkvarainseneri praktikant",
-      "period": "September 2001 – märts 2005",
-      "location": "Peterburi",
-      "summary": "Teadusandmete töötlemine, numbriline analüüs ja visualiseerimistööriistad.",
-      "responsibilities": [
-        "Lõi andmetöötlus- ja visualiseerimisrakendusi Java, Delphi, C++ Builderi, Matlabi ja SQL-i abil."
+        "Ehitas Java serverirakendusi ja veebimooduleid Springi, Hibernate'i, Tomcati, Oracle andmebaasi ning MySQL-iga.",
+        "Arendas C/C++ tuumikraamatukogusid, C# .NET haldustööriistu, SQL andmekonveiereid ja automaatseid uuendusteenuseid."
       ]
     }
   ],
@@ -541,7 +492,7 @@
   ],
   "languages": [
     { "name": "Vene keel", "level": "Emakeel" },
-    { "name": "Inglise keel", "level": "Kesktase" },
+    { "name": "Inglise keel", "level": "Kõrgem kesktase (B2)" },
     { "name": "Eesti keel", "level": "Algtase" }
   ],
   "interests": [
@@ -554,9 +505,9 @@
       "shortLabel": "Vanem Java taustaarendaja",
       "roleTitle": "Vanem Java taustaarendaja",
       "targetAudience": "Rahvusvahelised Java / Spring Boot taustaarenduse tiimid",
-      "summary": "Vanem Java taustaarendaja kogemusega versioonides Java 6–25, Spring Framework, Spring Boot, relatsioonilised andmebaasid (PostgreSQL, Oracle Database) ja asünkroonne sõnumivahetus. Karjäär ettevõtetes Kuehne+Nagel, Taxify (Bolt) ja Oracle JDK kvaliteediinseneeria.",
+      "summary": "Vanem Java taustaarendaja kogemusega kaasaegsetes Java LTS versioonides (17–25 koos varasema migratsioonikogemusega), Spring Framework, Spring Boot, relatsioonbaasid (PostgreSQL, Oracle Database) ja asünkroonne sõnumivahetus. Karjäär ettevõtetes Kuehne+Nagel, Taxify (Bolt) ja Oracle JDK kvaliteediinseneeria.",
       "focusHighlights": [
-        "Ettevõtte Java taustarakenduste arendus (Java 6–25), Spring Boot, JPA/Hibernate ja SQL PostgreSQL-i ning Oracle baasidega.",
+        "Ettevõtte Java taustarakenduste arendus (Java LTS 17–25), Spring Boot, JPA/Hibernate ja SQL PostgreSQL-i ning Oracle baasidega.",
         "Sügavad JVM teadmised Oracle JDK kvaliteeditööst: Java mälumudel, konkurentsus, kollektsioonid, geneerikud ja klasside laadimine.",
         "Avatud lähtekoodiga Java teegid ja testikomplektid, sh EntityLocker ja JPA2 (Spring 6 / Hibernate 6).",
         "Konteinerdatud CI/CD tarne Maveni, Jenkinsi, GitLabi, Dockeri ja Kubernetese abil."
