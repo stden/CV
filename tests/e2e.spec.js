@@ -29,10 +29,22 @@ async function waitForThemeTransitions(page) {
     await page.waitForFunction(() => document.getAnimations().length === 0);
 }
 
-// A language link navigates away while tech logo requests may still be in flight;
-// the navigation then aborts them and the issue tracker reports ERR_ABORTED. Wait for idle first.
+// Lazy tech logos start loading when the viewport, scroll position or page changes. A navigation that starts
+// while they are in flight aborts them (ERR_ABORTED), and the issue tracker then reports the test's own
+// navigation. Let every image finish first; the tracker still reports any image that really fails.
+async function settleImages(page) {
+    await page.evaluate(() => Promise.all(Array.from(document.images, (img) => {
+        img.loading = 'eager';
+        if (img.complete) return null;
+        return new Promise((resolve) => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+        });
+    })));
+}
+
 async function clickLanguageLink(page, lang) {
-    await page.waitForLoadState('networkidle');
+    await settleImages(page);
     await page.locator(`[data-lang-link="${lang}"]`).click();
 }
 
@@ -310,6 +322,7 @@ test('language switcher EN / EE / RU updates content, preserves section hash, an
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
     // Variant subpage switching (/CV/cv/wise.html -> EE -> RU)
+    await settleImages(page);
     await page.goto(`${HOME}cv/wise.html`);
     await clickLanguageLink(page, 'ee');
     await expect(page).toHaveURL(/\/CV\/ee\/cv\/wise\.html$/);
@@ -322,6 +335,7 @@ test('language switcher EN / EE / RU updates content, preserves section hash, an
     for (const locPath of [`${HOME}ee/`, `${HOME}ru/`]) {
         for (const width of [375, 1440]) {
             await page.setViewportSize({ width, height: 844 });
+            await settleImages(page);
             await page.goto(locPath);
             const overflow = await page.evaluate(() => ({
                 scrollWidth: document.documentElement.scrollWidth,
