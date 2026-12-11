@@ -3,7 +3,6 @@ export default {
     rules: {
         // Keep structural, specificity, duplicate, and value-validity rules active;
         // disable purely cosmetic formatting/notation checks to preserve existing stylesheet readability.
-        'declaration-block-single-line-max-declarations': null,
         'color-hex-length': null,
         'comment-empty-line-before': null,
         'custom-property-empty-line-before': null,

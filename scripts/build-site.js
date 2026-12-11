@@ -118,7 +118,7 @@ function renderTechIcons(label, depth = 0, { eager = false } = {}) {
     const prefix = relPrefix(depth);
     const loadingAttr = eager ? '' : ' loading="lazy"';
     return slugs
-        .map((slug) => `<img class="tech-icon" src="${prefix}assets/images/tech/${slug}.svg" alt="" width="16" height="16" aria-hidden="true"${loadingAttr} decoding="async">`)
+        .map((slug) => `<img class="tech-icon" src="${prefix}assets/images/tech/${slug}.svg" alt="" width="16" height="16"${loadingAttr} decoding="async">`)
         .join('');
 }
 
