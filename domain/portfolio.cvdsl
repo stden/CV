@@ -1,0 +1,532 @@
+# CVDSL projection of data/cv.json and supported site locales.
+
+portfolio "stden-cv" {
+  title "Denis Stepulenok — Senior Software Engineer | Java & Distributed Systems"
+  base_url "https://stden.github.io/CV"
+  repo_url "https://github.com/stden/CV"
+  locales ["en","ee","ru"]
+}
+
+candidate "Denis Stepulenok" {
+  title "Senior Software Engineer | Java, Distributed Systems & AI Engineering"
+  location "Tallinn, Estonia"
+  photo "assets/images/photo.jpg"
+  photo_size 363x480
+  open_to_work false
+  core_badges ["Java (LTS 17–25)","Spring Boot","Distributed Systems","RabbitMQ & Messaging","PostgreSQL & Oracle","Docker & Kubernetes","Python & Rust","AI / MCP"]
+}
+
+experience "kuehne-nagel" {
+  company "Kuehne+Nagel"
+  role "Senior Java Developer"
+  period "May 2018 – November 2026"
+  compact false
+  primary_tech ["Java (LTS 17–25)","Spring Framework","Spring Boot","RabbitMQ","JPA / Hibernate","PostgreSQL","Oracle Database","SQL","Maven","Docker","Kubernetes","Jenkins","GitLab","Git","Mockito","JMockit","EasyMock"]
+  additional_tech ["Python 2/3 scripting","AngularJS","React"]
+}
+
+experience "taxify-bolt" {
+  company "Taxify (now Bolt)"
+  role "Senior Backend Developer"
+  period "May 2017 – May 2018"
+  compact false
+  primary_tech ["Node.js","TypeScript","JavaScript","REST APIs","Microservices","Docker","Redis","MySQL","PHP"]
+  additional_tech ["Neo4j","Python","Nginx","AWS","Azure","Google App Engine"]
+}
+
+experience "oracle" {
+  company "Oracle (Oracle Russia & CIS)"
+  role "Java Developer / JDK Core Quality Engineer"
+  period "January 2014 – May 2017"
+  compact false
+  primary_tech ["Java Core","JDK","Java Memory Model","Concurrency","Class Loading","JUnit","Mockito","Python"]
+  additional_tech ["Servlet / JSP / JSF","SOAP / REST","Tomcat","Ruby","JavaScript / AJAX"]
+}
+
+experience "earlier-engineering-roles" {
+  company "Earlier Software Engineering Roles"
+  role "Software Developer & Java Engineer"
+  period "2001 – 2014"
+  compact true
+  primary_tech ["Java","Spring","Hibernate","SQL","Oracle Database","MySQL","C/C++","Python"]
+  additional_tech []
+}
+
+technology "java" {
+  title "Java"
+}
+
+technology "spring" {
+  title "Spring framework"
+}
+
+technology "spring-boot" {
+  title "Spring Boot"
+}
+
+technology "jpa" {
+  title "JPA"
+}
+
+technology "sql" {
+  title "SQL"
+}
+
+technology "oracle" {
+  title "Oracle Database"
+}
+
+technology "postgresql" {
+  title "PostgreSQL"
+}
+
+technology "angular" {
+  title "Angular JS"
+}
+
+technology "react" {
+  title "React JS"
+}
+
+technology "maven" {
+  title "Maven"
+}
+
+technology "hibernate" {
+  title "Hibernate"
+}
+
+technology "jenkins" {
+  title "Jenkins"
+}
+
+technology "docker" {
+  title "Docker"
+}
+
+technology "kubernetes" {
+  title "Kubernetes"
+}
+
+technology "git" {
+  title "Git"
+}
+
+technology "gitlab" {
+  title "GitLab"
+}
+
+technology "python" {
+  title "Python"
+}
+
+technology "mockito" {
+  title "Mockito"
+}
+
+technology "jmockit" {
+  title "JMockit"
+}
+
+technology "easymock" {
+  title "EasyMock"
+}
+
+diagram "messenger-archive-search" {
+  title "Semantic Search & MCP Integration"
+  origin "personal"
+  origin_label "Independent personal project (outside employer work)"
+}
+
+diagram "entity-concurrency-locking" {
+  title "Fine-Grained Entity Concurrency Locking (EntityLocker)"
+  origin "open-source"
+  origin_label "Open-source Java project (github.com/stden/EntityLocker)"
+}
+
+diagram "ref-event-driven-outbox" {
+  title "Transactional Outbox & Idempotent Event Consumer"
+  origin "educational-example"
+  origin_label "Independent educational reference architecture — unrelated to any employer system"
+}
+
+diagram "ref-async-job-pipeline" {
+  title "Resilient Asynchronous Job Queue & Backpressure"
+  origin "educational-example"
+  origin_label "Independent educational reference architecture — unrelated to any employer system"
+}
+
+case_study "messenger-archive-search" {
+  title "Messenger Archive & Semantic Search"
+  origin "personal"
+  scope_type "personal"
+  diagram "messenger-archive-search"
+  stack ["Rust","Python","PostgreSQL (SKIP LOCKED)","Whisper","Qdrant","MCP"]
+}
+
+case_study "entity-concurrency-locking" {
+  title "EntityLocker — Row-Level Entity Concurrency Utility"
+  origin "open-source"
+  scope_type "personal"
+  diagram "entity-concurrency-locking"
+  stack ["Java","java.util.concurrent","ConcurrentHashMap","ReentrantLock"]
+}
+
+case_study "rust-desktop-tooling" {
+  title "FunnyFileManager & RustShot — Systems & Desktop Tooling"
+  origin "open-source"
+  scope_type "personal"
+  diagram "ref-async-job-pipeline"
+  stack ["Rust","ratatui","H.264 / Media","Gherkin BDD","GitHub Actions"]
+}
+
+project "pythorust_tg" {
+  language "Rust"
+  url "https://github.com/stden/pythorust_tg"
+  topics ["Rust","Python","MCP","LightRAG"]
+}
+
+project "FunnyFileManager" {
+  language "Rust"
+  url "https://github.com/stden/FunnyFileManager"
+  topics ["Rust","TUI","ratatui","Gherkin BDD"]
+}
+
+project "RustShot" {
+  language "Rust"
+  url "https://github.com/stden/RustShot"
+  topics ["Rust","Desktop","Screen Capture","H.264"]
+}
+
+project "SonarQubeChecker" {
+  language "Python"
+  url "https://github.com/stden/SonarQubeChecker"
+  topics ["Python","Quality Gates","SonarQube","CI Automation"]
+}
+
+project "EntityLocker" {
+  language "Java"
+  url "https://github.com/stden/EntityLocker"
+  topics ["Java","Concurrency","Synchronization"]
+}
+
+project "JPA2" {
+  language "Java"
+  url "https://github.com/stden/JPA2"
+  topics ["Java","Spring 6","Hibernate 6","JPA 3.2"]
+}
+
+skill_group "core" {
+  title "Core Expertise"
+}
+
+skill "Java (17–25, LTS)" in "core" {
+  tier "core"
+  tech_slug "java"
+}
+
+skill "JVM & Concurrency" in "core" {
+  tier "core"
+  tech_slug "java"
+}
+
+skill "Spring Framework" in "core" {
+  tier "core"
+  tech_slug "spring"
+}
+
+skill "Spring Boot" in "core" {
+  tier "core"
+  tech_slug "spring-boot"
+}
+
+skill "Distributed Systems" in "core" {
+  tier "core"
+}
+
+skill "Microservices" in "core" {
+  tier "core"
+}
+
+skill "SQL" in "core" {
+  tier "core"
+  tech_slug "sql"
+}
+
+skill "PostgreSQL" in "core" {
+  tier "core"
+  tech_slug "postgresql"
+}
+
+skill "JPA / Hibernate" in "core" {
+  tier "core"
+  tech_slug "jpa"
+}
+
+skill "Enterprise Integration" in "core" {
+  tier "core"
+}
+
+skill "Software Design & Algorithms" in "core" {
+  tier "core"
+}
+
+skill_group "messaging-data" {
+  title "Messaging & Data"
+}
+
+skill "RabbitMQ" in "messaging-data" {
+  tier "core"
+}
+
+skill "Apache Kafka" in "messaging-data" {
+  tier "additional"
+}
+
+skill "Oracle Database" in "messaging-data" {
+  tier "core"
+  tech_slug "oracle"
+}
+
+skill "Redis / Valkey" in "messaging-data" {
+  tier "additional"
+}
+
+skill "Qdrant" in "messaging-data" {
+  tier "personal"
+}
+
+skill "Vector Databases (pgvector, Weaviate)" in "messaging-data" {
+  tier "personal"
+}
+
+skill_group "infra-devops" {
+  title "Infrastructure & DevOps"
+}
+
+skill "Docker / Compose" in "infra-devops" {
+  tier "core"
+  tech_slug "docker"
+}
+
+skill "Kubernetes / Helm" in "infra-devops" {
+  tier "core"
+  tech_slug "kubernetes"
+}
+
+skill "Jenkins" in "infra-devops" {
+  tier "core"
+  tech_slug "jenkins"
+}
+
+skill "GitLab CI/CD" in "infra-devops" {
+  tier "core"
+  tech_slug "gitlab"
+}
+
+skill "GitHub Actions" in "infra-devops" {
+  tier "additional"
+}
+
+skill "Maven" in "infra-devops" {
+  tier "core"
+  tech_slug "maven"
+}
+
+skill "Git" in "infra-devops" {
+  tier "core"
+  tech_slug "git"
+}
+
+skill "AWS" in "infra-devops" {
+  tier "additional"
+}
+
+skill "Terraform" in "infra-devops" {
+  tier "additional"
+}
+
+skill "Linux / systemd / bash" in "infra-devops" {
+  tier "core"
+}
+
+skill "Nginx / Caddy / Cloudflare" in "infra-devops" {
+  tier "additional"
+}
+
+skill "Prometheus / Grafana" in "infra-devops" {
+  tier "additional"
+}
+
+skill_group "additional-languages" {
+  title "Additional Languages & Frameworks"
+}
+
+skill "Python (2 & 3)" in "additional-languages" {
+  tier "core"
+  tech_slug "python"
+}
+
+skill "Rust" in "additional-languages" {
+  tier "personal"
+}
+
+skill "TypeScript" in "additional-languages" {
+  tier "core"
+}
+
+skill "Node.js" in "additional-languages" {
+  tier "core"
+}
+
+skill "Go (Gin, gRPC)" in "additional-languages" {
+  tier "additional"
+}
+
+skill "React" in "additional-languages" {
+  tier "additional"
+  tech_slug "react"
+}
+
+skill "AngularJS" in "additional-languages" {
+  tier "additional"
+  tech_slug "angular"
+}
+
+skill "Svelte / SvelteKit" in "additional-languages" {
+  tier "personal"
+}
+
+skill_group "ai-engineering" {
+  title "AI Engineering"
+}
+
+skill "Model Context Protocol (MCP, Streamable HTTP, OAuth 2.1 + PKCE + DCR)" in "ai-engineering" {
+  tier "personal"
+}
+
+skill "RAG / Embeddings / Semantic Search" in "ai-engineering" {
+  tier "personal"
+}
+
+skill "Local LLMs / Ollama" in "ai-engineering" {
+  tier "personal"
+}
+
+skill "Large Language Models (Claude, GPT, Gemini, Grok)" in "ai-engineering" {
+  tier "personal"
+}
+
+skill "AI-Assisted Development (Claude Code, Codex, Copilot, Gemini)" in "ai-engineering" {
+  tier "personal"
+}
+
+skill_group "quality-engineering" {
+  title "Quality Engineering"
+}
+
+skill "JUnit" in "quality-engineering" {
+  tier "core"
+}
+
+skill "Mockito" in "quality-engineering" {
+  tier "core"
+  tech_slug "mockito"
+}
+
+skill "Test-Driven Development (TDD)" in "quality-engineering" {
+  tier "core"
+}
+
+skill "Integration & E2E Testing" in "quality-engineering" {
+  tier "core"
+}
+
+skill "Cucumber / Gherkin (BDD)" in "quality-engineering" {
+  tier "additional"
+}
+
+skill "Playwright / Selenide / pytest / Axe" in "quality-engineering" {
+  tier "additional"
+}
+
+skill "Continuous Integration" in "quality-engineering" {
+  tier "core"
+}
+
+variant "senior-java" {
+  role_title "Senior Java Backend Engineer"
+  pdf "Denis-Stepulenok-Senior-Java-Engineer.pdf"
+  expected_pages 2
+  unlisted false
+  include_compact_roles false
+  categories ["core","messaging-data","quality-engineering","infra-devops","additional-languages"]
+  cases ["entity-concurrency-locking","messenger-archive-search"]
+  projects ["EntityLocker","JPA2","SonarQubeChecker"]
+}
+
+variant "distributed-systems" {
+  role_title "Senior Software Engineer — Distributed Systems"
+  pdf "Denis-Stepulenok-Distributed-Systems-Engineer.pdf"
+  expected_pages 2
+  unlisted false
+  include_compact_roles false
+  categories ["core","messaging-data","infra-devops","quality-engineering","additional-languages"]
+  cases ["messenger-archive-search","entity-concurrency-locking","rust-desktop-tooling"]
+  projects ["EntityLocker","pythorust_tg","JPA2"]
+}
+
+variant "fintech-integrations" {
+  role_title "Senior Software Engineer — Fintech & Integrations"
+  pdf "Denis-Stepulenok-Fintech-Engineer.pdf"
+  expected_pages 2
+  unlisted false
+  include_compact_roles false
+  categories ["core","messaging-data","quality-engineering","infra-devops","additional-languages"]
+  cases ["entity-concurrency-locking","messenger-archive-search"]
+  projects ["EntityLocker","JPA2","SonarQubeChecker"]
+}
+
+variant "wise" {
+  role_title "Senior Java Backend Engineer"
+  pdf "Denis-Stepulenok-Wise-Senior-Java-Engineer.pdf"
+  expected_pages 2
+  unlisted true
+  include_compact_roles false
+  categories ["core","messaging-data","quality-engineering","infra-devops","ai-engineering"]
+  cases ["entity-concurrency-locking","messenger-archive-search"]
+  projects ["EntityLocker","JPA2","SonarQubeChecker"]
+}
+
+variant "qa-automation" {
+  role_title "Senior QA Automation Engineer / SDET"
+  pdf "Denis-Stepulenok-QA-Automation-SDET.pdf"
+  expected_pages 2
+  unlisted false
+  include_compact_roles false
+  categories ["quality-engineering","core","infra-devops","additional-languages","messaging-data","ai-engineering"]
+  cases ["entity-concurrency-locking","rust-desktop-tooling"]
+  projects ["SonarQubeChecker","EntityLocker","FunnyFileManager","RustShot"]
+}
+
+variant "ai-mcp" {
+  role_title "AI Integration / MCP Engineer"
+  pdf "Denis-Stepulenok-AI-Engineer.pdf"
+  expected_pages 2
+  unlisted false
+  include_compact_roles false
+  categories ["ai-engineering","additional-languages","messaging-data","core","infra-devops"]
+  cases ["messenger-archive-search","rust-desktop-tooling"]
+  projects ["pythorust_tg","SonarQubeChecker","FunnyFileManager","RustShot"]
+}
+
+variant "full" {
+  role_title "Senior Software Engineer | Java, Distributed Systems & AI Engineering"
+  pdf "Denis-Stepulenok-Full-CV.pdf"
+  expected_pages 3
+  unlisted false
+  include_compact_roles true
+  categories ["core","messaging-data","infra-devops","additional-languages","ai-engineering","quality-engineering"]
+  cases ["messenger-archive-search","entity-concurrency-locking","rust-desktop-tooling"]
+  projects ["pythorust_tg","FunnyFileManager","RustShot","SonarQubeChecker","EntityLocker","JPA2"]
+}

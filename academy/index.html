@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senior Developer Academy — Backend, Systems &amp; Security Mastery</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="sda-header">
+    <div class="sda-container sda-header-inner">
+      <div>
+        <p class="sda-eyebrow">Interactive Engineering Curriculum</p>
+        <h1 class="sda-title">Senior Developer Academy</h1>
+      </div>
+      <div class="sda-header-stats">
+        <div class="sda-stat-pill">
+          <span class="sda-stat-label">Readiness</span>
+          <strong id="hdr-rating">0/100</strong>
+        </div>
+        <div class="sda-stat-pill">
+          <span class="sda-stat-label">Errors Due</span>
+          <strong id="hdr-due">0</strong>
+        </div>
+      </div>
+    </div>
+    <nav class="sda-nav" aria-label="Academy sections">
+      <div class="sda-container sda-nav-inner">
+        <button type="button" class="sda-tab active" data-tab="overview">Overview &amp; Ratings</button>
+        <button type="button" class="sda-tab" data-tab="textbook">Online Textbook (10 Chapters)</button>
+        <button type="button" class="sda-tab" data-tab="errors">Error Repetition Queue <span id="tab-err-badge" class="sda-badge">0</span></button>
+        <button type="button" class="sda-tab" data-tab="interview">Interactive Mock Interview</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="sda-container sda-main">
+    <section id="panel-overview" class="sda-panel active" aria-labelledby="overview-heading">
+      <div class="sda-toolbar">
+        <h2 id="overview-heading">Personal Knowledge Rating &amp; Readiness</h2>
+        <div class="sda-actions">
+          <button type="button" id="btn-export" class="sda-btn secondary">Export JSON</button>
+          <label class="sda-btn secondary">
+            Import JSON
+            <input type="file" id="input-import" accept="application/json" hidden>
+          </label>
+          <button type="button" id="btn-reset" class="sda-btn danger">Reset Progress</button>
+        </div>
+      </div>
+
+      <div id="overview-cards" class="sda-kpi-grid"></div>
+      <div id="overview-focus" class="sda-card sda-focus-box"></div>
+
+      <h3 class="sda-subheading">Topic Mastery Breakdown</h3>
+      <div id="ratings-table" class="sda-ratings-grid"></div>
+    </section>
+
+    <section id="panel-textbook" class="sda-panel" aria-labelledby="textbook-heading">
+      <h2 id="textbook-heading" class="sda-sr-only">Online Textbook</h2>
+      <div class="sda-textbook-layout">
+        <aside class="sda-sidebar" aria-label="Chapters">
+          <h3>Chapters</h3>
+          <ol id="chapter-list" class="sda-chapter-list"></ol>
+        </aside>
+        <article id="chapter-content" class="sda-chapter-body"></article>
+      </div>
+    </section>
+
+    <section id="panel-errors" class="sda-panel" aria-labelledby="errors-heading">
+      <div class="sda-toolbar">
+        <h2 id="errors-heading">Spaced-Repetition Error Queue (Leitner Boxes 1–4)</h2>
+        <label class="sda-checkbox">
+          <input type="checkbox" id="chk-include-future">
+          Show scheduled future items too
+        </label>
+      </div>
+      <p class="sda-muted">Wrong quiz answers and interview answers scored below 4/5 enter Box 1 (due immediately). Answering correctly promotes them across Boxes 2 (+1 day), 3 (+3 days), and Mastered (+7 days).</p>
+      <div id="errors-container"></div>
+    </section>
+
+    <section id="panel-interview" class="sda-panel" aria-labelledby="interview-heading">
+      <div class="sda-toolbar">
+        <h2 id="interview-heading">Interactive Mock Interview Simulator (English)</h2>
+        <div class="sda-actions">
+          <select id="interview-filter" class="sda-select" aria-label="Filter interview topic">
+            <option value="weakest">Focus: Weakest Topics First</option>
+            <option value="all">All Topics</option>
+          </select>
+          <button type="button" id="btn-next-interview" class="sda-btn primary">Next Prompt</button>
+        </div>
+      </div>
+      <div id="interview-container"></div>
+    </section>
+  </main>
+
+  <script src="data/chapters.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+.idea
+node_modules
+*.log
+.build/
+_site/
+.lighthouse/
+test-results/
+playwright-report/
+.confidential-denylist
+/applications/
+/.private/
+/vacancies/
+/dist/
+.benchmarks/
