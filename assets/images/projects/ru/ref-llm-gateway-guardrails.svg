@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ru" viewBox="0 0 420 464" width="420" height="464" role="img">
+  <title>LLM Gateway, защита PII и конвейер аудита (Референсная архитектура · проектный разбор)</title>
+  <desc>Референсная архитектура для маскирования PII на входе, ограничения частоты, маршрутизации с семантическим кэшем, валидации JSON-схем и аудит-логирования через Outbox и Kafka с проверками качества в CI.</desc>
+  <defs>
+    <marker id="arrow-ref-llm-gateway-guardrails" markerWidth="10" markerHeight="10" refX="5" refY="9" orient="auto">
+      <path d="M0,0 L5,9 L10,0" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #f8fafc; stroke: #0f766e; stroke-width: 1.75; }
+    .title { fill: #0f172a; font: 700 14.5px Inter, system-ui, -apple-system, sans-serif; }
+    .detail { fill: #475569; font: 400 12.5px Inter, system-ui, -apple-system, sans-serif; }
+    .link { stroke: #0f766e; stroke-width: 1.75; marker-end: url(#arrow-ref-llm-gateway-guardrails); }
+  </style>
+  <rect class="box" x="20" y="20" width="380" height="64" rx="8"/>
+  <text class="title" x="38" y="47">1. Входящий запрос и маскирование PII</text>
+  <text class="detail" x="38" y="68">Детерминированное скрытие IBAN, email и карт</text>
+  <line class="link" x1="210" y1="84" x2="210" y2="108"/>
+  <rect class="box" x="20" y="110" width="380" height="64" rx="8"/>
+  <text class="title" x="38" y="137">2. Лимиты, кэш и резервный маршрутизатор</text>
+  <text class="detail" x="38" y="158">Квоты, семантический кэш и переключение моделей</text>
+  <line class="link" x1="210" y1="174" x2="210" y2="198"/>
+  <rect class="box" x="20" y="200" width="380" height="64" rx="8"/>
+  <text class="title" x="38" y="227">3. Вызов LLM и проверка JSON-схемы</text>
+  <text class="detail" x="38" y="248">Валидация по JSON-схеме и ограниченные повторы</text>
+  <line class="link" x1="210" y1="264" x2="210" y2="288"/>
+  <rect class="box" x="20" y="290" width="380" height="64" rx="8"/>
+  <text class="title" x="38" y="317">4. Outbox -&gt; Kafka -&gt; PostgreSQL аудит</text>
+  <text class="detail" x="38" y="338">Асинхронный журнал токенов, задержек и комплаенса</text>
+  <line class="link" x1="210" y1="354" x2="210" y2="378"/>
+  <rect class="box" x="20" y="380" width="380" height="64" rx="8"/>
+  <text class="title" x="38" y="407">5. CI-оценка и защита от регрессий</text>
+  <text class="detail" x="38" y="428">Эталонные наборы, утечки PII и проверка схем</text>
+</svg>
