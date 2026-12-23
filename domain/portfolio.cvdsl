@@ -11,7 +11,7 @@ candidate "Denis Stepulenok" {
   title "Senior Software Engineer | Java, Distributed Systems & AI Engineering"
   location "Tallinn, Estonia"
   photo "assets/images/photo.jpg"
-  photo_size 363x480
+  photo_size 360x480
   open_to_work false
   core_badges ["Java (LTS 17–25)","Spring Boot","Distributed Systems","RabbitMQ & Messaging","PostgreSQL & Oracle","Docker & Kubernetes","Python & Rust","AI / MCP"]
 }
