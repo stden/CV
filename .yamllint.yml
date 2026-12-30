@@ -1,0 +1,14 @@
+extends: default
+ignore: |
+  node_modules/
+  dist/
+  _site/
+  .build/
+  .lighthouse/
+  playwright-report/
+  test-results/
+rules:
+  line-length: disable
+  document-start: disable
+  truthy:
+    check-keys: false

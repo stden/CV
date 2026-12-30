@@ -1,0 +1,37 @@
+repos:
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: npm run lint:js
+        language: system
+        files: \.(js|mjs|cjs)$
+        pass_filenames: false
+      - id: stylelint
+        name: stylelint
+        entry: npm run lint:css
+        language: system
+        files: \.css$
+        pass_filenames: false
+      - id: html-validate
+        name: html-validate
+        entry: npm run lint:html
+        language: system
+        files: \.html$
+        pass_filenames: false
+      - id: lint-data
+        name: lint-data
+        entry: npm run lint:data
+        language: system
+        files: \.json$
+        pass_filenames: false
+      - id: yamllint
+        name: yamllint
+        entry: yamllint
+        language: system
+        types: [yaml]
+      - id: actionlint
+        name: actionlint
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$
