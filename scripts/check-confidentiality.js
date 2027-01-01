@@ -7,6 +7,7 @@ const ALLOWED_ORIGINS = new Set(['personal', 'open-source', 'educational-example
 
 const ALLOWED_PUBLIC_HOSTS = new Set([
     'stden.github.io',
+    'creatorslab.ee',
     'github.com',
     'www.linkedin.com',
     't.me',

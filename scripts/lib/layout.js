@@ -78,6 +78,7 @@ function renderFooter(data, { depth = 0, lang = 'en', localeDepth = depth } = {}
     <div class="footer-links">
       <a href="${localePrefix}index.html">${escapeHtml(ui.footerPortfolio)}</a>
       <a href="${localePrefix}cv/index.html">${escapeHtml(ui.footerTargetedCvs)}</a>
+      <a href="${escapeHtml(ui.consultingUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.footerConsulting)}</a>
       <a href="${escapeHtml(data.profile.contact.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="${escapeHtml(data.profile.contact.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="mailto:${escapeHtml(data.profile.contact.email)}">${escapeHtml(ui.footerEmail)}</a>

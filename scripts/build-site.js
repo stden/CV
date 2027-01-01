@@ -161,6 +161,7 @@ function renderHero(data, { lang = 'en', depth = 0 } = {}) {
         <a class="btn btn-secondary" href="#contact">${escapeHtml(ui.heroContact)}</a>
         <a class="btn btn-ghost" href="${escapeHtml(profile.contact.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="btn btn-ghost" href="${escapeHtml(profile.contact.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn btn-ghost" href="${escapeHtml(ui.consultingUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.viewConsulting)}</a>
         <a class="btn btn-ghost" href="cv/index.html">${escapeHtml(ui.heroTargetedCvs)}</a>
       </div>
       <ul class="badge-list" aria-label="${escapeHtml(ui.coreTechAria)}">
@@ -546,6 +547,7 @@ function renderContact(data, { lang = 'en', depth = 0 } = {}) {
         <a class="btn btn-ghost" href="${escapeHtml(contact.linkedin)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.viewLinkedin)}</a>
         <a class="btn btn-ghost" href="${escapeHtml(contact.github)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.viewGithub)}</a>
         <a class="btn btn-ghost" href="${escapeHtml(contact.telegram)}" target="_blank" rel="noopener noreferrer">Telegram (${escapeHtml(contact.telegramHandle)})</a>
+        <a class="btn btn-ghost" href="${escapeHtml(ui.consultingUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.viewConsulting)}</a>
       </div>
       <p id="copy-email-status" class="copy-status" aria-live="polite"></p>
     </div>
@@ -591,6 +593,7 @@ function renderHomePage(data, techLookup, { lang = 'en', depth = lang === 'en' ?
                     data.profile.contact.github,
                     data.profile.contact.linkedin,
                     data.profile.contact.telegram,
+                    'https://creatorslab.ee/stden',
                 ],
                 knowsAbout: [
                     'Java',

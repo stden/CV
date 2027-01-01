@@ -150,6 +150,10 @@ const UI_STRINGS = {
         selectedProjects: 'Selected Projects',
         selectedRepos: 'Selected Public Repositories',
         otherTargetedCvs: 'Other Targeted CV Versions',
+        consultingUrl: 'https://creatorslab.ee/stden',
+        aiServicesUrl: 'https://creatorslab.ee/ai-services/en/',
+        viewConsulting: 'B2B AI & Backend Consulting',
+        footerConsulting: 'B2B Consulting',
     },
     ee: {
         skipLink: 'Liigu põhisisu juurde',
@@ -269,6 +273,10 @@ const UI_STRINGS = {
         selectedProjects: 'Valitud projektid',
         selectedRepos: 'Valitud avalikud repositooriumid',
         otherTargetedCvs: 'Muud sihtotstarbelised CV versioonid',
+        consultingUrl: 'https://creatorslab.ee/et/stden',
+        aiServicesUrl: 'https://creatorslab.ee/ai-services/et/',
+        viewConsulting: 'B2B AI ja backend-konsultatsioon',
+        footerConsulting: 'B2B konsultatsioon',
     },
     ru: {
         skipLink: 'Перейти к основному содержанию',
@@ -388,6 +396,10 @@ const UI_STRINGS = {
         selectedProjects: 'Избранные проекты',
         selectedRepos: 'Избранные публичные репозитории',
         otherTargetedCvs: 'Другие профильные версии резюме',
+        consultingUrl: 'https://creatorslab.ee/ru/stden',
+        aiServicesUrl: 'https://creatorslab.ee/ai-services/',
+        viewConsulting: 'B2B AI и Backend-консалтинг',
+        footerConsulting: 'B2B-консалтинг',
     },
 };
 
